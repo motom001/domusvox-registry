@@ -380,8 +380,8 @@
         "de": "Klimasensor"
       },
       "spoken": {
-        "en": "Sensor for temperature, humidity and brightness, 1.5 metres above the floor",
-        "de": "Sensor für Temperatur, Luftfeuchte und Helligkeit, 1,5 Meter über dem Boden"
+        "en": "Sensor for temperature, humidity, CO2 or brightness, 1.5 metres above the floor",
+        "de": "Sensor für Temperatur, Luftfeuchte, CO2 oder Helligkeit, 1,5 Meter über dem Boden"
       },
       "size": {
         "width": 0.06,
@@ -455,6 +455,28 @@
       },
       "model": "models/bell-push.glb",
       "symbol": "symbols/bell-push.svg"
+    },
+    {
+      "key": "co_alarm",
+      "category": "electrical",
+      "names": {
+        "en": "Carbon monoxide alarm",
+        "de": "CO-Melder"
+      },
+      "spoken": {
+        "en": "Carbon monoxide alarm on the ceiling, near a stove or boiler",
+        "de": "Kohlenmonoxid-Melder an der Decke, nahe Ofen oder Therme"
+      },
+      "size": {
+        "width": 0.11,
+        "depth": 0.11,
+        "height": 0.05
+      },
+      "placement": {
+        "rule": "ceiling"
+      },
+      "model": "models/co-alarm.glb",
+      "symbol": "symbols/co-alarm.svg"
     }
   ]
 }

@@ -2,7 +2,7 @@
 
 ## 2.1.0
 
-- Doorbell push, presence sensor, motion sensor, water leak sensor and climate sensor.
+- Carbon monoxide alarm, doorbell push, presence sensor, motion sensor, water leak sensor and climate sensor.
 - Glowing glass figure for the window sill, switched like a light.
 
 ## 2.0.0

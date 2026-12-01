@@ -14,11 +14,12 @@ Where sockets, switches, lights and sensors are, so the plan shows where to plug
 | Wall light with stained-glass shade | lighting | at the wall, 1.6 m above the floor |
 | LED strip, 10 cm to 10 m | lighting | at the wall, 2.3 m above the floor (e.g. in a cove) |
 | Smoke alarm | electrical | ceiling |
+| Carbon monoxide alarm | electrical | ceiling |
 | Doorbell push | electrical | at the wall, 1.3 m above the ground |
 | Presence sensor | electrical | ceiling |
 | Motion sensor | electrical | at the wall, 2.2 m above the floor |
 | Water leak sensor | electrical | on the floor |
-| Climate sensor (temperature, humidity, brightness) | electrical | at the wall, 1.5 m above the floor |
+| Climate sensor (temperature, humidity, CO2, brightness) | electrical | at the wall, 1.5 m above the floor |
 | Glowing glass figure | lighting | free, e.g. on the window sill |
 
 The plain ceiling lamp is in `basis`. Whether an LED strip shines warm white, cold white or in colour comes from the device it is tied to, not from the element. Plan symbols follow the usual electrical drawing symbols. Ceiling elements hang from the top face of their model.

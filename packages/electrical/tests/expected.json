@@ -16,6 +16,7 @@
     "water_leak_sensor",
     "climate_sensor",
     "glowing_figure",
-    "bell_push"
+    "bell_push",
+    "co_alarm"
   ]
 }
