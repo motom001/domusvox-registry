@@ -7,12 +7,15 @@ Where sockets, switches, lights and sensors are, so the plan shows where to plug
 | Socket | electrical | at the wall, 30 cm above the floor |
 | Network socket | electrical | at the wall, 30 cm above the floor |
 | Light switch | electrical | at the wall, 1.05 m above the floor |
+| Ceiling light | lighting | ceiling |
+| Ceiling fan, light optional | appliance | ceiling |
 | Chandelier with six arms | lighting | ceiling, hangs 70 cm |
 | Pendant light | lighting | ceiling, hangs 80 cm |
 | Recessed spotlight | lighting | ceiling |
 | Wall light, wall uplight for indirect light | lighting | at the wall, 1.8 m above the floor |
 | Wall light with stained-glass shade | lighting | at the wall, 1.6 m above the floor |
 | LED strip, 10 cm to 10 m | lighting | at the wall, 2.3 m above the floor (e.g. in a cove) |
+| Junction box | electrical | wall, at 2 m |
 | Smoke alarm | electrical | ceiling |
 | Carbon monoxide alarm | electrical | ceiling |
 | Doorbell push | electrical | at the wall, 1.3 m above the ground |

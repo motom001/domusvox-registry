@@ -306,6 +306,112 @@
       "symbol": "symbols/smoke-alarm.svg"
     },
     {
+      "key": "ceiling_light",
+      "category": "lighting",
+      "names": {
+        "en": "Ceiling light",
+        "de": "Deckenleuchte"
+      },
+      "spoken": {
+        "en": "Flat round ceiling light, 40 centimetres across",
+        "de": "Flache runde Deckenleuchte, 40 Zentimeter Durchmesser"
+      },
+      "size": {
+        "width": 0.4,
+        "depth": 0.4,
+        "height": 0.1
+      },
+      "resize": {
+        "width": [
+          0.2,
+          0.9
+        ],
+        "depth": [
+          0.2,
+          0.9
+        ],
+        "height": [
+          0.05,
+          0.25
+        ]
+      },
+      "placement": {
+        "rule": "ceiling"
+      },
+      "modelFit": "uniform",
+      "model": "models/ceiling-light.glb",
+      "symbol": "symbols/ceiling-light.svg"
+    },
+    {
+      "key": "ceiling_fan",
+      "category": "appliance",
+      "names": {
+        "en": "Ceiling fan",
+        "de": "Deckenventilator"
+      },
+      "spoken": {
+        "en": "Ceiling fan with five blades, 1.2 metres across",
+        "de": "Deckenventilator mit fünf Flügeln, 1,2 Meter Durchmesser"
+      },
+      "size": {
+        "width": 1.2,
+        "depth": 1.2,
+        "height": 0.35
+      },
+      "resize": {
+        "width": [
+          0.8,
+          1.6
+        ],
+        "depth": [
+          0.8,
+          1.6
+        ],
+        "height": [
+          0.25,
+          0.9
+        ]
+      },
+      "placement": {
+        "rule": "ceiling"
+      },
+      "optional": [
+        {
+          "node": "light",
+          "names": {
+            "en": "Light",
+            "de": "Leuchte"
+          },
+          "on": true
+        }
+      ],
+      "model": "models/ceiling-fan.glb",
+      "symbol": "symbols/ceiling-fan.svg"
+    },
+    {
+      "key": "junction_box",
+      "category": "electrical",
+      "names": {
+        "en": "Junction box",
+        "de": "Abzweigdose"
+      },
+      "spoken": {
+        "en": "Surface-mounted junction box",
+        "de": "Aufputz-Abzweigdose"
+      },
+      "size": {
+        "width": 0.1,
+        "depth": 0.05,
+        "height": 0.1,
+        "elevation": 2
+      },
+      "placement": {
+        "rule": "at-wall"
+      },
+      "model": "models/junction-box.glb",
+      "symbol": "symbols/junction-box.svg"
+    },
+    {
       "key": "presence_sensor",
       "category": "electrical",
       "names": {

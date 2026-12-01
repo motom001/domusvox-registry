@@ -88,6 +88,7 @@ const snapshot = join(root, "gallery", "openplan3d", "catalog.json");
 if (existsSync(snapshot)) {
   await tab.setViewportSize({ width: SIZE, height: SIZE });
   for (const entry of JSON.parse(readFileSync(snapshot, "utf8")).models) {
+    if (entry.size.height === 0) continue; // plan symbols only, drawn as SVG in the gallery
     const url = `/gallery/openplan3d/${entry.model}`;
     for (const open of entry.moving.length ? [false, true] : [false]) {
       const data = await tab.evaluate(([u, e, o]) => window.render(u, e, o, "image/jpeg"), [url, entry, open]);

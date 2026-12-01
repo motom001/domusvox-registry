@@ -169,6 +169,54 @@ function smokeAlarm({ w, h }) {
   return m;
 }
 
+function ceilingLight({ w, h }) {
+  const m = new Model();
+  const r = w / 2;
+  m.cylinder("white", { y: h - 0.015, r: r * 0.92, h: 0.015, segments: 28 }); // base on the ceiling
+  // a flat dome from three rings of glass
+  m.cylinder("lamp", { y: h * 0.45, r: r, h: h * 0.4, segments: 28 });
+  m.cylinder("lamp", { y: h * 0.15, r: r * 0.85, h: h * 0.3, segments: 28 });
+  m.cylinder("lamp", { y: 0, r: r * 0.55, h: h * 0.15, segments: 28 });
+  return m;
+}
+
+function ceilingFan({ w, h }) {
+  const m = new Model();
+  const motor = Math.min(0.09, h * 0.35);
+  m.cylinder("white", { y: h - 0.02, r: 0.06, h: 0.02, segments: 16 }); // canopy
+  m.cylinder("white", { y: motor + 0.03, r: 0.008, h: h - motor - 0.05, segments: 8 }); // down rod
+  // the blades turn with the motor housing: one part, so it can spin later
+  m.part("rotor", [0, motor, 0], () => {
+    m.cylinder("white", { y: motor * 0.35, r: 0.09, h: motor * 0.65, segments: 20 }); // motor housing
+    const blades = 5;
+    for (let i = 0; i < blades; i++) {
+      const t = (i / blades) * Math.PI * 2;
+      const len = w / 2 - 0.08;
+      const mid = 0.08 + len / 2;
+      m.box("woodDark", { x: Math.cos(t) * mid, y: motor * 0.5, z: -Math.sin(t) * mid, w: len, h: 0.008, d: 0.12, ry: t, rx: 0.12 });
+      m.box("metal", { x: Math.cos(t) * 0.1, y: motor * 0.45, z: -Math.sin(t) * 0.1, w: 0.08, h: 0.01, d: 0.03, ry: t }); // blade iron
+    }
+  });
+  // a light kit below, which not every fan has
+  m.part("light", [0, motor * 0.35, 0], () => {
+    m.cylinder("white", { y: motor * 0.15, r: 0.07, h: motor * 0.2, segments: 20 });
+    m.cylinder("lamp", { y: 0, r: 0.065, h: motor * 0.15, segments: 20 });
+  });
+  return m;
+}
+
+function junctionBox({ w, h, d }) {
+  const m = new Model();
+  m.box("grey", { y: 0, w, h, d });
+  m.box("grey", { y: h - 0.004, w: w + 0.004, h: 0.004, d: d + 0.004 }); // lid edge
+  for (const [x, y] of [[-w / 2, h / 2], [w / 2, h / 2], [0, 0]]) {
+    // cable glands on the sides and the bottom
+    if (y === 0) m.cylinder("dark", { y: -0.012, r: 0.008, h: 0.012, segments: 10 });
+    else m.cylinder("dark", { x: x < 0 ? x - 0.012 : x, y, r: 0.008, h: 0.012, axis: "x", segments: 10 });
+  }
+  return m;
+}
+
 function presenceSensor({ w, h }) {
   const m = new Model();
   m.cylinder("white", { y: h * 0.4, r: w / 2, h: h * 0.6, segments: 24 });
@@ -224,11 +272,11 @@ export const manifest = {
   id: "electrical",
   publisher: "domusvox",
   kind: "elements",
-  version: "2.1.1",
+  version: "2.2.0",
   name: { en: "Electrical installation", de: "Elektroinstallation" },
   description: {
-    en: "Sockets, switches and network sockets; a chandelier, pendants, spots, wall lights, LED strips and a glowing glass figure; smoke and carbon monoxide alarms, a doorbell push, presence, motion, water leak and climate sensors. Each at its usual height.",
-    de: "Steckdosen, Schalter und Netzwerkdosen; Kronleuchter, Pendel, Strahler, Wandleuchten, LED-Leisten und eine leuchtende Glasfigur; Rauch- und CO-Melder, Klingeltaster, Präsenz-, Bewegungs-, Wasser- und Klimasensoren. Jeweils in der üblichen Höhe.",
+    en: "Sockets, switches, network and junction boxes; ceiling light and fan, chandelier, pendants, spots, wall lights, LED strips, a glowing glass figure; smoke and CO alarms, doorbell push, presence, motion, water leak and climate sensors. Each at its usual height.",
+    de: "Steckdosen, Schalter, Netzwerk- und Abzweigdosen; Deckenventilator mit wahlweiser Leuchte, Kronleuchter, Pendel, Strahler, Wandleuchten, LED-Leisten und eine leuchtende Glasfigur; Rauch- und CO-Melder, Klingeltaster, Präsenz-, Bewegungs-, Wasser- und Klimasensoren. Jeweils in der üblichen Höhe.",
   },
   licence: "CC0-1.0",
   authors: [{ name: "DomusVox contributors", url: "https://github.com/motom001/domusvox" }],
@@ -375,6 +423,40 @@ export const elements = [
     placement: { rule: "ceiling" },
     build: smokeAlarm,
     symbol: svg("Smoke alarm", `<circle cx="50" cy="50" r="44"/>\n<circle cx="50" cy="50" r="26"/>\n<circle cx="50" cy="50" r="8" fill="currentColor"/>`),
+  },
+  {
+    key: "ceiling_light",
+    category: "lighting",
+    names: { en: "Ceiling light", de: "Deckenleuchte" },
+    spoken: { en: "Flat round ceiling light, 40 centimetres across", de: "Flache runde Deckenleuchte, 40 Zentimeter Durchmesser" },
+    size: { width: 0.4, depth: 0.4, height: 0.1 },
+    resize: { width: [0.2, 0.9], depth: [0.2, 0.9], height: [0.05, 0.25] },
+    placement: { rule: "ceiling" },
+    modelFit: "uniform",
+    build: ceilingLight,
+    symbol: svg("Ceiling light", `<circle cx="50" cy="50" r="44"/>\n<path d="M19 19 L81 81 M81 19 L19 81"/>`),
+  },
+  {
+    key: "ceiling_fan",
+    category: "appliance",
+    names: { en: "Ceiling fan", de: "Deckenventilator" },
+    spoken: { en: "Ceiling fan with five blades, 1.2 metres across", de: "Deckenventilator mit fünf Flügeln, 1,2 Meter Durchmesser" },
+    size: { width: 1.2, depth: 1.2, height: 0.35 },
+    resize: { width: [0.8, 1.6], depth: [0.8, 1.6], height: [0.25, 0.9] },
+    placement: { rule: "ceiling" },
+    optional: [{ node: "light", names: { en: "Light", de: "Leuchte" }, on: true }],
+    build: ceilingFan,
+    symbol: svg("Ceiling fan", `<circle cx="50" cy="50" r="10"/>\n<path d="M50 40 V4 M60 50 H96 M50 60 V96 M40 50 H4" stroke-width="10"/>`),
+  },
+  {
+    key: "junction_box",
+    category: "electrical",
+    names: { en: "Junction box", de: "Abzweigdose" },
+    spoken: { en: "Surface-mounted junction box", de: "Aufputz-Abzweigdose" },
+    size: { width: 0.1, depth: 0.05, height: 0.1, elevation: 2.0 },
+    placement: wall(),
+    build: junctionBox,
+    symbol: svg("Junction box", `<line x1="0" y1="2" x2="100" y2="2"/>\n<rect x="20" y="10" width="60" height="60"/>\n<path d="M20 40 H0 M80 40 H100 M50 70 V100"/>`),
   },
   {
     key: "presence_sensor",

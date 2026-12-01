@@ -1,6 +1,6 @@
 # Building services
 
-The technical heart of the house: radiators with a classic or smart thermostat, fuse box, meters, instant water heater, network gear and shower heads.
+The technical heart of the house: radiators with a classic or smart thermostat, fuse box, meters, instant water heater and hot water tank, water, washing machine and gas connections, floor drain, network gear and shower heads.
 
 | Element | Category | Size (width × depth × height) | Placement |
 | --- | --- | --- | --- |
@@ -9,6 +9,11 @@ The technical heart of the house: radiators with a classic or smart thermostat, 
 | Water meter | bath | 0.2 × 0.1 × 0.13 m, at 0.5 m | at-wall |
 | Gas meter | heating | 0.33 × 0.2 × 0.35 m, at 1.2 m | at-wall |
 | Instant water heater | bath | 0.23 × 0.1 × 0.47 m, at 1.2 m | at-wall |
+| Hot water tank | bath | 0.45 × 0.45 × 0.85 m, at 1.2 m | at-wall |
+| Water connection with valve | bath | 0.06 × 0.1 × 0.12 m, at 0.5 m | at-wall |
+| Washing machine connection | bath | 0.08 × 0.12 × 0.35 m, at 0.6 m | at-wall |
+| Floor drain | bath | 0.15 × 0.15 × 0.005 m | free |
+| Gas shut-off valve | heating | 0.12 × 0.08 × 0.2 m, at 0.9 m | at-wall |
 | Wi-Fi access point | electrical | 0.2 × 0.2 × 0.04 m | ceiling |
 | Network switch | media | 0.2 × 0.12 × 0.03 m | free |
 | Network storage (NAS) | media | 0.2 × 0.23 × 0.17 m | free |

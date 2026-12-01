@@ -155,13 +155,74 @@ function bodyJet({ w, h, d }) {
   return m;
 }
 
+/** A short pipe out of the wall (the wall is at -d/2), returns the z of its end. */
+function stub(m, { y, d, r = 0.011, length = 0.05, mat = "metal" }) {
+  m.cylinder(mat, { y, z: -d / 2, r, h: length, axis: "z", segments: 12 });
+  m.cylinder("white", { y, z: -d / 2, r: r * 2.6, h: 0.004, axis: "z", segments: 16 }); // rosette
+  return -d / 2 + length;
+}
+
+function angleValve({ w, h, d }) {
+  const m = new Model();
+  const z = stub(m, { y: h * 0.55, d, length: d * 0.45 });
+  m.cylinder("metal", { y: h * 0.55 - 0.016, z: z + 0.01, r: 0.016, h: 0.032, segments: 14 }); // valve body
+  m.cylinder("metal", { y: 0, z: z + 0.01, r: 0.006, h: h * 0.55 - 0.016, segments: 8 }); // outlet down
+  m.cylinder("white", { y: h * 0.55, z: z + 0.026, r: 0.014, h: d / 2 - z - 0.026, axis: "z", segments: 6 }); // handle
+  return m;
+}
+
+function floorDrain({ w, h, d }) {
+  const m = new Model();
+  m.box("metal", { y: 0, w, h, d });
+  const slots = 6;
+  for (let i = 0; i < slots; i++) m.box("dark", { x: -w * 0.35 + (w * 0.7 * i) / (slots - 1), y: h - 0.0005, w: 0.006, h: 0.001, d: d * 0.7 });
+  return m;
+}
+
+function washerTap({ w, h, d }) {
+  const m = new Model();
+  // the tap with a hose connection at the top
+  const y = h * 0.8;
+  const z = stub(m, { y, d, length: d * 0.35 });
+  m.cylinder("metal", { y: y - 0.02, z: z + 0.012, r: 0.014, h: 0.04, segments: 12 });
+  m.cylinder("metal", { y: y - 0.06, z: z + 0.012, r: 0.011, h: 0.04, segments: 12 }); // hose thread
+  m.box("metal", { y: y + 0.02, z: z + 0.012, w: 0.05, h: 0.008, d: 0.01 }); // lever
+  // the waste connection below: a trap with a hose nipple
+  const wy = h * 0.2;
+  const wz = stub(m, { y: wy, d, r: 0.02, length: d * 0.4, mat: "white" });
+  m.cylinder("white", { y: wy - 0.06, z: wz, r: 0.02, h: 0.08, segments: 14 });
+  m.cylinder("white", { y: wy + 0.02, z: wz, r: 0.008, h: 0.04, segments: 10 }); // hose nipple
+  return m;
+}
+
+function gasValve({ w, h, d }) {
+  const m = new Model();
+  const y = h * 0.5;
+  m.cylinder("amber", { y: 0, z: -d / 2 + 0.02, r: 0.011, h, segments: 10 }); // the gas pipe along the wall
+  m.cylinder("metal", { y: y - 0.025, z: -d / 2 + 0.02, r: 0.018, h: 0.05, segments: 14 }); // ball valve body
+  m.box("amber", { x: w * 0.25, y: y - 0.006, z: -d / 2 + 0.035, w: w * 0.5, h: 0.012, d: 0.016, ry: 0 }); // yellow lever
+  m.box("amber", { y: y - 0.008, z: -d / 2 + 0.02, w: 0.02, h: 0.016, d: d - 0.02 });
+  return m;
+}
+
+function hotWaterTank({ w, h, d }) {
+  const m = new Model();
+  const r = Math.min(w, d) / 2;
+  m.box("white", { y: h * 0.3, z: -d / 2 + 0.01, w: w * 0.4, h: h * 0.5, d: 0.02 }); // wall bracket
+  m.cylinder("white", { y: 0.06, z: -d / 2 + r, r, h: h - 0.06, segments: 28 });
+  m.cylinder("grey", { y: h * 0.55, z: -d / 2 + 2 * r - 0.01, r: 0.03, h: 0.02, axis: "z", segments: 16 }); // temperature dial
+  m.part("light", [0, h * 0.45, d / 2], () => m.box("lamp", { y: h * 0.45, z: -d / 2 + 2 * r - 0.004, w: 0.012, h: 0.012, d: 0.006 }));
+  for (const x of [-0.05, 0.05]) m.cylinder(x < 0 ? "metal" : "red", { x, y: 0, z: -d / 2 + r, r: 0.01, h: 0.07, segments: 10 }); // cold and hot pipes
+  return m;
+}
+
 export const manifest = packageManifest({
   id: "building_services",
-  version: "1.0.0",
+  version: "1.1.0",
   name: { en: "Building services", de: "Haustechnik" },
   description: {
-    en: "Panel radiator with a classic or smart thermostat, fuse box, electricity, water and gas meters, instant water heater, Wi-Fi access point, network switch, network storage (NAS), and shower heads: rain shower, head shower, hand shower, body jet.",
-    de: "Flachheizkörper mit klassischem oder smartem Thermostat, Sicherungskasten, Strom-, Wasser- und Gaszähler, Durchlauferhitzer, WLAN-Accesspoint, Netzwerk-Switch, Netzwerkspeicher (NAS) und Duschköpfe: Regendusche, Kopfbrause, Handbrause, Seitendüse.",
+    en: "Radiator with a classic or smart thermostat, fuse box, meters, instant water heater and hot water tank, water, washing machine and gas connections, floor drain, Wi-Fi access point, network switch, NAS and shower heads.",
+    de: "Heizkörper mit klassischem oder smartem Thermostat, Sicherungskasten, Zähler, Durchlauferhitzer und Warmwasserspeicher, Wasser-, Waschmaschinen- und Gasanschluss, Bodenablauf, WLAN-Accesspoint, Switch, NAS und Duschköpfe.",
   },
 });
 
@@ -218,6 +279,58 @@ export const elements = [
     placement: atWall(),
     build: instantHeater,
     symbol: svg("Instant water heater", `${rect(14, 2, 72, 60)}\n<path d="M30 40 Q40 20 50 40 T70 40"/>`),
+  },
+  {
+    key: "hot_water_tank",
+    category: "bath",
+    names: { en: "Hot water tank", de: "Warmwasserspeicher" },
+    spoken: { en: "Electric hot water tank on the wall, 80 litres", de: "Elektrischer Warmwasserspeicher an der Wand, 80 Liter" },
+    size: { width: 0.45, depth: 0.45, height: 0.85, elevation: 1.2 },
+    resize: { width: [0.35, 0.6], depth: [0.35, 0.6], height: [0.45, 1.3] },
+    placement: atWall(),
+    build: hotWaterTank,
+    symbol: svg("Hot water tank", `${circle(50, 50, 44)}\n<path d="M30 56 Q40 36 50 56 T70 56"/>`),
+  },
+  {
+    key: "water_valve",
+    category: "bath",
+    names: { en: "Water connection with valve", de: "Wasseranschluss mit Eckventil" },
+    spoken: { en: "Water connection at the wall with an angle valve", de: "Wasseranschluss an der Wand mit Eckventil" },
+    size: { width: 0.06, depth: 0.1, height: 0.12, elevation: 0.5 },
+    placement: atWall(),
+    build: angleValve,
+    symbol: svg("Water connection", `<line x1="0" y1="2" x2="100" y2="2"/>\n<path d="M50 2 V40"/>\n${circle(50, 56, 16)}\n<path d="M50 72 V98"/>`),
+  },
+  {
+    key: "washer_tap",
+    category: "bath",
+    names: { en: "Washing machine connection", de: "Waschmaschinenanschluss" },
+    spoken: { en: "Tap with a hose connection and a waste connection for the washing machine", de: "Hahn mit Schlauchanschluss und Ablauf für die Waschmaschine" },
+    size: { width: 0.08, depth: 0.12, height: 0.35, elevation: 0.6 },
+    placement: atWall(),
+    build: washerTap,
+    symbol: svg("Washing machine connection", `<line x1="0" y1="2" x2="100" y2="2"/>\n${circle(34, 40, 16)}\n${rect(56, 30, 24, 40)}`),
+  },
+  {
+    key: "floor_drain",
+    category: "bath",
+    names: { en: "Floor drain", de: "Bodenablauf" },
+    spoken: { en: "Floor drain with a grate", de: "Bodenablauf mit Rost" },
+    size: { width: 0.15, depth: 0.15, height: 0.005 },
+    resize: { width: [0.1, 1.2], depth: [0.1, 0.3] },
+    placement: { rule: "free" },
+    build: floorDrain,
+    symbol: svg("Floor drain", `${rect(6, 6, 88, 88)}\n<path d="M22 20 V80 M40 20 V80 M58 20 V80 M76 20 V80"/>`),
+  },
+  {
+    key: "gas_valve",
+    category: "heating",
+    names: { en: "Gas shut-off valve", de: "Gasabsperrhahn" },
+    spoken: { en: "Gas shut-off valve with a yellow lever", de: "Gasabsperrhahn mit gelbem Hebel" },
+    size: { width: 0.12, depth: 0.08, height: 0.2, elevation: 0.9 },
+    placement: atWall(),
+    build: gasValve,
+    symbol: svg("Gas shut-off valve", `<line x1="0" y1="2" x2="100" y2="2"/>\n<path d="M50 2 V98"/>\n<path d="M34 38 L66 62 M34 62 L66 38 M34 38 V62 M66 38 V62"/>`),
   },
   {
     key: "wifi_access_point",

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.2.0
+
+- Ceiling light, ceiling fan with an optional light, and a surface-mounted junction box: openPlan3D has these only as plan symbols.
+
 ## 2.1.1
 
 - The chandelier has curved arms with a candle on each and glass drops.
