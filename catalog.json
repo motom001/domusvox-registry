@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "created": "2026-12-01T15:05:48Z",
+  "created": "2026-12-01T16:09:38Z",
   "site": "https://motom001.github.io/domusvox-registry",
   "packages": [
     {
@@ -54,8 +54,8 @@
         "de": "Elektroinstallation"
       },
       "description": {
-        "en": "Sockets, switches and network sockets; ceiling lights, chandeliers, pendants, spots, wall lights and LED strips; smoke alarms. Each at its usual height.",
-        "de": "Steckdosen, Schalter und Netzwerkdosen; Deckenleuchten, Kronleuchter, Pendel, Strahler, Wandleuchten und LED-Leisten; Rauchmelder. Jeweils in der üblichen Höhe."
+        "en": "Sockets, switches and network sockets; a chandelier, pendants, spots, wall lights and LED strips; smoke alarms. Each at its usual height.",
+        "de": "Steckdosen, Schalter und Netzwerkdosen; Kronleuchter, Pendel, Strahler, Wandleuchten und LED-Leisten; Rauchmelder. Jeweils in der üblichen Höhe."
       },
       "licence": "CC0-1.0",
       "authors": [
@@ -64,8 +64,29 @@
           "url": "https://github.com/motom001/domusvox"
         }
       ],
-      "latest": "1.0.0",
+      "latest": "2.0.0",
       "versions": [
+        {
+          "version": "2.0.0",
+          "domusvox": ">=0.4.0",
+          "dependencies": {
+            "basis": ">=1.0.0"
+          },
+          "extends": null,
+          "replaces": {},
+          "network": [],
+          "regions": [
+            "*"
+          ],
+          "elements": 11,
+          "size": {
+            "download": 33329,
+            "unpacked": 128436
+          },
+          "sha256": "8d7950dac604952eeb2b9cf0f44c366bc5397ee14c2b762936317fea4bf4664a",
+          "url": "https://motom001.github.io/domusvox-registry/packages/electrical/electrical-2.0.0.zip",
+          "published": "2026-12-01T16:09:38Z"
+        },
         {
           "version": "1.0.0",
           "domusvox": ">=0.4.0",
@@ -98,22 +119,39 @@
         "de": "Möbel fürs Zuhause"
       },
       "description": {
-        "en": "Corner sofa, rocking chair, bar stool, wood stove, modular wardrobes and cabinets with closed, mirror or glass fronts in colours of your choice, a bathroom mirror cabinet, and office furniture.",
-        "de": "Ecksofa, Schaukelstuhl, Barhocker, Kaminofen, Systemschränke und Hängeschränke mit geschlossenen, Spiegel- oder Glasfronten in wählbaren Farben, Spiegelschrank fürs Bad und Büromöbel."
+        "en": "Rocking chair, wood stove, modular wardrobes and cabinets with closed, mirror or glass fronts in colours of your choice, a bathroom mirror cabinet, and office furniture.",
+        "de": "Schaukelstuhl, Kaminofen, Systemschränke und Hängeschränke mit geschlossenen, Spiegel- oder Glasfronten in wählbaren Farben, Spiegelschrank fürs Bad und Büromöbel."
       },
       "licence": "CC0-1.0",
       "authors": [
         {
           "name": "DomusVox contributors",
           "url": "https://github.com/motom001/domusvox"
-        },
-        {
-          "name": "Kenney",
-          "url": "https://kenney.nl/assets/furniture-kit"
         }
       ],
-      "latest": "1.0.0",
+      "latest": "2.0.0",
       "versions": [
+        {
+          "version": "2.0.0",
+          "domusvox": ">=0.4.0",
+          "dependencies": {
+            "basis": ">=1.0.0"
+          },
+          "extends": null,
+          "replaces": {},
+          "network": [],
+          "regions": [
+            "*"
+          ],
+          "elements": 9,
+          "size": {
+            "download": 51096,
+            "unpacked": 260132
+          },
+          "sha256": "ff68fd2f95e124b875816afbab2a937c47f4bd885b611f0c8814bbad4d067fd6",
+          "url": "https://motom001.github.io/domusvox-registry/packages/furniture_home/furniture_home-2.0.0.zip",
+          "published": "2026-12-01T16:09:38Z"
+        },
         {
           "version": "1.0.0",
           "domusvox": ">=0.4.0",
