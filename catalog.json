@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "created": "2026-12-01T16:09:38Z",
+  "created": "2026-12-01T16:22:06Z",
   "site": "https://motom001.github.io/domusvox-registry",
   "packages": [
     {
@@ -129,8 +129,29 @@
           "url": "https://github.com/motom001/domusvox"
         }
       ],
-      "latest": "2.0.0",
+      "latest": "2.1.0",
       "versions": [
+        {
+          "version": "2.1.0",
+          "domusvox": ">=0.4.0",
+          "dependencies": {
+            "basis": ">=1.0.0"
+          },
+          "extends": null,
+          "replaces": {},
+          "network": [],
+          "regions": [
+            "*"
+          ],
+          "elements": 9,
+          "size": {
+            "download": 53038,
+            "unpacked": 270946
+          },
+          "sha256": "29c548a7f45f044fbef8ec4620fd4af412b8d4a60e52d9a1d46d7050eeac1dcf",
+          "url": "https://motom001.github.io/domusvox-registry/packages/furniture_home/furniture_home-2.1.0.zip",
+          "published": "2026-12-01T16:22:06Z"
+        },
         {
           "version": "2.0.0",
           "domusvox": ">=0.4.0",

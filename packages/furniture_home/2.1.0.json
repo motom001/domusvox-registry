@@ -1,0 +1,39 @@
+{
+  "id": "furniture_home",
+  "publisher": "domusvox",
+  "kind": "furniture",
+  "version": "2.1.0",
+  "name": {
+    "en": "Furniture for the home",
+    "de": "Möbel fürs Zuhause"
+  },
+  "description": {
+    "en": "Rocking chair, wood stove, modular wardrobes and cabinets with closed, mirror or glass fronts in colours of your choice, a bathroom mirror cabinet, and office furniture.",
+    "de": "Schaukelstuhl, Kaminofen, Systemschränke und Hängeschränke mit geschlossenen, Spiegel- oder Glasfronten in wählbaren Farben, Spiegelschrank fürs Bad und Büromöbel."
+  },
+  "licence": "CC0-1.0",
+  "authors": [
+    {
+      "name": "DomusVox contributors",
+      "url": "https://github.com/motom001/domusvox"
+    }
+  ],
+  "domusvox": ">=0.4.0",
+  "dependencies": {
+    "basis": ">=1.0.0"
+  },
+  "extends": null,
+  "replaces": {},
+  "network": [],
+  "regions": [
+    "*"
+  ],
+  "elements": 9,
+  "size": {
+    "download": 53038,
+    "unpacked": 270946
+  },
+  "sha256": "29c548a7f45f044fbef8ec4620fd4af412b8d4a60e52d9a1d46d7050eeac1dcf",
+  "url": "https://motom001.github.io/domusvox-registry/packages/furniture_home/furniture_home-2.1.0.zip",
+  "published": "2026-12-01T16:22:06Z"
+}
