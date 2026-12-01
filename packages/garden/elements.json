@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "elements": [
+    {
+      "key": "carport",
+      "category": "other",
+      "names": {
+        "en": "Carport",
+        "de": "Carport"
+      },
+      "spoken": {
+        "en": "Carport with a flat roof for one car, 3 by 5 metres",
+        "de": "Carport mit Flachdach für ein Auto, 3 mal 5 Meter"
+      },
+      "size": {
+        "width": 3,
+        "depth": 5,
+        "height": 2.4
+      },
+      "resize": {
+        "width": [
+          2.5,
+          8
+        ],
+        "depth": [
+          4,
+          9
+        ],
+        "height": [
+          2.1,
+          3.2
+        ]
+      },
+      "placement": {
+        "rule": "free"
+      },
+      "model": "models/carport.glb",
+      "symbol": "symbols/carport.svg"
+    },
+    {
+      "key": "well_pump",
+      "category": "appliance",
+      "names": {
+        "en": "Well pump",
+        "de": "Brunnenpumpe"
+      },
+      "spoken": {
+        "en": "Garden pump that lifts water from the well for watering",
+        "de": "Gartenpumpe, die Wasser aus dem Brunnen für die Bewässerung fördert"
+      },
+      "size": {
+        "width": 0.45,
+        "depth": 0.25,
+        "height": 0.35
+      },
+      "placement": {
+        "rule": "free"
+      },
+      "model": "models/well-pump.glb",
+      "symbol": "symbols/well-pump.svg"
+    },
+    {
+      "key": "watering_controller",
+      "category": "appliance",
+      "names": {
+        "en": "Watering controller at the tap",
+        "de": "Bewässerungssteuerung am Wasserhahn"
+      },
+      "spoken": {
+        "en": "Watering controller on the garden tap, measures the water used",
+        "de": "Bewässerungssteuerung am Gartenwasserhahn, misst das verbrauchte Wasser"
+      },
+      "size": {
+        "width": 0.09,
+        "depth": 0.12,
+        "height": 0.2,
+        "elevation": 0.5
+      },
+      "placement": {
+        "rule": "at-wall"
+      },
+      "model": "models/watering-controller.glb",
+      "symbol": "symbols/watering-controller.svg"
+    }
+  ]
+}

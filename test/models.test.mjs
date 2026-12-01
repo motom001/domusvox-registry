@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 
 const root = new URL("..", import.meta.url).pathname;
 
-for (const name of ["furniture_home", "electrical", "appliances", "building_services", "solar"]) {
+for (const name of ["furniture_home", "electrical", "appliances", "building_services", "solar", "garden", "seasonal"]) {
   test(`${name}: own models match their source in tools/models`, async () => {
     const { manifest, elements } = await import(`../tools/models/${name}.mjs`);
     const built = JSON.parse(readFileSync(`${root}packages/${manifest.id}/elements.json`, "utf8"));
@@ -44,7 +44,7 @@ function bounds(buffer) {
   return { min, max };
 }
 
-for (const name of ["furniture_home", "electrical", "appliances", "building_services", "solar"]) {
+for (const name of ["furniture_home", "electrical", "appliances", "building_services", "solar", "garden", "seasonal"]) {
   test(`${name}: every model fills its element's size, centred on the floor, within 5 mm`, () => {
     const { elements } = JSON.parse(readFileSync(`${root}packages/${name}/elements.json`, "utf8"));
     for (const e of elements) {

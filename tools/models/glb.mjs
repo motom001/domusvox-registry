@@ -118,6 +118,16 @@ export class Model {
     return this;
   }
 
+  /** A four-sided pyramid (a spike): base `w × d` centred on (x, y, z), apex `h` above, rotated like a box. */
+  pyramid(mat, { x = 0, y = 0, z = 0, w, h, d, rx = 0, ry = 0, rz = 0 }) {
+    const [a, c] = [w / 2, d / 2];
+    const v = [[-a, 0, -c], [a, 0, -c], [a, 0, c], [-a, 0, c]];
+    const top = [0, h, 0];
+    const faces = [[v[3], v[2], top], [v[2], v[1], top], [v[1], v[0], top], [v[0], v[3], top], [v[0], v[1], v[2], v[3]]];
+    this.#faces(mat, faces, place(x, y, z, rx, ry, rz));
+    return this;
+  }
+
   /** A cylinder standing on (x, y, z) along `axis` ("y" up, "x" or "z" lying). */
   cylinder(mat, { x = 0, y = 0, z = 0, r, h, segments = 12, axis = "y" }) {
     const ring = (yy) => Array.from({ length: segments }, (_, i) => {
