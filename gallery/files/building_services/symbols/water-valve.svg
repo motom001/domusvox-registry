@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3">
+  <title>Water connection</title>
+  <line x1="0" y1="2" x2="100" y2="2"/>
+  <path d="M50 2 V40"/>
+  <circle cx="50" cy="56" r="16"/>
+  <path d="M50 72 V98"/>
+</svg>

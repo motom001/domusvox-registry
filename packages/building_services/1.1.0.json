@@ -1,0 +1,39 @@
+{
+  "id": "building_services",
+  "publisher": "domusvox",
+  "kind": "elements",
+  "version": "1.1.0",
+  "name": {
+    "en": "Building services",
+    "de": "Haustechnik"
+  },
+  "description": {
+    "en": "Radiator with a classic or smart thermostat, fuse box, meters, instant water heater and hot water tank, water, washing machine and gas connections, floor drain, Wi-Fi access point, network switch, NAS and shower heads.",
+    "de": "Heizkörper mit klassischem oder smartem Thermostat, Sicherungskasten, Zähler, Durchlauferhitzer und Warmwasserspeicher, Wasser-, Waschmaschinen- und Gasanschluss, Bodenablauf, WLAN-Accesspoint, Switch, NAS und Duschköpfe."
+  },
+  "licence": "CC0-1.0",
+  "authors": [
+    {
+      "name": "DomusVox contributors",
+      "url": "https://github.com/motom001/domusvox"
+    }
+  ],
+  "domusvox": ">=0.4.0",
+  "dependencies": {
+    "basis": ">=1.0.0"
+  },
+  "extends": null,
+  "replaces": {},
+  "network": [],
+  "regions": [
+    "*"
+  ],
+  "elements": 18,
+  "size": {
+    "download": 68682,
+    "unpacked": 288137
+  },
+  "sha256": "c94bd845cb0c19b6911dccc3097479208289665c33c3f92d9fa9b73ae812381e",
+  "url": "https://motom001.github.io/domusvox-registry/packages/building_services/building_services-1.1.0.zip",
+  "published": "2026-12-01T22:24:37Z"
+}

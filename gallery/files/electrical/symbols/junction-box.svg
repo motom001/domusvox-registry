@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4">
+  <title>Junction box</title>
+  <line x1="0" y1="2" x2="100" y2="2"/>
+  <rect x="20" y="10" width="60" height="60"/>
+  <path d="M20 40 H0 M80 40 H100 M50 70 V100"/>
+</svg>
