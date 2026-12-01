@@ -38,6 +38,47 @@
       "symbol": "symbols/rocking-chair.svg"
     },
     {
+      "key": "wheeled_stool",
+      "category": "seating",
+      "names": {
+        "en": "Stool on castors",
+        "de": "Rollhocker"
+      },
+      "spoken": {
+        "en": "Height-adjustable stool on castors, as in a practice, with or without a backrest",
+        "de": "Höhenverstellbarer Rollhocker wie in der Arztpraxis, mit oder ohne Rückenlehne"
+      },
+      "size": {
+        "width": 0.55,
+        "depth": 0.55,
+        "height": 0.9
+      },
+      "resize": {
+        "height": [
+          0.7,
+          1.1
+        ]
+      },
+      "placement": {
+        "rule": "free"
+      },
+      "scanCategories": [
+        "chair"
+      ],
+      "optional": [
+        {
+          "node": "backrest",
+          "names": {
+            "en": "Backrest",
+            "de": "Rückenlehne"
+          },
+          "on": true
+        }
+      ],
+      "model": "models/wheeled-stool.glb",
+      "symbol": "symbols/wheeled-stool.svg"
+    },
+    {
       "key": "wood_stove",
       "category": "fireplace",
       "names": {

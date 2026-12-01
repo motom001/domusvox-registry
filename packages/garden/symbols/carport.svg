@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3">
+  <title>Carport</title>
+  <rect x="2" y="2" width="96" height="96" stroke-dasharray="8 5"/>
+  <rect x="2" y="2" width="6" height="6" fill="currentColor"/>
+  <rect x="92" y="2" width="6" height="6" fill="currentColor"/>
+  <rect x="2" y="92" width="6" height="6" fill="currentColor"/>
+  <rect x="92" y="92" width="6" height="6" fill="currentColor"/>
+  <path d="M2 2 L98 98 M98 2 L2 98" stroke-width="1"/>
+</svg>

@@ -1,11 +1,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, writeFileSync, mkdirSync, readFileSync, cpSync } from "node:fs";
+import { mkdtempSync, writeFileSync, mkdirSync, readFileSync, cpSync, existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { checkSvg, checkGlb, imageSize, checkPackage } from "../tools/check.mjs";
 import { packArchive, sha256, catalogFrom } from "../tools/build.mjs";
-import { galleryArchive, galleryEntries, galleryHtml } from "../tools/gallery.mjs";
+import { galleryArchive, galleryEntries, galleryHtml, openPlanEntries } from "../tools/gallery.mjs";
 import { packageDirs } from "../tools/check.mjs";
 import { CATEGORIES, PLACEMENTS, SCAN_CATEGORIES, LICENCES, KINDS, CONTENT_LICENCES } from "../tools/rules.mjs";
 
@@ -178,4 +178,17 @@ test("the gallery lists every CC0 model with a preview, and its ZIP is the same 
   const html = galleryHtml(entries, zip.length);
   assert.match(html, /CC0 1\.0/);
   assert.match(html, /files\/furniture_home\/models\/wood-stove\.glb/);
+  assert.match(html, /<dialog id="viewer"/);
+  const data = JSON.parse(html.match(/<script type="application\/json" id="models">(.*?)<\/script>/s)[1]);
+  assert.equal(data.length, entries.length);
+  assert.ok(data.some((d) => d.optional.length), "an element with optional parts");
+});
+
+test("openPlan3D's own objects come with a model and a preview", () => {
+  const openPlan = openPlanEntries();
+  assert.ok(openPlan.length > 100);
+  for (const e of openPlan) {
+    assert.ok(existsSync(e.source), `${e.id}: model missing`);
+    assert.ok(e.preview, `${e.id}: no preview; run npm run previews`);
+  }
 });

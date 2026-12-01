@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "id": "garden",
+  "publisher": "domusvox",
+  "kind": "elements",
+  "version": "1.0.0",
+  "name": {
+    "en": "Garden",
+    "de": "Garten"
+  },
+  "description": {
+    "en": "A carport with a flat roof, a well pump for garden watering and a watering controller at the garden tap.",
+    "de": "Ein Carport mit Flachdach, eine Brunnenpumpe für die Gartenbewässerung und eine Bewässerungssteuerung am Gartenwasserhahn."
+  },
+  "licence": "CC0-1.0",
+  "authors": [
+    {
+      "name": "DomusVox contributors",
+      "url": "https://github.com/motom001/domusvox"
+    }
+  ],
+  "source": "https://github.com/motom001/domusvox-registry/tree/main/tools/models",
+  "domusvox": ">=0.4.0",
+  "dependencies": {
+    "basis": ">=1.0.0"
+  },
+  "extends": null,
+  "content": {
+    "elements": "elements.json"
+  },
+  "network": [],
+  "regions": [
+    "*"
+  ]
+}

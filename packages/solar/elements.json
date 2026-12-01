@@ -1,0 +1,167 @@
+{
+  "schema": 1,
+  "elements": [
+    {
+      "key": "solar_module",
+      "category": "electrical",
+      "names": {
+        "en": "Solar module on a stand",
+        "de": "Solarmodul auf Ständer"
+      },
+      "spoken": {
+        "en": "Solar module on a stand, leaning south, for a flat roof or the garden",
+        "de": "Solarmodul auf einem Ständer, schräg gestellt, für Flachdach oder Garten"
+      },
+      "size": {
+        "width": 1.13,
+        "depth": 1,
+        "height": 1
+      },
+      "resize": {
+        "width": [
+          0.6,
+          2.4
+        ],
+        "depth": [
+          0.4,
+          1.8
+        ],
+        "height": [
+          0.5,
+          1.8
+        ]
+      },
+      "placement": {
+        "rule": "free"
+      },
+      "model": "models/solar-module.glb",
+      "symbol": "symbols/solar-module.svg"
+    },
+    {
+      "key": "balcony_solar_module",
+      "category": "electrical",
+      "names": {
+        "en": "Balcony solar module",
+        "de": "Balkonkraftwerk-Modul"
+      },
+      "spoken": {
+        "en": "Solar module hanging on the balcony railing",
+        "de": "Solarmodul am Balkongeländer"
+      },
+      "size": {
+        "width": 1.13,
+        "depth": 0.25,
+        "height": 1
+      },
+      "resize": {
+        "width": [
+          0.6,
+          2.4
+        ],
+        "height": [
+          0.6,
+          1.8
+        ]
+      },
+      "placement": {
+        "rule": "at-wall"
+      },
+      "model": "models/balcony-solar-module.glb",
+      "symbol": "symbols/balcony-solar-module.svg"
+    },
+    {
+      "key": "micro_inverter",
+      "category": "electrical",
+      "names": {
+        "en": "Micro inverter",
+        "de": "Mikro-Wechselrichter"
+      },
+      "spoken": {
+        "en": "Micro inverter for one or two solar modules",
+        "de": "Mikro-Wechselrichter für ein oder zwei Solarmodule"
+      },
+      "size": {
+        "width": 0.27,
+        "depth": 0.04,
+        "height": 0.18,
+        "elevation": 0.3
+      },
+      "placement": {
+        "rule": "at-wall"
+      },
+      "model": "models/micro-inverter.glb",
+      "symbol": "symbols/micro-inverter.svg"
+    },
+    {
+      "key": "inverter",
+      "category": "electrical",
+      "names": {
+        "en": "Inverter",
+        "de": "Wechselrichter"
+      },
+      "spoken": {
+        "en": "Inverter for a solar system, 1.2 metres above the floor",
+        "de": "Wechselrichter einer Solaranlage, 1,2 Meter über dem Boden"
+      },
+      "size": {
+        "width": 0.45,
+        "depth": 0.18,
+        "height": 0.5,
+        "elevation": 1.2
+      },
+      "resize": {
+        "width": [
+          0.3,
+          0.8
+        ],
+        "height": [
+          0.3,
+          0.9
+        ]
+      },
+      "placement": {
+        "rule": "at-wall"
+      },
+      "model": "models/inverter.glb",
+      "symbol": "symbols/inverter.svg"
+    },
+    {
+      "key": "home_battery",
+      "category": "electrical",
+      "names": {
+        "en": "Home battery",
+        "de": "Batteriespeicher"
+      },
+      "spoken": {
+        "en": "Home battery of stacked modules, 1 metre high",
+        "de": "Batteriespeicher aus gestapelten Modulen, 1 Meter hoch"
+      },
+      "size": {
+        "width": 0.6,
+        "depth": 0.25,
+        "height": 1
+      },
+      "resize": {
+        "width": [
+          0.4,
+          1
+        ],
+        "height": [
+          0.5,
+          2
+        ]
+      },
+      "placement": {
+        "rule": "at-wall"
+      },
+      "clearance": [
+        {
+          "side": "front",
+          "depth": 0.6
+        }
+      ],
+      "model": "models/home-battery.glb",
+      "symbol": "symbols/home-battery.svg"
+    }
+  ]
+}

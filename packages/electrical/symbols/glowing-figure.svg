@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4">
+  <title>Glowing glass figure</title>
+  <circle cx="50" cy="50" r="40"/>
+  <path d="M50 2 V14 M50 86 V98 M2 50 H14 M86 50 H98"/>
+  <circle cx="50" cy="50" r="12" fill="currentColor"/>
+</svg>

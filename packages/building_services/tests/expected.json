@@ -1,0 +1,17 @@
+{
+  "elements": [
+    "fuse_box",
+    "electricity_meter",
+    "water_meter",
+    "gas_meter",
+    "instant_water_heater",
+    "wifi_access_point",
+    "network_switch",
+    "nas",
+    "panel_radiator",
+    "rain_shower",
+    "head_shower",
+    "hand_shower",
+    "body_jet"
+  ]
+}

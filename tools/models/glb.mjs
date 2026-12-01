@@ -26,12 +26,16 @@ export const COLOURS = {
   amber: [0.8, 0.42, 0.08],
   green: [0.12, 0.38, 0.18],
   red: [0.5, 0.07, 0.05],
+  cell: [0.012, 0.025, 0.07],
+  ceramic: [0.02, 0.02, 0.022],
 };
 
 const MATERIAL_OPTIONS = {
   mirror: { roughness: 0.2 },
   glass: { roughness: 0.1, alpha: 0.35 },
   pane: { roughness: 0.1 },
+  cell: { roughness: 0.15, metallic: 0.3 },
+  ceramic: { roughness: 0.08 },
 };
 
 /** One model under construction. */
@@ -110,6 +114,16 @@ export class Model {
     ];
     const f = (...i) => i.map((k) => v[k]);
     const faces = [f(4, 5, 6, 7), f(1, 0, 3, 2), f(0, 4, 7, 3), f(5, 1, 2, 6), f(3, 7, 6, 2), f(0, 1, 5, 4)];
+    this.#faces(mat, faces, place(x, y, z, rx, ry, rz));
+    return this;
+  }
+
+  /** A four-sided pyramid (a spike): base `w × d` centred on (x, y, z), apex `h` above, rotated like a box. */
+  pyramid(mat, { x = 0, y = 0, z = 0, w, h, d, rx = 0, ry = 0, rz = 0 }) {
+    const [a, c] = [w / 2, d / 2];
+    const v = [[-a, 0, -c], [a, 0, -c], [a, 0, c], [-a, 0, c]];
+    const top = [0, h, 0];
+    const faces = [[v[3], v[2], top], [v[2], v[1], top], [v[1], v[0], top], [v[0], v[3], top], [v[0], v[1], v[2], v[3]]];
     this.#faces(mat, faces, place(x, y, z, rx, ry, rz));
     return this;
   }

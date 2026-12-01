@@ -304,6 +304,179 @@
       },
       "model": "models/smoke-alarm.glb",
       "symbol": "symbols/smoke-alarm.svg"
+    },
+    {
+      "key": "presence_sensor",
+      "category": "electrical",
+      "names": {
+        "en": "Presence sensor",
+        "de": "Präsenzmelder"
+      },
+      "spoken": {
+        "en": "Presence sensor on the ceiling, notices people sitting still",
+        "de": "Präsenzmelder an der Decke, erkennt auch ruhig sitzende Menschen"
+      },
+      "size": {
+        "width": 0.1,
+        "depth": 0.1,
+        "height": 0.05
+      },
+      "placement": {
+        "rule": "ceiling"
+      },
+      "model": "models/presence-sensor.glb",
+      "symbol": "symbols/presence-sensor.svg"
+    },
+    {
+      "key": "motion_sensor",
+      "category": "electrical",
+      "names": {
+        "en": "Motion sensor",
+        "de": "Bewegungsmelder"
+      },
+      "spoken": {
+        "en": "Motion sensor on the wall, 2.2 metres above the floor",
+        "de": "Bewegungsmelder an der Wand, 2,2 Meter über dem Boden"
+      },
+      "size": {
+        "width": 0.06,
+        "depth": 0.05,
+        "height": 0.08,
+        "elevation": 2.2
+      },
+      "placement": {
+        "rule": "at-wall"
+      },
+      "model": "models/motion-sensor.glb",
+      "symbol": "symbols/motion-sensor.svg"
+    },
+    {
+      "key": "water_leak_sensor",
+      "category": "electrical",
+      "names": {
+        "en": "Water leak sensor",
+        "de": "Wassermelder"
+      },
+      "spoken": {
+        "en": "Water leak sensor on the floor",
+        "de": "Wassermelder auf dem Boden"
+      },
+      "size": {
+        "width": 0.06,
+        "depth": 0.06,
+        "height": 0.025
+      },
+      "placement": {
+        "rule": "free"
+      },
+      "model": "models/water-leak-sensor.glb",
+      "symbol": "symbols/water-leak-sensor.svg"
+    },
+    {
+      "key": "climate_sensor",
+      "category": "electrical",
+      "names": {
+        "en": "Climate sensor",
+        "de": "Klimasensor"
+      },
+      "spoken": {
+        "en": "Sensor for temperature, humidity, CO2 or brightness, 1.5 metres above the floor",
+        "de": "Sensor für Temperatur, Luftfeuchte, CO2 oder Helligkeit, 1,5 Meter über dem Boden"
+      },
+      "size": {
+        "width": 0.06,
+        "depth": 0.02,
+        "height": 0.06,
+        "elevation": 1.5
+      },
+      "placement": {
+        "rule": "at-wall"
+      },
+      "model": "models/climate-sensor.glb",
+      "symbol": "symbols/climate-sensor.svg"
+    },
+    {
+      "key": "glowing_figure",
+      "category": "lighting",
+      "names": {
+        "en": "Glowing glass figure",
+        "de": "Leuchtende Glasfigur"
+      },
+      "spoken": {
+        "en": "Glass figure with a light inside, for the window sill, 25 centimetres high",
+        "de": "Glasfigur mit Licht im Inneren für die Fensterbank, 25 Zentimeter hoch"
+      },
+      "size": {
+        "width": 0.12,
+        "depth": 0.1,
+        "height": 0.25,
+        "elevation": 0.9
+      },
+      "resize": {
+        "width": [
+          0.06,
+          0.4
+        ],
+        "depth": [
+          0.06,
+          0.4
+        ],
+        "height": [
+          0.1,
+          0.8
+        ]
+      },
+      "placement": {
+        "rule": "free"
+      },
+      "modelFit": "uniform",
+      "model": "models/glowing-figure.glb",
+      "symbol": "symbols/glowing-figure.svg"
+    },
+    {
+      "key": "bell_push",
+      "category": "electrical",
+      "names": {
+        "en": "Doorbell push",
+        "de": "Klingeltaster"
+      },
+      "spoken": {
+        "en": "Doorbell push beside the front door, 1.3 metres above the ground",
+        "de": "Klingeltaster neben der Haustür, 1,3 Meter über dem Boden"
+      },
+      "size": {
+        "width": 0.08,
+        "depth": 0.025,
+        "height": 0.12,
+        "elevation": 1.3
+      },
+      "placement": {
+        "rule": "at-wall"
+      },
+      "model": "models/bell-push.glb",
+      "symbol": "symbols/bell-push.svg"
+    },
+    {
+      "key": "co_alarm",
+      "category": "electrical",
+      "names": {
+        "en": "Carbon monoxide alarm",
+        "de": "CO-Melder"
+      },
+      "spoken": {
+        "en": "Carbon monoxide alarm on the ceiling, near a stove or boiler",
+        "de": "Kohlenmonoxid-Melder an der Decke, nahe Ofen oder Therme"
+      },
+      "size": {
+        "width": 0.11,
+        "depth": 0.11,
+        "height": 0.05
+      },
+      "placement": {
+        "rule": "ceiling"
+      },
+      "model": "models/co-alarm.glb",
+      "symbol": "symbols/co-alarm.svg"
     }
   ]
 }

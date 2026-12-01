@@ -281,6 +281,14 @@ export async function checkPackage(dir) {
           }
         }
       }
+      for (const part of element.optional ?? []) {
+        for (const ref of [element.model, ...variants.map((v) => v.model)]) {
+          if (ref && names.has(ref) && !glbNodes(readFileSync(join(dir, ref))).includes(part.node)) {
+            errors.push(`${where}: optional part "${part.node}" is not a node in ${ref}`);
+          }
+        }
+      }
+      if (element.optional && !element.model) errors.push(`${where}: optional parts need a model`);
       if (element.moving && !element.model) errors.push(`${where}: moving parts need a model`);
       if (new Set((element.moving ?? []).map((p) => `${p.node}:${p.motion}`)).size !== (element.moving ?? []).length) {
         errors.push(`${where}: a node may have each motion once`);

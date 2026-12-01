@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "elements": [
+    {
+      "key": "window_decoration",
+      "category": "decor",
+      "names": {
+        "en": "Window decoration",
+        "de": "Fensterdeko"
+      },
+      "spoken": {
+        "en": "Decoration for the window sill that lights up",
+        "de": "Leuchtende Deko für die Fensterbank"
+      },
+      "size": {
+        "width": 0.45,
+        "depth": 0.08,
+        "height": 0.3,
+        "elevation": 0.9
+      },
+      "resize": {
+        "width": [
+          0.2,
+          0.9
+        ],
+        "height": [
+          0.15,
+          0.6
+        ]
+      },
+      "placement": {
+        "rule": "free"
+      },
+      "modelFit": "uniform",
+      "variants": [
+        {
+          "key": "candle_arch",
+          "names": {
+            "en": "Candle arch",
+            "de": "Schwibbogen"
+          },
+          "model": "models/window-decoration-candle-arch.glb"
+        },
+        {
+          "key": "easter_twigs",
+          "names": {
+            "en": "Twigs with Easter eggs",
+            "de": "Osterstrauch"
+          },
+          "model": "models/window-decoration-easter-twigs.glb"
+        }
+      ],
+      "model": "models/window-decoration-candle-arch.glb",
+      "symbol": "symbols/window-decoration.svg"
+    },
+    {
+      "key": "window_star",
+      "category": "decor",
+      "names": {
+        "en": "Window star",
+        "de": "Fensterstern"
+      },
+      "spoken": {
+        "en": "Glowing star hanging in the window",
+        "de": "Leuchtender Stern, der im Fenster hängt"
+      },
+      "size": {
+        "width": 0.3,
+        "depth": 0.3,
+        "height": 0.5,
+        "elevation": 1.5
+      },
+      "resize": {
+        "width": [
+          0.15,
+          0.6
+        ],
+        "depth": [
+          0.15,
+          0.6
+        ],
+        "height": [
+          0.2,
+          1.2
+        ]
+      },
+      "placement": {
+        "rule": "free"
+      },
+      "modelFit": "uniform",
+      "model": "models/window-star.glb",
+      "symbol": "symbols/window-star.svg"
+    },
+    {
+      "key": "hanging_star",
+      "category": "decor",
+      "names": {
+        "en": "Large star with many points",
+        "de": "Großer Stern mit vielen Zacken"
+      },
+      "spoken": {
+        "en": "Large glowing star with many points, hanging from the ceiling, 60 centimetres across",
+        "de": "Großer leuchtender Stern mit vielen Zacken, hängt von der Decke, 60 Zentimeter Durchmesser"
+      },
+      "size": {
+        "width": 0.6,
+        "depth": 0.6,
+        "height": 1
+      },
+      "resize": {
+        "width": [
+          0.3,
+          1.2
+        ],
+        "depth": [
+          0.3,
+          1.2
+        ],
+        "height": [
+          0.4,
+          2.5
+        ]
+      },
+      "placement": {
+        "rule": "ceiling"
+      },
+      "modelFit": "uniform",
+      "model": "models/hanging-star.glb",
+      "symbol": "symbols/hanging-star.svg"
+    }
+  ]
+}

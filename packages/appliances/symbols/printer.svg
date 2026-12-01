@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3">
+  <title>Printer</title>
+  <rect x="2" y="14" width="96" height="72"/>
+  <rect x="20" y="86" width="60" height="12"/>
+  <path d="M20 30 H80"/>
+</svg>

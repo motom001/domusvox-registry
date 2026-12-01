@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3">
+  <title>Home battery</title>
+  <rect x="10" y="10" width="80" height="80"/>
+  <rect x="40" y="2" width="20" height="8"/>
+  <path d="M30 70 H70 M30 50 H70 M30 30 H70"/>
+</svg>

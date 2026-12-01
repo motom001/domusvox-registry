@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4">
+  <title>Water leak sensor</title>
+  <circle cx="50" cy="50" r="44"/>
+  <path d="M50 22 Q30 50 36 62 A16 16 0 0 0 64 62 Q70 50 50 22 Z"/>
+</svg>

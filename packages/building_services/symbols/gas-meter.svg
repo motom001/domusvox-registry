@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3">
+  <title>Gas meter</title>
+  <rect x="10" y="2" width="80" height="70"/>
+  <rect x="26" y="14" width="48" height="14"/>
+  <path d="M50 36 Q36 52 44 62 Q50 56 50 50 Q56 56 58 62 Q66 52 50 36 Z"/>
+</svg>

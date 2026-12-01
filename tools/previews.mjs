@@ -24,7 +24,7 @@ renderer.setSize(${SIZE}, ${SIZE});
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 document.body.appendChild(renderer.domElement);
 const loader = new GLTFLoader();
-window.render = async (url, element, open) => {
+window.render = async (url, element, open, type = "image/png") => {
   const gltf = await loader.loadAsync(url);
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0xf3f1ec);
@@ -48,7 +48,7 @@ window.render = async (url, element, open) => {
   camera.position.copy(centre).addScaledVector(dir, radius / Math.sin((15 * Math.PI) / 180) * 1.05);
   camera.lookAt(centre);
   renderer.render(scene, camera);
-  return renderer.domElement.toDataURL("image/png");
+  return renderer.domElement.toDataURL(type, 0.82);
 };
 window.ready = true;
 </script></body></html>`;
@@ -79,6 +79,19 @@ for (const dir of packageDirs()) {
     for (const open of element.moving ? [false, true] : [false]) {
       const data = await tab.evaluate(([u, e, o]) => window.render(u, e, o), [url, element, open]);
       writeFileSync(join(out, `${id}-${element.key}${open ? "-open" : ""}.png`), Buffer.from(data.split(",")[1], "base64"));
+      count += 1;
+    }
+  }
+}
+// openPlan3D's own objects (gallery/openplan3d), smaller and as JPEG to keep the repository light.
+const snapshot = join(root, "gallery", "openplan3d", "catalog.json");
+if (existsSync(snapshot)) {
+  await tab.setViewportSize({ width: SIZE, height: SIZE });
+  for (const entry of JSON.parse(readFileSync(snapshot, "utf8")).models) {
+    const url = `/gallery/openplan3d/${entry.model}`;
+    for (const open of entry.moving.length ? [false, true] : [false]) {
+      const data = await tab.evaluate(([u, e, o]) => window.render(u, e, o, "image/jpeg"), [url, entry, open]);
+      writeFileSync(join(out, `openplan3d-${entry.id}${open ? "-open" : ""}.jpg`), Buffer.from(data.split(",")[1], "base64"));
       count += 1;
     }
   }

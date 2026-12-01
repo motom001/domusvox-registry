@@ -1,0 +1,9 @@
+{
+  "elements": [
+    "solar_module",
+    "balcony_solar_module",
+    "micro_inverter",
+    "inverter",
+    "home_battery"
+  ]
+}
