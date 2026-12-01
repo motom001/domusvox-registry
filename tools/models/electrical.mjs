@@ -73,13 +73,6 @@ function wallLight({ w, h, d }) {
   return m;
 }
 
-function roundCeilingLight({ w, h }) {
-  const m = new Model();
-  m.cylinder("white", { y: 0.01, r: w / 2, h: h - 0.01, segments: 20 });
-  m.cylinder("lamp", { y: 0, r: w / 2 - 0.01, h: 0.01, segments: 20 });
-  return m;
-}
-
 function chandelier(arms) {
   return ({ w, h }) => {
     const m = new Model();
@@ -150,11 +143,11 @@ export const manifest = {
   id: "electrical",
   publisher: "domusvox",
   kind: "elements",
-  version: "1.0.0",
+  version: "2.0.0",
   name: { en: "Electrical installation", de: "Elektroinstallation" },
   description: {
-    en: "Sockets, switches and network sockets; ceiling lights, chandeliers, pendants, spots, wall lights and LED strips; smoke alarms. Each at its usual height.",
-    de: "Steckdosen, Schalter und Netzwerkdosen; Deckenleuchten, Kronleuchter, Pendel, Strahler, Wandleuchten und LED-Leisten; Rauchmelder. Jeweils in der üblichen Höhe.",
+    en: "Sockets, switches and network sockets; a chandelier, pendants, spots, wall lights and LED strips; smoke alarms. Each at its usual height.",
+    de: "Steckdosen, Schalter und Netzwerkdosen; Kronleuchter, Pendel, Strahler, Wandleuchten und LED-Leisten; Rauchmelder. Jeweils in der üblichen Höhe.",
   },
   licence: "CC0-1.0",
   authors: [{ name: "DomusVox contributors", url: "https://github.com/motom001/domusvox" }],
@@ -180,20 +173,7 @@ export const elements = [
     build: socket,
     symbol: svg("Socket", `<line x1="50" y1="0" x2="50" y2="30"/>\n<line x1="14" y1="30" x2="86" y2="30"/>\n<path d="M14 30 A36 36 0 0 0 86 30"/>`),
   },
-  {
-    key: "double_socket",
-    category: "electrical",
-    names: { en: "Double socket", de: "Doppelsteckdose" },
-    spoken: { en: "Double socket, 30 centimetres above the floor", de: "Doppelsteckdose, 30 Zentimeter über dem Boden" },
-    size: { width: 0.15, depth: 0.02, height: 0.08, elevation: 0.3 },
-    resize: { width: [0.15, 0.37] },
-    placement: wall(),
-    build: socket,
-    symbol: svg(
-      "Double socket",
-      `<line x1="50" y1="0" x2="50" y2="30"/>\n<line x1="14" y1="30" x2="86" y2="30"/>\n<path d="M14 30 A36 36 0 0 0 86 30"/>\n<line x1="40" y1="70" x2="40" y2="92"/>\n<line x1="60" y1="70" x2="60" y2="92"/>`,
-    ),
-  },
+
   {
     key: "light_switch",
     category: "electrical",
@@ -227,48 +207,24 @@ export const elements = [
     build: pendant,
     symbol: svg("Pendant light", `<circle cx="50" cy="50" r="44"/>\n<path d="M19 19 L81 81 M81 19 L19 81"/>\n<circle cx="50" cy="50" r="8" fill="currentColor"/>`),
   },
+
   {
-    key: "ceiling_light_small",
+    key: "chandelier",
     category: "lighting",
-    names: { en: "Small round ceiling light", de: "Kleine runde Deckenleuchte" },
-    spoken: { en: "Small round ceiling light, 30 centimetres across", de: "Kleine runde Deckenleuchte, 30 Zentimeter Durchmesser" },
-    size: { width: 0.3, depth: 0.3, height: 0.08 },
-    resize: { width: [0.15, 0.8], depth: [0.15, 0.8] },
-    placement: { rule: "ceiling" },
-    modelFit: "uniform",
-    build: roundCeilingLight,
-    symbol: svg("Small round ceiling light", `<circle cx="50" cy="50" r="44"/>\n<path d="M19 19 L81 81 M81 19 L19 81"/>`),
-  },
-  {
-    key: "chandelier_5",
-    category: "lighting",
-    names: { en: "Chandelier with five arms", de: "Kronleuchter mit fünf Armen" },
-    spoken: { en: "Chandelier with five arms, hangs 70 centimetres", de: "Kronleuchter mit fünf Armen, hängt 70 Zentimeter" },
+    names: { en: "Chandelier", de: "Kronleuchter" },
+    spoken: { en: "Chandelier with six arms, hangs 70 centimetres", de: "Kronleuchter mit sechs Armen, hängt 70 Zentimeter" },
     size: { width: 0.7, depth: 0.7, height: 0.7 },
-    resize: { width: [0.4, 1.4], depth: [0.4, 1.4], height: [0.4, 1.5] },
+    resize: { width: [0.4, 1.6], depth: [0.4, 1.6], height: [0.4, 1.6] },
     placement: { rule: "ceiling" },
     modelFit: "uniform",
-    build: chandelier(5),
+    build: chandelier(6),
     symbol: svg(
-      "Chandelier with five arms",
-      `<circle cx="50" cy="50" r="44"/>\n<path d="M19 19 L81 81 M81 19 L19 81"/>\n${[0, 1, 2, 3, 4].map((i) => `<circle cx="${(50 + 44 * Math.cos((i / 5) * 2 * Math.PI - Math.PI / 2)).toFixed(1)}" cy="${(50 + 44 * Math.sin((i / 5) * 2 * Math.PI - Math.PI / 2)).toFixed(1)}" r="5" fill="currentColor"/>`).join("\n")}`,
+      "Chandelier",
+      `<circle cx="50" cy="50" r="44"/>\n<path d="M19 19 L81 81 M81 19 L19 81"/>\n${[0, 1, 2, 3, 4, 5].map((i) => `<circle cx="${(50 + 44 * Math.cos((i / 6) * 2 * Math.PI - Math.PI / 2)).toFixed(1)}" cy="${(50 + 44 * Math.sin((i / 6) * 2 * Math.PI - Math.PI / 2)).toFixed(1)}" r="5" fill="currentColor"/>`).join("\n")}`,
     ),
   },
-  {
-    key: "chandelier_7",
-    category: "lighting",
-    names: { en: "Chandelier with seven arms", de: "Kronleuchter mit sieben Armen" },
-    spoken: { en: "Chandelier with seven arms, hangs 80 centimetres", de: "Kronleuchter mit sieben Armen, hängt 80 Zentimeter" },
-    size: { width: 0.85, depth: 0.85, height: 0.8 },
-    resize: { width: [0.5, 1.6], depth: [0.5, 1.6], height: [0.4, 1.6] },
-    placement: { rule: "ceiling" },
-    modelFit: "uniform",
-    build: chandelier(7),
-    symbol: svg(
-      "Chandelier with seven arms",
-      `<circle cx="50" cy="50" r="44"/>\n<path d="M19 19 L81 81 M81 19 L19 81"/>\n${[0, 1, 2, 3, 4, 5, 6].map((i) => `<circle cx="${(50 + 44 * Math.cos((i / 7) * 2 * Math.PI - Math.PI / 2)).toFixed(1)}" cy="${(50 + 44 * Math.sin((i / 7) * 2 * Math.PI - Math.PI / 2)).toFixed(1)}" r="4" fill="currentColor"/>`).join("\n")}`,
-    ),
-  },
+
+
   {
     key: "recessed_spot",
     category: "lighting",
