@@ -8,14 +8,17 @@ Pieces that a plain home plan misses, each with a plan symbol, a light 3D model 
 | Rocking chair | 0.65 × 0.95 × 1.05 m | own |
 | Bar stool | 0.4 × 0.4 × 0.75 m | Kenney |
 | Wood stove, free-standing with a flue pipe into the wall | 0.55 × 0.65 × 1.45 m | own |
-| Wardrobe with doors | 1.0 × 0.58 × 2.36 m | own |
-| Wardrobe with mirror doors | 1.0 × 0.58 × 2.36 m | own |
-| Wardrobe with sliding doors | 1.5 × 0.66 × 2.36 m | own |
+| Modular wardrobe: closed, mirror, mirror at the top, glass, glass at the top | 1.0 × 0.58 × 2.36 m | own |
+| Wardrobe with sliding doors: one mirror, closed, both mirrors | 1.5 × 0.66 × 2.36 m | own |
+| Wall cabinet: closed, glass, mirror | 0.8 × 0.35 × 0.6 m, hung at 1.4 m | own |
+| Bathroom mirror cabinet with light | 0.8 × 0.16 × 0.7 m, hung at 1.2 m | own |
 | Desk | 1.6 × 0.8 × 0.74 m | own |
 | Office chair | 0.65 × 0.65 × 1.1 m | Kenney |
 | Drawer pedestal on castors | 0.43 × 0.58 × 0.6 m | own |
 | Filing cabinet | 0.8 × 0.42 × 1.5 m | own |
 | Sideboard with doors | 1.6 × 0.45 × 0.75 m | own |
+
+Cabinets, wardrobes, the sideboard, the pedestal and the filing cabinet have two colour slots, **body** and **fronts**, each with nine colours (white, light grey, dark grey, black-brown, oak, white-stained oak, walnut, beige, sage green); the desk lets people choose the colour of its top. Fronts are `variants` with a model each.
 
 The wardrobes follow the usual grid of modular wardrobe systems (50 and 100 cm wide, 58 cm deep, 201 or 236 cm high) and can be resized; they are generic and copy no brand.
 

@@ -8,13 +8,16 @@ export const COLOURS = {
   wood: [0.896, 0.602, 0.393],
   woodDark: [0.45, 0.27, 0.15],
   white: [0.86, 0.86, 0.84],
+  // colour slots people can change: "body" (carcass) and "front" (doors, drawer fronts)
+  body: [0.86, 0.86, 0.84],
   front: [0.93, 0.92, 0.89],
   grey: [0.369, 0.467, 0.467],
   metal: [0.741, 0.823, 0.84],
   dark: [0.06, 0.06, 0.065],
-  glass: [0.02, 0.02, 0.025],
+  pane: [0.02, 0.02, 0.025],
   fire: [1.0, 0.42, 0.08],
   mirror: [0.55, 0.66, 0.74],
+  glass: [0.62, 0.74, 0.8],
   fabric: [0.943, 0.367, 0.343],
   lamp: [1.0, 0.914, 0.588],
   brass: [0.62, 0.42, 0.16],
@@ -23,14 +26,20 @@ export const COLOURS = {
   red: [0.5, 0.07, 0.05],
 };
 
+const MATERIAL_OPTIONS = {
+  mirror: { roughness: 0.2 },
+  glass: { roughness: 0.1, alpha: 0.35 },
+  pane: { roughness: 0.1 },
+};
+
 /** One model under construction. */
 export class Model {
   constructor() {
     this.materials = new Map(); // name → { colour, metallic, roughness, emissive, parts: [] }
   }
 
-  material(name, colour, { metallic = 0, roughness = 1, emissive = null } = {}) {
-    if (!this.materials.has(name)) this.materials.set(name, { colour, metallic, roughness, emissive, positions: [], normals: [], indices: [] });
+  material(name, colour, { metallic = 0, roughness = 1, emissive = null, alpha = 1 } = {}) {
+    if (!this.materials.has(name)) this.materials.set(name, { colour, metallic, roughness, emissive, alpha, positions: [], normals: [], indices: [] });
     return name;
   }
 
@@ -38,7 +47,7 @@ export class Model {
     if (!this.materials.has(name)) {
       const colour = COLOURS[name];
       if (!colour) throw new Error(`unknown material ${name}`);
-      this.material(name, colour, name === "mirror" ? { metallic: 0, roughness: 0.2 } : name === "glass" ? { roughness: 0.1 } : {});
+      this.material(name, colour, MATERIAL_OPTIONS[name] ?? {});
     }
     return this.materials.get(name);
   }
@@ -135,7 +144,8 @@ export class Model {
       meshes: [{ name, primitives }],
       materials: mats.map(([key, m]) => ({
         name: key,
-        pbrMetallicRoughness: { baseColorFactor: [...m.colour, 1], metallicFactor: m.metallic, roughnessFactor: m.roughness },
+        pbrMetallicRoughness: { baseColorFactor: [...m.colour, m.alpha], metallicFactor: m.metallic, roughnessFactor: m.roughness },
+        ...(m.alpha < 1 ? { alphaMode: "BLEND", doubleSided: true } : {}),
         ...(m.emissive ? { emissiveFactor: m.emissive } : {}),
       })),
       accessors,

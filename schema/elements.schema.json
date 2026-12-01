@@ -85,6 +85,49 @@
         "model": { "type": "string", "pattern": "^[a-z0-9_/.-]+\\.glb$", "description": "3D model (glTF binary), light enough for the tablet. Metres, Y up, origin at the centre of the footprint on the floor, front towards +Z (the room side for elements at a wall). Without a model the 3D view draws a block of size." },
         "modelDetailed": { "type": "string", "pattern": "^models/detailed/[a-z0-9_/.-]+\\.glb$", "description": "Optional heavier model with more detail for desktops, under models/detailed/; same convention as model." },
         "modelFit": { "enum": ["stretch", "uniform"], "description": "How the model is brought to the chosen size: stretch each side (default) or keep proportions and fit inside." },
+        "variants": {
+          "type": "array",
+          "description": "Versions of the element that differ in looks only, e.g. the fronts of a wardrobe. The first is the default and its model is the element's model.",
+          "minItems": 2,
+          "maxItems": 12,
+          "items": {
+            "type": "object",
+            "required": ["key", "names", "model"],
+            "properties": {
+              "key": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,39}$" },
+              "names": { "$ref": "#/$defs/texts" },
+              "model": { "type": "string", "pattern": "^[a-z0-9_/.-]+\\.glb$" },
+              "symbol": { "type": "string", "pattern": "^[a-z0-9_/.-]+\\.svg$" }
+            }
+          }
+        },
+        "colours": {
+          "type": "array",
+          "description": "Parts whose colour people choose, e.g. body and front. slot is the name of a material in every model of the element; the first option is the default.",
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "required": ["slot", "names", "options"],
+            "properties": {
+              "slot": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,19}$" },
+              "names": { "$ref": "#/$defs/texts" },
+              "options": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 24,
+                "items": {
+                  "type": "object",
+                  "required": ["key", "names", "value"],
+                  "properties": {
+                    "key": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,39}$" },
+                    "names": { "$ref": "#/$defs/texts" },
+                    "value": { "type": "string", "pattern": "^#[0-9a-f]{6}$", "description": "sRGB colour" }
+                  }
+                }
+              }
+            }
+          }
+        },
         "scanCategories": {
           "type": "array",
           "items": { "enum": ["bathtub", "bed", "chair", "dishwasher", "fireplace", "oven", "refrigerator", "sink", "sofa", "stairs", "storage", "stove", "table", "television", "toilet", "washerDryer"] }

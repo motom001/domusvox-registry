@@ -79,6 +79,17 @@ export function readGlbJson(buffer) {
  * Light models only: no external files, a triangle budget for the tablet
  * (a larger one for detailed desktop models).
  */
+/** Material names of a GLB, for colour slots. */
+export function glbMaterials(buffer) {
+  try {
+    const length = buffer.readUInt32LE(12);
+    const json = JSON.parse(buffer.subarray(20, 20 + length).toString("utf8"));
+    return (json.materials ?? []).map((m) => m.name);
+  } catch {
+    return [];
+  }
+}
+
 export function checkGlb(buffer, maxTriangles = LIMITS.triangles) {
   const problems = [];
   let gltf;
@@ -237,8 +248,18 @@ export async function checkPackage(dir) {
       const where = `${elementsPath}/elements/${index}`;
       if (keys.has(element.key)) errors.push(`${where}: key "${element.key}" is used twice`);
       keys.add(element.key);
-      for (const ref of [element.symbol, element.model, element.modelDetailed]) {
+      const variants = element.variants ?? [];
+      for (const ref of [element.symbol, element.model, element.modelDetailed, ...variants.flatMap((v) => [v.model, v.symbol])]) {
         if (ref && !names.has(ref)) errors.push(`${where}: file ${ref} is missing`);
+      }
+      if (variants.length && variants[0].model !== element.model) errors.push(`${where}: the first variant is the default; its model must be the element's model`);
+      if (new Set(variants.map((v) => v.key)).size !== variants.length) errors.push(`${where}: variant keys must differ`);
+      for (const colour of element.colours ?? []) {
+        for (const ref of [element.model, ...variants.map((v) => v.model)]) {
+          if (ref && names.has(ref) && !glbMaterials(readFileSync(join(dir, ref))).includes(colour.slot)) {
+            errors.push(`${where}: colour slot "${colour.slot}" is not a material in ${ref}`);
+          }
+        }
       }
       const rule = element.placement?.rule;
       if ((rule === "under" || rule === "on") && !(element.placement.categories ?? []).length) {

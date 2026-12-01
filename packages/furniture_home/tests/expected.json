@@ -6,12 +6,13 @@
     "bar_stool",
     "wood_stove",
     "wardrobe",
-    "wardrobe_mirror",
     "wardrobe_sliding",
     "desk",
     "office_chair",
     "drawer_pedestal",
     "filing_cabinet",
-    "sideboard"
+    "sideboard",
+    "wall_cabinet",
+    "mirror_cabinet"
   ]
 }

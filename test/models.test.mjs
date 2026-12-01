@@ -12,11 +12,15 @@ for (const name of ["furniture_home", "electrical"]) {
       built.elements.map((e) => e.key),
       elements.map((e) => e.key),
     );
-    for (const element of elements.filter((e) => e.build)) {
+    const same = (bytes, path, what) =>
+      assert.ok(Buffer.from(bytes).equals(readFileSync(`${root}packages/${manifest.id}/${path}`)), `${what}: run node tools/models/build.mjs ${name}`);
+    for (const element of elements) {
       const { width: w, height: h, depth: d } = element.size;
-      const bytes = element.build({ w, h, d }).toGlb(element.key);
-      const file = readFileSync(`${root}packages/${manifest.id}/models/${element.key.replaceAll("_", "-")}.glb`);
-      assert.ok(Buffer.from(bytes).equals(file), `${element.key}: run node tools/models/build.mjs ${name}`);
+      const file = element.key.replaceAll("_", "-");
+      if (element.build) same(element.build({ w, h, d }).toGlb(element.key), `models/${file}.glb`, element.key);
+      for (const v of element.variants ?? []) {
+        same(v.build({ w, h, d }).toGlb(`${element.key}.${v.key}`), `models/${file}-${v.key.replaceAll("_", "-")}.glb`, `${element.key}.${v.key}`);
+      }
     }
   });
 }

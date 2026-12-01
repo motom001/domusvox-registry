@@ -16,7 +16,15 @@ mkdirSync(join(root, "symbols"), { recursive: true });
 const out = [];
 for (const { build, kenney, symbol, ...element } of elements) {
   const file = element.key.replaceAll("_", "-");
-  if (build) {
+  if (element.variants) {
+    element.variants = element.variants.map(({ build: buildVariant, ...variant }) => {
+      const { width: w, height: h, depth: d } = element.size;
+      const path = `models/${file}-${variant.key.replaceAll("_", "-")}.glb`;
+      writeFileSync(join(root, path), buildVariant({ w, h, d }).toGlb(`${element.key}.${variant.key}`));
+      return { ...variant, model: path };
+    });
+    element.model = element.variants[0].model;
+  } else if (build) {
     const { width: w, height: h, depth: d } = element.size;
     const model = build({ w, h, d });
     writeFileSync(join(root, "models", `${file}.glb`), model.toGlb(element.key));
