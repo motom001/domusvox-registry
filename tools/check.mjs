@@ -90,6 +90,17 @@ export function glbMaterials(buffer) {
   }
 }
 
+/** Names of the nodes in a GLB (moving parts are named nodes). */
+export function glbNodes(buffer) {
+  try {
+    const length = buffer.readUInt32LE(12);
+    const json = JSON.parse(buffer.subarray(20, 20 + length).toString("utf8"));
+    return (json.nodes ?? []).map((n) => n.name).filter(Boolean);
+  } catch {
+    return [];
+  }
+}
+
 export function checkGlb(buffer, maxTriangles = LIMITS.triangles) {
   const problems = [];
   let gltf;
@@ -260,6 +271,19 @@ export async function checkPackage(dir) {
             errors.push(`${where}: colour slot "${colour.slot}" is not a material in ${ref}`);
           }
         }
+      }
+      for (const part of element.moving ?? []) {
+        const turns = part.motion === "swing" || part.motion === "tilt";
+        if (!turns && Math.abs(part.open) > 5) errors.push(`${where}: "${part.node}" slides ${part.open} m; at most 5 m`);
+        for (const ref of [element.model, ...variants.map((v) => v.model)]) {
+          if (ref && names.has(ref) && !glbNodes(readFileSync(join(dir, ref))).includes(part.node)) {
+            errors.push(`${where}: moving part "${part.node}" is not a node in ${ref}`);
+          }
+        }
+      }
+      if (element.moving && !element.model) errors.push(`${where}: moving parts need a model`);
+      if (new Set((element.moving ?? []).map((p) => `${p.node}:${p.motion}`)).size !== (element.moving ?? []).length) {
+        errors.push(`${where}: a node may have each motion once`);
       }
       const rule = element.placement?.rule;
       if ((rule === "under" || rule === "on") && !(element.placement.categories ?? []).length) {

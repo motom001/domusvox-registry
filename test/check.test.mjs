@@ -5,6 +5,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { checkSvg, checkGlb, imageSize, checkPackage } from "../tools/check.mjs";
 import { packArchive, sha256, catalogFrom } from "../tools/build.mjs";
+import { galleryArchive, galleryEntries, galleryHtml } from "../tools/gallery.mjs";
+import { packageDirs } from "../tools/check.mjs";
 import { CATEGORIES, PLACEMENTS, SCAN_CATEGORIES, LICENCES, KINDS, CONTENT_LICENCES } from "../tools/rules.mjs";
 
 const root = new URL("..", import.meta.url).pathname;
@@ -117,6 +119,22 @@ test("a detailed model needs a light one and lives under models/detailed/", asyn
   assert.match(text, /door\.glb is missing/);
 });
 
+test("moving parts must be nodes of the model (#213)", async () => {
+  const dir = join(mkdtempSync(join(tmpdir(), "dvreg-")), "furniture_home");
+  cpSync(join(root, "packages/furniture_home"), dir, { recursive: true });
+  const elements = JSON.parse(readFileSync(join(dir, "elements.json"), "utf8"));
+  const stove = elements.elements.find((e) => e.key === "wood_stove");
+  assert.ok((await checkPackage(dir)).errors.length === 0);
+  stove.moving[0].node = "lid";
+  stove.moving.push({ ...stove.moving[1] });
+  stove.moving.push({ node: "ash_drawer", names: { en: "x", de: "x" }, motion: "lift", axis: "y", open: 9 });
+  writeFileSync(join(dir, "elements.json"), JSON.stringify(elements));
+  const text = (await checkPackage(dir)).errors.join("\n");
+  assert.match(text, /moving part "lid" is not a node in models\/wood-stove\.glb/);
+  assert.match(text, /each motion once/);
+  assert.match(text, /slides 9 m; at most 5 m/);
+});
+
 test("archives are the same for the same files", () => {
   const a = packArchive(join(root, "packages/basis"), "basis");
   const b = packArchive(fixture(), "basis");
@@ -146,4 +164,18 @@ test("the template passes once copied to its folder name", async () => {
   cpSync(join(root, "template"), dir, { recursive: true });
   const { errors } = await checkPackage(dir);
   assert.deepEqual(errors, []);
+});
+
+test("the gallery lists every CC0 model with a preview, and its ZIP is the same each time", () => {
+  const entries = galleryEntries(packageDirs());
+  assert.ok(entries.length > 0);
+  for (const e of entries) {
+    assert.ok(e.preview, `${e.package}:${e.key} has no preview; run npm run previews`);
+    if (e.moving.length) assert.ok(e.previewOpen, `${e.package}:${e.key} has no open preview`);
+  }
+  const zip = galleryArchive(entries);
+  assert.equal(sha256(zip), sha256(galleryArchive(entries)));
+  const html = galleryHtml(entries, zip.length);
+  assert.match(html, /CC0 1\.0/);
+  assert.match(html, /files\/furniture_home\/models\/wood-stove\.glb/);
 });
