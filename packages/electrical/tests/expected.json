@@ -1,0 +1,18 @@
+{
+  "elements": [
+    "socket",
+    "double_socket",
+    "light_switch",
+    "network_socket",
+    "pendant_light",
+    "ceiling_light_small",
+    "chandelier_5",
+    "chandelier_7",
+    "recessed_spot",
+    "wall_light",
+    "wall_uplight",
+    "wall_light_stained_glass",
+    "led_strip",
+    "smoke_alarm"
+  ]
+}

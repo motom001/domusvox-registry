@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4">
+  <title>Wall light with stained-glass shade</title>
+  <line x1="0" y1="2" x2="100" y2="2"/>
+  <line x1="50" y1="2" x2="50" y2="20"/>
+  <circle cx="50" cy="56" r="36"/>
+  <path d="M25 31 L75 81 M75 31 L25 81"/>
+</svg>

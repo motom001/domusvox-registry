@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "id": "electrical",
+  "publisher": "domusvox",
+  "kind": "elements",
+  "version": "1.0.0",
+  "name": {
+    "en": "Electrical installation",
+    "de": "Elektroinstallation"
+  },
+  "description": {
+    "en": "Sockets, switches and network sockets; ceiling lights, chandeliers, pendants, spots, wall lights and LED strips; smoke alarms. Each at its usual height.",
+    "de": "Steckdosen, Schalter und Netzwerkdosen; Deckenleuchten, Kronleuchter, Pendel, Strahler, Wandleuchten und LED-Leisten; Rauchmelder. Jeweils in der üblichen Höhe."
+  },
+  "licence": "CC0-1.0",
+  "authors": [
+    {
+      "name": "DomusVox contributors",
+      "url": "https://github.com/motom001/domusvox"
+    }
+  ],
+  "source": "https://github.com/motom001/domusvox-registry/tree/main/tools/models",
+  "domusvox": ">=0.4.0",
+  "dependencies": {
+    "basis": ">=1.0.0"
+  },
+  "extends": null,
+  "content": {
+    "elements": "elements.json"
+  },
+  "network": [],
+  "regions": [
+    "*"
+  ]
+}

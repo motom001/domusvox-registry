@@ -1,0 +1,408 @@
+{
+  "schema": 1,
+  "elements": [
+    {
+      "key": "socket",
+      "category": "electrical",
+      "names": {
+        "en": "Socket",
+        "de": "Steckdose"
+      },
+      "spoken": {
+        "en": "Socket, 30 centimetres above the floor",
+        "de": "Steckdose, 30 Zentimeter über dem Boden"
+      },
+      "size": {
+        "width": 0.08,
+        "depth": 0.02,
+        "height": 0.08,
+        "elevation": 0.3
+      },
+      "placement": {
+        "rule": "at-wall"
+      },
+      "model": "models/socket.glb",
+      "symbol": "symbols/socket.svg"
+    },
+    {
+      "key": "double_socket",
+      "category": "electrical",
+      "names": {
+        "en": "Double socket",
+        "de": "Doppelsteckdose"
+      },
+      "spoken": {
+        "en": "Double socket, 30 centimetres above the floor",
+        "de": "Doppelsteckdose, 30 Zentimeter über dem Boden"
+      },
+      "size": {
+        "width": 0.15,
+        "depth": 0.02,
+        "height": 0.08,
+        "elevation": 0.3
+      },
+      "resize": {
+        "width": [
+          0.15,
+          0.37
+        ]
+      },
+      "placement": {
+        "rule": "at-wall"
+      },
+      "model": "models/double-socket.glb",
+      "symbol": "symbols/double-socket.svg"
+    },
+    {
+      "key": "light_switch",
+      "category": "electrical",
+      "names": {
+        "en": "Light switch",
+        "de": "Lichtschalter"
+      },
+      "spoken": {
+        "en": "Light switch, 1.05 metres above the floor",
+        "de": "Lichtschalter, 1,05 Meter über dem Boden"
+      },
+      "size": {
+        "width": 0.08,
+        "depth": 0.02,
+        "height": 0.08,
+        "elevation": 1.05
+      },
+      "resize": {
+        "width": [
+          0.08,
+          0.3
+        ]
+      },
+      "placement": {
+        "rule": "at-wall"
+      },
+      "model": "models/light-switch.glb",
+      "symbol": "symbols/light-switch.svg"
+    },
+    {
+      "key": "network_socket",
+      "category": "electrical",
+      "names": {
+        "en": "Network socket",
+        "de": "Netzwerkdose"
+      },
+      "spoken": {
+        "en": "Network socket for two cables, 30 centimetres above the floor",
+        "de": "Netzwerkdose für zwei Kabel, 30 Zentimeter über dem Boden"
+      },
+      "size": {
+        "width": 0.08,
+        "depth": 0.02,
+        "height": 0.08,
+        "elevation": 0.3
+      },
+      "placement": {
+        "rule": "at-wall"
+      },
+      "model": "models/network-socket.glb",
+      "symbol": "symbols/network-socket.svg"
+    },
+    {
+      "key": "pendant_light",
+      "category": "lighting",
+      "names": {
+        "en": "Pendant light",
+        "de": "Pendelleuchte"
+      },
+      "spoken": {
+        "en": "Pendant light, hangs 80 centimetres from the ceiling",
+        "de": "Pendelleuchte, hängt 80 Zentimeter von der Decke"
+      },
+      "size": {
+        "width": 0.4,
+        "depth": 0.4,
+        "height": 0.8
+      },
+      "resize": {
+        "width": [
+          0.15,
+          1.2
+        ],
+        "depth": [
+          0.15,
+          1.2
+        ],
+        "height": [
+          0.3,
+          2
+        ]
+      },
+      "placement": {
+        "rule": "ceiling"
+      },
+      "modelFit": "uniform",
+      "model": "models/pendant-light.glb",
+      "symbol": "symbols/pendant-light.svg"
+    },
+    {
+      "key": "ceiling_light_small",
+      "category": "lighting",
+      "names": {
+        "en": "Small round ceiling light",
+        "de": "Kleine runde Deckenleuchte"
+      },
+      "spoken": {
+        "en": "Small round ceiling light, 30 centimetres across",
+        "de": "Kleine runde Deckenleuchte, 30 Zentimeter Durchmesser"
+      },
+      "size": {
+        "width": 0.3,
+        "depth": 0.3,
+        "height": 0.08
+      },
+      "resize": {
+        "width": [
+          0.15,
+          0.8
+        ],
+        "depth": [
+          0.15,
+          0.8
+        ]
+      },
+      "placement": {
+        "rule": "ceiling"
+      },
+      "modelFit": "uniform",
+      "model": "models/ceiling-light-small.glb",
+      "symbol": "symbols/ceiling-light-small.svg"
+    },
+    {
+      "key": "chandelier_5",
+      "category": "lighting",
+      "names": {
+        "en": "Chandelier with five arms",
+        "de": "Kronleuchter mit fünf Armen"
+      },
+      "spoken": {
+        "en": "Chandelier with five arms, hangs 70 centimetres",
+        "de": "Kronleuchter mit fünf Armen, hängt 70 Zentimeter"
+      },
+      "size": {
+        "width": 0.7,
+        "depth": 0.7,
+        "height": 0.7
+      },
+      "resize": {
+        "width": [
+          0.4,
+          1.4
+        ],
+        "depth": [
+          0.4,
+          1.4
+        ],
+        "height": [
+          0.4,
+          1.5
+        ]
+      },
+      "placement": {
+        "rule": "ceiling"
+      },
+      "modelFit": "uniform",
+      "model": "models/chandelier-5.glb",
+      "symbol": "symbols/chandelier-5.svg"
+    },
+    {
+      "key": "chandelier_7",
+      "category": "lighting",
+      "names": {
+        "en": "Chandelier with seven arms",
+        "de": "Kronleuchter mit sieben Armen"
+      },
+      "spoken": {
+        "en": "Chandelier with seven arms, hangs 80 centimetres",
+        "de": "Kronleuchter mit sieben Armen, hängt 80 Zentimeter"
+      },
+      "size": {
+        "width": 0.85,
+        "depth": 0.85,
+        "height": 0.8
+      },
+      "resize": {
+        "width": [
+          0.5,
+          1.6
+        ],
+        "depth": [
+          0.5,
+          1.6
+        ],
+        "height": [
+          0.4,
+          1.6
+        ]
+      },
+      "placement": {
+        "rule": "ceiling"
+      },
+      "modelFit": "uniform",
+      "model": "models/chandelier-7.glb",
+      "symbol": "symbols/chandelier-7.svg"
+    },
+    {
+      "key": "recessed_spot",
+      "category": "lighting",
+      "names": {
+        "en": "Recessed spotlight",
+        "de": "Einbaustrahler"
+      },
+      "spoken": {
+        "en": "Recessed spotlight in the ceiling",
+        "de": "Einbaustrahler in der Decke"
+      },
+      "size": {
+        "width": 0.09,
+        "depth": 0.09,
+        "height": 0.01
+      },
+      "placement": {
+        "rule": "ceiling"
+      },
+      "model": "models/recessed-spot.glb",
+      "symbol": "symbols/recessed-spot.svg"
+    },
+    {
+      "key": "wall_light",
+      "category": "lighting",
+      "names": {
+        "en": "Wall light",
+        "de": "Wandleuchte"
+      },
+      "spoken": {
+        "en": "Wall light, 1.8 metres above the floor",
+        "de": "Wandleuchte, 1,8 Meter über dem Boden"
+      },
+      "size": {
+        "width": 0.2,
+        "depth": 0.12,
+        "height": 0.12,
+        "elevation": 1.8
+      },
+      "resize": {
+        "width": [
+          0.1,
+          0.8
+        ]
+      },
+      "placement": {
+        "rule": "at-wall"
+      },
+      "model": "models/wall-light.glb",
+      "symbol": "symbols/wall-light.svg"
+    },
+    {
+      "key": "wall_uplight",
+      "category": "lighting",
+      "names": {
+        "en": "Wall uplight for indirect light",
+        "de": "Wandleuchte für indirektes Licht"
+      },
+      "spoken": {
+        "en": "Wall uplight, shines up to the ceiling, 1.8 metres above the floor",
+        "de": "Wandleuchte, strahlt an die Decke, 1,8 Meter über dem Boden"
+      },
+      "size": {
+        "width": 0.3,
+        "depth": 0.12,
+        "height": 0.12,
+        "elevation": 1.8
+      },
+      "resize": {
+        "width": [
+          0.15,
+          0.6
+        ]
+      },
+      "placement": {
+        "rule": "at-wall"
+      },
+      "model": "models/wall-uplight.glb",
+      "symbol": "symbols/wall-uplight.svg"
+    },
+    {
+      "key": "wall_light_stained_glass",
+      "category": "lighting",
+      "names": {
+        "en": "Wall light with stained-glass shade",
+        "de": "Wandleuchte mit Buntglasschirm"
+      },
+      "spoken": {
+        "en": "Wall light with a coloured stained-glass shade, 1.6 metres above the floor",
+        "de": "Wandleuchte mit buntem Glasschirm im Stil alter Bleiglaslampen, 1,6 Meter über dem Boden"
+      },
+      "size": {
+        "width": 0.25,
+        "depth": 0.25,
+        "height": 0.2,
+        "elevation": 1.6
+      },
+      "placement": {
+        "rule": "at-wall"
+      },
+      "modelFit": "uniform",
+      "model": "models/wall-light-stained-glass.glb",
+      "symbol": "symbols/wall-light-stained-glass.svg"
+    },
+    {
+      "key": "led_strip",
+      "category": "lighting",
+      "names": {
+        "en": "LED strip",
+        "de": "LED-Leiste"
+      },
+      "spoken": {
+        "en": "LED strip, 1 metre long, white or coloured light",
+        "de": "LED-Leiste, 1 Meter lang, weißes oder farbiges Licht"
+      },
+      "size": {
+        "width": 1,
+        "depth": 0.02,
+        "height": 0.015,
+        "elevation": 2.3
+      },
+      "resize": {
+        "width": [
+          0.1,
+          10
+        ]
+      },
+      "placement": {
+        "rule": "at-wall"
+      },
+      "model": "models/led-strip.glb",
+      "symbol": "symbols/led-strip.svg"
+    },
+    {
+      "key": "smoke_alarm",
+      "category": "electrical",
+      "names": {
+        "en": "Smoke alarm",
+        "de": "Rauchmelder"
+      },
+      "spoken": {
+        "en": "Smoke alarm on the ceiling",
+        "de": "Rauchmelder an der Decke"
+      },
+      "size": {
+        "width": 0.11,
+        "depth": 0.11,
+        "height": 0.05
+      },
+      "placement": {
+        "rule": "ceiling"
+      },
+      "model": "models/smoke-alarm.glb",
+      "symbol": "symbols/smoke-alarm.svg"
+    }
+  ]
+}

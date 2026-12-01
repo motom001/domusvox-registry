@@ -1,0 +1,242 @@
+// A small builder for simple, light furniture models: boxes and cylinders,
+// one colour per material, written as a self-contained GLB (glTF 2.0).
+// Convention (RULES.md): metres, Y up, origin at the centre of the footprint
+// on the floor, front towards +Z.
+
+/** Colours in linear RGB, close to the Kenney Furniture Kit so packages look alike. */
+export const COLOURS = {
+  wood: [0.896, 0.602, 0.393],
+  woodDark: [0.45, 0.27, 0.15],
+  white: [0.86, 0.86, 0.84],
+  // colour slots people can change: "body" (carcass) and "front" (doors, drawer fronts)
+  body: [0.86, 0.86, 0.84],
+  front: [0.93, 0.92, 0.89],
+  grey: [0.369, 0.467, 0.467],
+  metal: [0.741, 0.823, 0.84],
+  dark: [0.06, 0.06, 0.065],
+  pane: [0.02, 0.02, 0.025],
+  fire: [1.0, 0.42, 0.08],
+  mirror: [0.55, 0.66, 0.74],
+  glass: [0.62, 0.74, 0.8],
+  fabric: [0.943, 0.367, 0.343],
+  lamp: [1.0, 0.914, 0.588],
+  brass: [0.62, 0.42, 0.16],
+  amber: [0.8, 0.42, 0.08],
+  green: [0.12, 0.38, 0.18],
+  red: [0.5, 0.07, 0.05],
+};
+
+const MATERIAL_OPTIONS = {
+  mirror: { roughness: 0.2 },
+  glass: { roughness: 0.1, alpha: 0.35 },
+  pane: { roughness: 0.1 },
+};
+
+/** One model under construction. */
+export class Model {
+  constructor() {
+    this.materials = new Map(); // name → { colour, metallic, roughness, emissive, parts: [] }
+  }
+
+  material(name, colour, { metallic = 0, roughness = 1, emissive = null, alpha = 1 } = {}) {
+    if (!this.materials.has(name)) this.materials.set(name, { colour, metallic, roughness, emissive, alpha, positions: [], normals: [], indices: [] });
+    return name;
+  }
+
+  #mat(name) {
+    if (!this.materials.has(name)) {
+      const colour = COLOURS[name];
+      if (!colour) throw new Error(`unknown material ${name}`);
+      this.material(name, colour, MATERIAL_OPTIONS[name] ?? {});
+    }
+    return this.materials.get(name);
+  }
+
+  /** Adds flat-shaded quads/triangles; `faces` are lists of [x,y,z] corners, counter-clockwise seen from outside. */
+  #faces(mat, faces, transform) {
+    const m = this.#mat(mat);
+    for (const face of faces) {
+      const pts = face.map(transform);
+      const n = normal(pts);
+      const base = m.positions.length / 3;
+      for (const p of pts) {
+        m.positions.push(...p);
+        m.normals.push(...n);
+      }
+      for (let i = 1; i < pts.length - 1; i++) m.indices.push(base, base + i, base + i + 1);
+    }
+  }
+
+  /**
+   * A box. `x, y, z` is the centre of its bottom face; `w, h, d` the size along X, Y, Z.
+   * Optional rotation about X (`rx`) or Y (`ry`) in radians, around that bottom centre.
+   */
+  box(mat, { x = 0, y = 0, z = 0, w, h, d, rx = 0, ry = 0, rz = 0 }) {
+    const [a, b, c] = [w / 2, h, d / 2];
+    const v = [
+      [-a, 0, -c], [a, 0, -c], [a, b, -c], [-a, b, -c],
+      [-a, 0, c], [a, 0, c], [a, b, c], [-a, b, c],
+    ];
+    const f = (...i) => i.map((k) => v[k]);
+    const faces = [f(4, 5, 6, 7), f(1, 0, 3, 2), f(0, 4, 7, 3), f(5, 1, 2, 6), f(3, 7, 6, 2), f(0, 1, 5, 4)];
+    this.#faces(mat, faces, place(x, y, z, rx, ry, rz));
+    return this;
+  }
+
+  /** A cylinder standing on (x, y, z) along `axis` ("y" up, "x" or "z" lying). */
+  cylinder(mat, { x = 0, y = 0, z = 0, r, h, segments = 12, axis = "y" }) {
+    const ring = (yy) => Array.from({ length: segments }, (_, i) => {
+      const t = (i / segments) * Math.PI * 2;
+      return [Math.cos(t) * r, yy, -Math.sin(t) * r];
+    });
+    const lo = ring(0);
+    const hi = ring(h);
+    const faces = [];
+    for (let i = 0; i < segments; i++) {
+      const j = (i + 1) % segments;
+      faces.push([lo[i], lo[j], hi[j], hi[i]]);
+    }
+    faces.push([...hi]);
+    faces.push([...lo].reverse());
+    const rot = axis === "x" ? [0, 0, -Math.PI / 2] : axis === "z" ? [Math.PI / 2, 0, 0] : [0, 0, 0];
+    this.#faces(mat, faces, place(x, y, z, ...rot));
+    return this;
+  }
+
+  /**
+   * Scales and moves the model so it fills exactly `width × height × depth` metres,
+   * centred on the floor, as the element's size says. Small overhangs (handles, plates)
+   * are pulled in; the check in test/models.test.mjs relies on it.
+   */
+  fit({ width, height, depth }) {
+    const min = [Infinity, Infinity, Infinity];
+    const max = [-Infinity, -Infinity, -Infinity];
+    for (const m of this.materials.values()) {
+      for (let i = 0; i < m.positions.length; i++) {
+        min[i % 3] = Math.min(min[i % 3], m.positions[i]);
+        max[i % 3] = Math.max(max[i % 3], m.positions[i]);
+      }
+    }
+    const want = [width, height, depth];
+    const s = want.map((w, i) => w / (max[i] - min[i]));
+    const o = [(min[0] + max[0]) / 2, min[1], (min[2] + max[2]) / 2];
+    for (const m of this.materials.values()) {
+      for (let i = 0; i < m.positions.length; i++) m.positions[i] = (m.positions[i] - o[i % 3]) * s[i % 3];
+      for (let i = 0; i < m.normals.length; i += 3) {
+        const n = [m.normals[i] / s[0], m.normals[i + 1] / s[1], m.normals[i + 2] / s[2]];
+        const l = Math.hypot(...n) || 1;
+        for (let k = 0; k < 3; k++) m.normals[i + k] = n[k] / l;
+      }
+    }
+    return this;
+  }
+
+  /** Writes the model as GLB bytes. */
+  toGlb(name) {
+    const mats = [...this.materials.entries()].filter(([, m]) => m.indices.length);
+    const chunks = [];
+    const bufferViews = [];
+    const accessors = [];
+    let offset = 0;
+    const add = (array, target) => {
+      const bytes = new Uint8Array(array.buffer);
+      const padded = Math.ceil(bytes.length / 4) * 4;
+      const out = new Uint8Array(padded);
+      out.set(bytes);
+      chunks.push(out);
+      bufferViews.push({ buffer: 0, byteOffset: offset, byteLength: bytes.length, target });
+      offset += padded;
+      return bufferViews.length - 1;
+    };
+    const primitives = mats.map(([, m], index) => {
+      const pos = new Float32Array(m.positions.map((v) => Math.round(v * 1e5) / 1e5));
+      const min = [Infinity, Infinity, Infinity];
+      const max = [-Infinity, -Infinity, -Infinity];
+      for (let i = 0; i < pos.length; i++) {
+        min[i % 3] = Math.min(min[i % 3], pos[i]);
+        max[i % 3] = Math.max(max[i % 3], pos[i]);
+      }
+      accessors.push({ bufferView: add(pos, 34962), componentType: 5126, count: pos.length / 3, type: "VEC3", min, max });
+      const p = accessors.length - 1;
+      accessors.push({ bufferView: add(new Float32Array(m.normals), 34962), componentType: 5126, count: m.normals.length / 3, type: "VEC3" });
+      const n = accessors.length - 1;
+      const idx = pos.length / 3 > 65535 ? new Uint32Array(m.indices) : new Uint16Array(m.indices);
+      accessors.push({ bufferView: add(idx, 34963), componentType: idx instanceof Uint32Array ? 5125 : 5123, count: idx.length, type: "SCALAR" });
+      return { attributes: { POSITION: p, NORMAL: n }, indices: accessors.length - 1, material: index };
+    });
+    const json = {
+      asset: { version: "2.0", generator: "domusvox-registry tools/models" },
+      scene: 0,
+      scenes: [{ nodes: [0] }],
+      nodes: [{ name, mesh: 0 }],
+      meshes: [{ name, primitives }],
+      materials: mats.map(([key, m]) => ({
+        name: key,
+        pbrMetallicRoughness: { baseColorFactor: [...m.colour, m.alpha], metallicFactor: m.metallic, roughnessFactor: m.roughness },
+        ...(m.alpha < 1 ? { alphaMode: "BLEND", doubleSided: true } : {}),
+        ...(m.emissive ? { emissiveFactor: m.emissive } : {}),
+      })),
+      accessors,
+      bufferViews,
+      buffers: [{ byteLength: offset }],
+    };
+    return glb(json, concat(chunks, offset));
+  }
+
+  get triangles() {
+    let t = 0;
+    for (const m of this.materials.values()) t += m.indices.length / 3;
+    return t;
+  }
+}
+
+function place(x, y, z, rx, ry, rz) {
+  return ([px, py, pz]) => {
+    // rotate X, then Z, then Y
+    let [a, b, c] = [px, py, pz];
+    if (rx) [b, c] = [b * Math.cos(rx) - c * Math.sin(rx), b * Math.sin(rx) + c * Math.cos(rx)];
+    if (rz) [a, b] = [a * Math.cos(rz) - b * Math.sin(rz), a * Math.sin(rz) + b * Math.cos(rz)];
+    if (ry) [a, c] = [a * Math.cos(ry) + c * Math.sin(ry), -a * Math.sin(ry) + c * Math.cos(ry)];
+    return [a + x, b + y, c + z];
+  };
+}
+
+function normal([p0, p1, p2]) {
+  const u = [p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]];
+  const v = [p2[0] - p0[0], p2[1] - p0[1], p2[2] - p0[2]];
+  const n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+  const l = Math.hypot(...n) || 1;
+  return n.map((k) => k / l);
+}
+
+function concat(chunks, length) {
+  const out = new Uint8Array(length);
+  let o = 0;
+  for (const c of chunks) {
+    out.set(c, o);
+    o += c.length;
+  }
+  return out;
+}
+
+/** Packs JSON and binary into a GLB container. */
+export function glb(json, bin) {
+  let text = new TextEncoder().encode(JSON.stringify(json));
+  const jsonLen = Math.ceil(text.length / 4) * 4;
+  const jsonChunk = new Uint8Array(jsonLen).fill(0x20);
+  jsonChunk.set(text);
+  const binLen = Math.ceil(bin.length / 4) * 4;
+  const total = 12 + 8 + jsonLen + 8 + binLen;
+  const out = new Uint8Array(total);
+  const dv = new DataView(out.buffer);
+  dv.setUint32(0, 0x46546c67, true);
+  dv.setUint32(4, 2, true);
+  dv.setUint32(8, total, true);
+  dv.setUint32(12, jsonLen, true);
+  dv.setUint32(16, 0x4e4f534a, true);
+  out.set(jsonChunk, 20);
+  dv.setUint32(20 + jsonLen, binLen, true);
+  dv.setUint32(24 + jsonLen, 0x004e4942, true);
+  out.set(bin, 28 + jsonLen);
+  return out;
+}

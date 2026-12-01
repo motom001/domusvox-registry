@@ -11,9 +11,12 @@
     "check": "node tools/check.mjs",
     "build": "node tools/build.mjs",
     "test": "node --test test/*.test.mjs",
-    "lint:md": "markdownlint-cli2 \"**/*.md\""
+    "lint:md": "markdownlint-cli2 \"**/*.md\"",
+    "models": "node tools/models/build.mjs"
   },
   "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
     "ajv": "^8.20.0",
     "ajv-formats": "^3.0.1",
     "fflate": "^0.8.3",
