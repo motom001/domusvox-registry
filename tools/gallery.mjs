@@ -45,6 +45,26 @@ export function galleryEntries(dirs) {
   return entries;
 }
 
+// openPlan3D draws its electrical and plumbing marks only as plan symbols (height 0):
+// redrawn here as SVG (after furnitureIcons.ts, MIT), with the DomusVox element that models it in 3D.
+const C = (r, extra = "") => `<circle cx="0" cy="0" r="${r}"${extra}/>`;
+const T = (t, size) => `<text x="0" y="0" font-size="${size}" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="currentColor" stroke="none" font-family="sans-serif">${t}</text>`;
+export const PLAN_SYMBOLS = {
+  sym_outlet: { svg: `${C(45)}<path d="M-13 -16 V16 M13 -16 V16"/>`, twin: "electrical:socket" },
+  sym_switch: { svg: `${C(45)}${T("S", 54)}`, twin: "electrical:light_switch" },
+  sym_ceiling_light: { svg: `${C(45, ' fill="#fef9c3"')}<path d="M-31 -31 L31 31 M31 -31 L-31 31"/>`, twin: "electrical:ceiling_light" },
+  sym_recessed_light: { svg: `${C(45, ' fill="#fef9c3"')}${C(9, ' fill="currentColor"')}`, twin: "electrical:recessed_spot" },
+  sym_pendant: { svg: `${C(45, ' fill="#fef9c3"')}<path d="M0 -27 V0"/>${C(13)}`, twin: "electrical:pendant_light" },
+  sym_ceiling_fan: { svg: `${C(45)}<path d="M0 0 H38 M0 0 V38 M0 0 H-38 M0 0 V-38" stroke-width="6"/>${C(7, ' fill="currentColor"')}`, twin: "electrical:ceiling_fan" },
+  sym_junction: { svg: `<rect x="-40" y="-40" width="80" height="80"/>${T("J", 48)}`, twin: "electrical:junction_box" },
+  sym_smoke: { svg: `${C(45)}${T("SD", 38)}`, twin: "electrical:smoke_alarm" },
+  sym_water_supply: { svg: `<path d="M0 -45 L39 22 H-39 Z"/>${T("W", 34)}`, twin: "building_services:water_valve" },
+  sym_drain: { svg: `${C(45)}<path d="M-31 0 H31 M0 -31 V31 M-22 -22 L22 22 M22 -22 L-22 22" stroke-width="2"/>`, twin: "building_services:floor_drain" },
+  sym_water_heater: { svg: `${C(45)}${T("WH", 32)}`, twin: "building_services:hot_water_tank" },
+  sym_washer_hookup: { svg: `<rect x="-31" y="-31" width="62" height="62"/><circle cx="-12" cy="0" r="9" stroke="#dc2626"/>${C(9).replace('cx="0"', 'cx="12"')}`, twin: "building_services:washer_tap" },
+  sym_gas_line: { svg: `<path d="M0 -45 L45 0 L0 45 L-45 0 Z"/>${T("G", 40)}`, twin: "building_services:gas_valve" },
+};
+
 /** openPlan3D's own objects from the snapshot in gallery/openplan3d (not CC0 as a whole, not in the ZIP). */
 export function openPlanEntries() {
   const file = join(root, "gallery", "openplan3d", "catalog.json");
@@ -104,7 +124,7 @@ export function galleryHtml(entries, zipSize, openPlan = []) {
           return `<a href="files/${escapeHtml(e.package)}/${escapeHtml(m.path)}" download>${escapeHtml(variant ? variant.names.en : "GLB")}</a>`;
         })
         .join(" · ");
-      return `<li class="card">
+      return `<li class="card" id="${escapeHtml(e.package)}-${escapeHtml(e.key)}">
 <button type="button" class="pics" data-view="${index}" aria-label="${escapeHtml(e.names.en)} in 3D">${e.preview ? img(e.preview, `${e.names.en}, closed`) : ""}${e.previewOpen ? img(e.previewOpen, `${e.names.en}, open`) : ""}</button>
 <h2>${escapeHtml(e.names.en)} <span lang="de">${escapeHtml(e.names.de)}</span></h2>
 <p>${cm(e.size.width)} × ${cm(e.size.depth)} × ${cm(e.size.height)} cm · <code>${escapeHtml(e.package)}:${escapeHtml(e.key)}</code> ${badges(e.moving.length, e.optional.length)}</p>
@@ -116,6 +136,17 @@ ${e.optional.length ? `<p>Optional: ${e.optional.map((o) => escapeHtml(o.names.e
     .join("\n");
   const openPlanCards = openPlan
     .map((e) => {
+      const plan = PLAN_SYMBOLS[e.id];
+      if (plan) {
+        const [pkg, key] = plan.twin.split(":");
+        const twin = entries.find((t) => t.package === pkg && t.key === key);
+        return `<li class="card">
+<div class="pics symbol"><svg viewBox="-50 -50 100 100" width="160" height="160" role="img" aria-label="${escapeHtml(e.names.en)}, plan symbol" fill="none" stroke="currentColor" stroke-width="3">${plan.svg}</svg></div>
+<h2>${escapeHtml(e.names.en)} <span lang="de">${escapeHtml(e.names.de)}</span></h2>
+<p><code>${escapeHtml(e.id)}</code> · <span class="badge">plan symbol only</span></p>
+<p>${escapeHtml(e.category)} · openPlan3D, MIT · no 3D model in openPlan3D.${twin ? ` In 3D: <a href="#${escapeHtml(pkg)}-${escapeHtml(key)}">${escapeHtml(twin.names.en)}</a> (<code>${escapeHtml(plan.twin)}</code>)` : ""}</p>
+</li>`;
+      }
       const index = viewer.length;
       const licence = e.origin === "kenney" ? "Kenney, CC0" : "openPlan3D, MIT";
       viewer.push({
@@ -149,6 +180,7 @@ ul { list-style: none; padding: 0; display: grid; gap: 1rem; grid-template-colum
 .pics { display: flex; gap: 0.25rem; overflow-x: auto; padding: 0; border: 0; background: none; cursor: zoom-in; width: 100%; }
 .pics img { width: 50%; min-width: 8rem; height: auto; border-radius: 0.25rem; background: #f3f1ec; }
 .pics img:only-child { width: 100%; }
+.pics.symbol { justify-content: center; align-items: center; aspect-ratio: 1; background: #f3f1ec; color: #1f2a5a; border-radius: 0.25rem; cursor: default; }
 h2 { font-size: 1.05rem; margin: 0.5rem 0 0; }
 h2 span { font-weight: 400; }
 p { margin: 0.25rem 0; }

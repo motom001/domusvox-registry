@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3">
+  <title>Gas shut-off valve</title>
+  <line x1="0" y1="2" x2="100" y2="2"/>
+  <path d="M50 2 V98"/>
+  <path d="M34 38 L66 62 M34 62 L66 38 M34 38 V62 M66 38 V62"/>
+</svg>

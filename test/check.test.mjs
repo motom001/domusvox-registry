@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { checkSvg, checkGlb, imageSize, checkPackage } from "../tools/check.mjs";
 import { packArchive, sha256, catalogFrom } from "../tools/build.mjs";
-import { galleryArchive, galleryEntries, galleryHtml, openPlanEntries } from "../tools/gallery.mjs";
+import { galleryArchive, galleryEntries, galleryHtml, openPlanEntries, PLAN_SYMBOLS } from "../tools/gallery.mjs";
 import { packageDirs } from "../tools/check.mjs";
 import { CATEGORIES, PLACEMENTS, SCAN_CATEGORIES, LICENCES, KINDS, CONTENT_LICENCES } from "../tools/rules.mjs";
 
@@ -189,6 +189,14 @@ test("openPlan3D's own objects come with a model and a preview", () => {
   assert.ok(openPlan.length > 100);
   for (const e of openPlan) {
     assert.ok(existsSync(e.source), `${e.id}: model missing`);
+    if (e.size.height === 0) {
+      // plan symbols only: drawn as SVG on the page, and a DomusVox element models them in 3D
+      const plan = PLAN_SYMBOLS[e.id];
+      assert.ok(plan, `${e.id}: flat plan symbol without an SVG in PLAN_SYMBOLS`);
+      const [pkg, key] = plan.twin.split(":");
+      assert.ok(galleryEntries(packageDirs()).some((t) => t.package === pkg && t.key === key), `${e.id}: ${plan.twin} does not exist`);
+      continue;
+    }
     assert.ok(e.preview, `${e.id}: no preview; run npm run previews`);
   }
 });

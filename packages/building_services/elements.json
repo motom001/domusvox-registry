@@ -146,6 +146,144 @@
       "symbol": "symbols/instant-water-heater.svg"
     },
     {
+      "key": "hot_water_tank",
+      "category": "bath",
+      "names": {
+        "en": "Hot water tank",
+        "de": "Warmwasserspeicher"
+      },
+      "spoken": {
+        "en": "Electric hot water tank on the wall, 80 litres",
+        "de": "Elektrischer Warmwasserspeicher an der Wand, 80 Liter"
+      },
+      "size": {
+        "width": 0.45,
+        "depth": 0.45,
+        "height": 0.85,
+        "elevation": 1.2
+      },
+      "resize": {
+        "width": [
+          0.35,
+          0.6
+        ],
+        "depth": [
+          0.35,
+          0.6
+        ],
+        "height": [
+          0.45,
+          1.3
+        ]
+      },
+      "placement": {
+        "rule": "at-wall"
+      },
+      "model": "models/hot-water-tank.glb",
+      "symbol": "symbols/hot-water-tank.svg"
+    },
+    {
+      "key": "water_valve",
+      "category": "bath",
+      "names": {
+        "en": "Water connection with valve",
+        "de": "Wasseranschluss mit Eckventil"
+      },
+      "spoken": {
+        "en": "Water connection at the wall with an angle valve",
+        "de": "Wasseranschluss an der Wand mit Eckventil"
+      },
+      "size": {
+        "width": 0.06,
+        "depth": 0.1,
+        "height": 0.12,
+        "elevation": 0.5
+      },
+      "placement": {
+        "rule": "at-wall"
+      },
+      "model": "models/water-valve.glb",
+      "symbol": "symbols/water-valve.svg"
+    },
+    {
+      "key": "washer_tap",
+      "category": "bath",
+      "names": {
+        "en": "Washing machine connection",
+        "de": "Waschmaschinenanschluss"
+      },
+      "spoken": {
+        "en": "Tap with a hose connection and a waste connection for the washing machine",
+        "de": "Hahn mit Schlauchanschluss und Ablauf für die Waschmaschine"
+      },
+      "size": {
+        "width": 0.08,
+        "depth": 0.12,
+        "height": 0.35,
+        "elevation": 0.6
+      },
+      "placement": {
+        "rule": "at-wall"
+      },
+      "model": "models/washer-tap.glb",
+      "symbol": "symbols/washer-tap.svg"
+    },
+    {
+      "key": "floor_drain",
+      "category": "bath",
+      "names": {
+        "en": "Floor drain",
+        "de": "Bodenablauf"
+      },
+      "spoken": {
+        "en": "Floor drain with a grate",
+        "de": "Bodenablauf mit Rost"
+      },
+      "size": {
+        "width": 0.15,
+        "depth": 0.15,
+        "height": 0.005
+      },
+      "resize": {
+        "width": [
+          0.1,
+          1.2
+        ],
+        "depth": [
+          0.1,
+          0.3
+        ]
+      },
+      "placement": {
+        "rule": "free"
+      },
+      "model": "models/floor-drain.glb",
+      "symbol": "symbols/floor-drain.svg"
+    },
+    {
+      "key": "gas_valve",
+      "category": "heating",
+      "names": {
+        "en": "Gas shut-off valve",
+        "de": "Gasabsperrhahn"
+      },
+      "spoken": {
+        "en": "Gas shut-off valve with a yellow lever",
+        "de": "Gasabsperrhahn mit gelbem Hebel"
+      },
+      "size": {
+        "width": 0.12,
+        "depth": 0.08,
+        "height": 0.2,
+        "elevation": 0.9
+      },
+      "placement": {
+        "rule": "at-wall"
+      },
+      "model": "models/gas-valve.glb",
+      "symbol": "symbols/gas-valve.svg"
+    },
+    {
       "key": "wifi_access_point",
       "category": "electrical",
       "names": {
