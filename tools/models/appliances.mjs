@@ -96,12 +96,12 @@ function dryingRack({ w, h, d }) {
   const m = new Model();
   const bars = 6;
   const deck = h * 0.85;
-  // two A-frames at the ends
-  for (const x of [-w / 2 + 0.04, w / 2 - 0.04]) {
+  const mid = w * 0.6;
+  // two crossed leg pairs under the ends of the middle part, so the wings fold down beside them
+  for (const x of [-mid / 2 + 0.02, mid / 2 - 0.02]) {
     m.box("metal", { x, y: 0, z: -d / 4, w: 0.015, h: deck / Math.cos(0.3), d: 0.015, rx: 0.3 });
     m.box("metal", { x, y: 0, z: d / 4, w: 0.015, h: deck / Math.cos(0.3), d: 0.015, rx: -0.3 });
   }
-  const mid = w * 0.6;
   for (let i = 0; i < bars; i++) {
     const z = -d / 2 + (d * (i + 0.5)) / bars;
     m.cylinder("white", { x: -mid / 2, y: deck, z, r: 0.004, h: mid, axis: "x", segments: 6 });
@@ -205,7 +205,7 @@ function smartSpeaker({ w, h }) {
 export const manifest = packageManifest({
   id: "appliances",
   kind: "furniture",
-  version: "1.0.0",
+  version: "1.0.1",
   name: { en: "Household appliances", de: "Haushaltsgeräte" },
   description: {
     en: "Cooktop set into the worktop, oven in a tall cabinet, kettle, ice maker, robot vacuum, drying rack, fan heater, oil radiator, PC tower, printer, AV receiver and a small smart speaker.",

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.1.1
+
+- The chandelier has curved arms with a candle on each and glass drops.
+
 ## 2.1.0
 
 - Carbon monoxide alarm, doorbell push, presence sensor, motion sensor, water leak sensor and climate sensor.
