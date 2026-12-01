@@ -103,6 +103,34 @@ export class Model {
     return this;
   }
 
+  /**
+   * Scales and moves the model so it fills exactly `width × height × depth` metres,
+   * centred on the floor, as the element's size says. Small overhangs (handles, plates)
+   * are pulled in; the check in test/models.test.mjs relies on it.
+   */
+  fit({ width, height, depth }) {
+    const min = [Infinity, Infinity, Infinity];
+    const max = [-Infinity, -Infinity, -Infinity];
+    for (const m of this.materials.values()) {
+      for (let i = 0; i < m.positions.length; i++) {
+        min[i % 3] = Math.min(min[i % 3], m.positions[i]);
+        max[i % 3] = Math.max(max[i % 3], m.positions[i]);
+      }
+    }
+    const want = [width, height, depth];
+    const s = want.map((w, i) => w / (max[i] - min[i]));
+    const o = [(min[0] + max[0]) / 2, min[1], (min[2] + max[2]) / 2];
+    for (const m of this.materials.values()) {
+      for (let i = 0; i < m.positions.length; i++) m.positions[i] = (m.positions[i] - o[i % 3]) * s[i % 3];
+      for (let i = 0; i < m.normals.length; i += 3) {
+        const n = [m.normals[i] / s[0], m.normals[i + 1] / s[1], m.normals[i + 2] / s[2]];
+        const l = Math.hypot(...n) || 1;
+        for (let k = 0; k < 3; k++) m.normals[i + k] = n[k] / l;
+      }
+    }
+    return this;
+  }
+
   /** Writes the model as GLB bytes. */
   toGlb(name) {
     const mats = [...this.materials.entries()].filter(([, m]) => m.indices.length);

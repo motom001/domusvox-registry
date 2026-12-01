@@ -20,14 +20,14 @@ for (const { build, kenney, symbol, ...element } of elements) {
     element.variants = element.variants.map(({ build: buildVariant, ...variant }) => {
       const { width: w, height: h, depth: d } = element.size;
       const path = `models/${file}-${variant.key.replaceAll("_", "-")}.glb`;
-      writeFileSync(join(root, path), buildVariant({ w, h, d }).toGlb(`${element.key}.${variant.key}`));
+      writeFileSync(join(root, path), buildVariant({ w, h, d }).fit(element.size).toGlb(`${element.key}.${variant.key}`));
       return { ...variant, model: path };
     });
     element.model = element.variants[0].model;
   } else if (build) {
     const { width: w, height: h, depth: d } = element.size;
     const model = build({ w, h, d });
-    writeFileSync(join(root, "models", `${file}.glb`), model.toGlb(element.key));
+    writeFileSync(join(root, "models", `${file}.glb`), model.fit(element.size).toGlb(element.key));
     element.model = `models/${file}.glb`;
   } else if (kenney) {
     if (!rest.includes("--kenney")) throw new Error(`${element.key} needs --kenney <folder>`);

@@ -309,7 +309,7 @@ export const elements = [
       en: "Wall light with a coloured stained-glass shade, 1.6 metres above the floor",
       de: "Wandleuchte mit buntem Glasschirm im Stil alter Bleiglaslampen, 1,6 Meter über dem Boden",
     },
-    size: { width: 0.25, depth: 0.25, height: 0.3, elevation: 1.6 },
+    size: { width: 0.25, depth: 0.25, height: 0.2, elevation: 1.6 },
     placement: wall(),
     modelFit: "uniform",
     build: stainedGlassWallLight,
