@@ -4,13 +4,14 @@
 // Usage: node tools/build.mjs [--site site] [--dry-run]
 
 import { createHash } from "node:crypto";
-import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, copyFileSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, copyFileSync, rmSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { zipSync } from "fflate";
 import semver from "semver";
 import { checkPackage, listFiles, packageDirs } from "./check.mjs";
 import { LIMITS, SITE } from "./rules.mjs";
+import { GALLERY_ZIP, galleryArchive, galleryEntries, galleryHtml } from "./gallery.mjs";
 
 const root = resolve(fileURLToPath(new URL("..", import.meta.url)));
 // A fixed time for every entry, so the same files always give the same archive.
@@ -115,7 +116,7 @@ a { color: inherit; }
 <body>
 <header>
 <h1>DomusVox packages</h1>
-<p>Furniture, building elements and materials for <a href="https://github.com/motom001/domusvox">DomusVox</a>. DomusVox installs them under Workbench, Packages. Machine-readable catalogue: <a href="catalog.json">catalog.json</a>. State: <time datetime="${escapeHtml(catalog.created)}">${escapeHtml(catalog.created)}</time>.</p>
+<p>Furniture, building elements and materials for <a href="https://github.com/motom001/domusvox">DomusVox</a>. DomusVox installs them under Workbench, Packages. Machine-readable catalogue: <a href="catalog.json">catalog.json</a>. All models to look at and take (CC0): <a href="gallery/">model gallery</a>. State: <time datetime="${escapeHtml(catalog.created)}">${escapeHtml(catalog.created)}</time>.</p>
 </header>
 <main>
 <div class="wrap">
@@ -223,6 +224,22 @@ async function main() {
   writeFileSync(join(site, "catalog.json"), `${JSON.stringify(catalog, null, 2)}\n`);
   writeFileSync(join(site, "index.html"), indexHtml(catalog));
   writeFileSync(join(site, ".nojekyll"), "");
+  // The model gallery shows what is in the repository now, for anyone to take.
+  const entries = galleryEntries(packageDirs());
+  const zip = galleryArchive(entries);
+  // Rebuilt every time, so models taken out of a package leave the gallery too.
+  rmSync(join(site, "gallery"), { recursive: true, force: true });
+  mkdirSync(join(site, "gallery", "previews"), { recursive: true });
+  writeFileSync(join(site, "gallery", GALLERY_ZIP), zip);
+  for (const e of entries) {
+    for (const f of [...e.models, ...(e.symbol ? [e.symbol] : [])]) {
+      const target = join(site, "gallery", "files", e.package, f.path);
+      mkdirSync(join(target, ".."), { recursive: true });
+      copyFileSync(f.source, target);
+    }
+    for (const p of [e.preview, e.previewOpen].filter(Boolean)) copyFileSync(join(root, p), join(site, p));
+  }
+  writeFileSync(join(site, "gallery", "index.html"), galleryHtml(entries, zip.length));
   console.log(`catalogue written: ${catalog.packages.length} package(s), ${added} new version(s)`);
 }
 

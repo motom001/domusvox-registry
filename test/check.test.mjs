@@ -5,6 +5,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { checkSvg, checkGlb, imageSize, checkPackage } from "../tools/check.mjs";
 import { packArchive, sha256, catalogFrom } from "../tools/build.mjs";
+import { galleryArchive, galleryEntries, galleryHtml } from "../tools/gallery.mjs";
+import { packageDirs } from "../tools/check.mjs";
 import { CATEGORIES, PLACEMENTS, SCAN_CATEGORIES, LICENCES, KINDS, CONTENT_LICENCES } from "../tools/rules.mjs";
 
 const root = new URL("..", import.meta.url).pathname;
@@ -162,4 +164,18 @@ test("the template passes once copied to its folder name", async () => {
   cpSync(join(root, "template"), dir, { recursive: true });
   const { errors } = await checkPackage(dir);
   assert.deepEqual(errors, []);
+});
+
+test("the gallery lists every CC0 model with a preview, and its ZIP is the same each time", () => {
+  const entries = galleryEntries(packageDirs());
+  assert.ok(entries.length > 0);
+  for (const e of entries) {
+    assert.ok(e.preview, `${e.package}:${e.key} has no preview; run npm run previews`);
+    if (e.moving.length) assert.ok(e.previewOpen, `${e.package}:${e.key} has no open preview`);
+  }
+  const zip = galleryArchive(entries);
+  assert.equal(sha256(zip), sha256(galleryArchive(entries)));
+  const html = galleryHtml(entries, zip.length);
+  assert.match(html, /CC0 1\.0/);
+  assert.match(html, /files\/furniture_home\/models\/wood-stove\.glb/);
 });
