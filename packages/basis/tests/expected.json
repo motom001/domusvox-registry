@@ -1,0 +1,29 @@
+{
+  "elements": [
+    "door",
+    "double_door",
+    "sliding_door",
+    "window",
+    "french_window",
+    "passage",
+    "bathtub",
+    "bed",
+    "chair",
+    "dishwasher",
+    "fireplace",
+    "oven",
+    "refrigerator",
+    "sink",
+    "sofa",
+    "stairs",
+    "storage",
+    "kitchen_row",
+    "stove",
+    "table",
+    "television",
+    "toilet",
+    "washer_dryer",
+    "radiator",
+    "ceiling_lamp"
+  ]
+}

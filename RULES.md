@@ -1,0 +1,64 @@
+# Rules for packages
+
+These rules apply to every package in this registry. `npm run check` enforces what can be checked by a machine; reviewers look at the rest.
+
+[Deutsch](RULES.de.md)
+
+## Package kinds
+
+| Kind | Brings |
+| --- | --- |
+| `foundation` | the basic elements every home needs (`basis`); always installed |
+| `elements` | building elements with placement rules (fireplace, stairs, radiator …) |
+| `furniture` | furniture with 2D symbol and 3D model |
+| `materials` | floor, wall and worktop textures with their size in metres |
+| `look` | a style for plan and 3D |
+| `language` | element names and texts in a further language |
+
+Packages with code (data sources, integrations) are not accepted yet.
+
+- **An element type lives in exactly one package.** Others refer to it as `package:key` and list the package under `dependencies`.
+- **Element keys never change.** A rename needs a major version and an entry in `replaces`.
+- **Names and spoken descriptions in English and German** for every element; more languages are welcome.
+
+## Licences
+
+Only licences that can be passed on together with an Apache-2.0 project and with the house files people share:
+
+| Accepted | For |
+| --- | --- |
+| `CC0-1.0` | content (preferred) |
+| `CC-BY-4.0`, `CC-BY-3.0` | content; the credit line goes into `attribution` |
+| `MIT`, `BSD-2-Clause`, `BSD-3-Clause`, `Apache-2.0` | code, later |
+
+**Not accepted:** non-commercial (NC), no-derivatives (ND), share-alike and copyleft for content (CC BY-SA, GPL, Free Art License), "royalty free", editorial-only, and anything whose licence is unclear. Copyleft content is fine in itself, but every model would carry its own terms into the house files people pass on; such packages can live in other catalogues.
+
+- Name the original source in `source` and the authors in `authors`.
+- Every model from a third party must have its licence stated on the source's own page. Collections whose licence differs per model (Sketchfab, Objaverse, 3D Warehouse) are not taken over in bulk.
+- Recommended sources: Kenney, KayKit, Quaternius, Poly Haven, ambientCG (CC0); Zsky interior props (CC BY 4.0). Details in the [concept](https://motom001.github.io/domusvox/concept/12-packages/#reusable-catalogues).
+
+## What a package may contain
+
+- Only these files: `.json`, `.md`, `.svg`, `.glb`, `.png`, `.jpg`/`.jpeg`, and `LICENSE`. No scripts, no executables, no archives inside the archive.
+- **SVG symbols:** only `svg`, `g`, `path`, `rect`, `circle`, `ellipse`, `line`, `polyline`, `polygon`, `title`, `desc`; no scripts, event attributes, links, `style`, `url()`, text or external references. Draw with `currentColor` so the symbol follows the look.
+- **Models:** glTF 2.0 as GLB with everything embedded (no external files, no data URIs), passing the Khronos glTF Validator. Only the extensions `KHR_materials_unlit`, `KHR_texture_transform` and `KHR_mesh_quantization`.
+- **No personal data:** no real addresses, names, photos of real homes, product photos with people.
+
+## Size budget for the hallway tablet
+
+| What | At most |
+| --- | --- |
+| triangles per model | 3,000 |
+| model file | 300 KB |
+| texture under `textures/` | 512 × 512 px |
+| plan symbol | 32 KB |
+| archive | 64 MB |
+| unpacked package | 128 MB, 2,000 files |
+
+## Versions
+
+SemVer. A published version never changes; changed content needs a higher version and a line in `CHANGELOG.md`. Removing or renaming an element is a major version.
+
+## Publisher
+
+Official packages carry `"publisher": "domusvox"`. Packages from others carry a reversed domain they control, e.g. `org.example`.

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "my_package",
+  "publisher": "org.example",
+  "kind": "furniture",
+  "version": "0.1.0",
+  "name": { "en": "My furniture", "de": "Meine Möbel" },
+  "description": {
+    "en": "One sentence on what this package brings.",
+    "de": "Ein Satz dazu, was dieses Paket mitbringt."
+  },
+  "licence": "CC0-1.0",
+  "authors": [{ "name": "Your name or the original author", "url": "https://example.org" }],
+  "source": "https://example.org/where-the-models-come-from",
+  "domusvox": ">=0.4.0",
+  "dependencies": { "basis": ">=1.0.0" },
+  "extends": null,
+  "content": { "elements": "elements.json" },
+  "network": [],
+  "regions": ["*"]
+}

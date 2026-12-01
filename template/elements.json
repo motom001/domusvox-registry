@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "elements": [
+    {
+      "key": "armchair",
+      "category": "seating",
+      "names": { "en": "Armchair", "de": "Sessel" },
+      "spoken": { "en": "Armchair, 80 centimetres wide", "de": "Sessel, 80 Zentimeter breit" },
+      "size": { "width": 0.8, "depth": 0.85, "height": 0.9 },
+      "resize": { "width": [0.6, 1.1] },
+      "placement": { "rule": "free" },
+      "clearance": [{ "side": "front", "depth": 0.5 }],
+      "symbol": "symbols/armchair.svg",
+      "scanCategories": ["chair"]
+    }
+  ]
+}

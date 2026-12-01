@@ -1,0 +1,24 @@
+{
+  "name": "domusvox-registry",
+  "private": true,
+  "description": "Package catalogue for DomusVox: furniture, building elements, materials. Homes speak human.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "check": "node tools/check.mjs",
+    "build": "node tools/build.mjs",
+    "test": "node --test test/*.test.mjs",
+    "lint:md": "markdownlint-cli2 \"**/*.md\""
+  },
+  "devDependencies": {
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "fflate": "^0.8.3",
+    "gltf-validator": "2.0.0-dev.3.10",
+    "markdownlint-cli2": "^0.24.2",
+    "semver": "^7.8.6"
+  }
+}
