@@ -1,0 +1,134 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { mkdtempSync, writeFileSync, mkdirSync, readFileSync, cpSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { checkSvg, checkGlb, imageSize, checkPackage } from "../tools/check.mjs";
+import { packArchive, sha256, catalogFrom } from "../tools/build.mjs";
+import { CATEGORIES, PLACEMENTS, SCAN_CATEGORIES, LICENCES, KINDS, CONTENT_LICENCES } from "../tools/rules.mjs";
+
+const root = new URL("..", import.meta.url).pathname;
+const manifestSchema = JSON.parse(readFileSync(join(root, "schema/manifest.schema.json"), "utf8"));
+const elementsSchema = JSON.parse(readFileSync(join(root, "schema/elements.schema.json"), "utf8"));
+
+/** A minimal GLB with one triangle mesh of the given index count. */
+function glb(json) {
+  const text = Buffer.from(JSON.stringify(json));
+  const padded = Buffer.concat([text, Buffer.alloc((4 - (text.length % 4)) % 4, 0x20)]);
+  const header = Buffer.alloc(20);
+  header.writeUInt32LE(0x46546c67, 0);
+  header.writeUInt32LE(2, 4);
+  header.writeUInt32LE(20 + padded.length, 8);
+  header.writeUInt32LE(padded.length, 12);
+  header.writeUInt32LE(0x4e4f534a, 16);
+  return Buffer.concat([header, padded]);
+}
+
+function fixture() {
+  const dir = join(mkdtempSync(join(tmpdir(), "dvreg-")), "basis");
+  cpSync(join(root, "packages/basis"), dir, { recursive: true });
+  return dir;
+}
+
+test("schemas list the same values as the rules", () => {
+  const el = elementsSchema.$defs.element.properties;
+  assert.deepEqual(el.category.enum, CATEGORIES);
+  assert.deepEqual(el.placement.properties.rule.enum, PLACEMENTS);
+  assert.deepEqual(el.scanCategories.items.enum, SCAN_CATEGORIES);
+  assert.deepEqual(el.licence.enum, CONTENT_LICENCES);
+  assert.deepEqual(manifestSchema.properties.licence.enum, LICENCES);
+  assert.deepEqual(manifestSchema.properties.kind.enum, KINDS);
+});
+
+test("plan symbols allow shapes only", () => {
+  assert.deepEqual(checkSvg('<svg viewBox="0 0 1 1"><path d="M0 0L1 1"/></svg>'), []);
+  assert.ok(checkSvg("<svg><script>alert(1)</script></svg>").some((p) => p.includes("<script>")));
+  assert.ok(checkSvg('<svg onload="x()"></svg>').some((p) => p.includes("onload")));
+  assert.ok(checkSvg('<svg><a href="https://example.org"><rect/></a></svg>').length > 0);
+  assert.ok(checkSvg("<svg><foreignObject/></svg>").length > 0);
+  assert.ok(checkSvg('<svg><rect fill="url(#x)"/></svg>').length > 0);
+  assert.ok(checkSvg('<svg><rect style="fill:red"/></svg>').length > 0);
+  assert.ok(checkSvg("<!DOCTYPE svg [<!ENTITY x 'y'>]><svg/>").length > 0);
+});
+
+test("models must be light and self-contained", () => {
+  const mesh = (count) => ({
+    asset: { version: "2.0" },
+    accessors: [{ count, componentType: 5123, type: "SCALAR" }],
+    meshes: [{ primitives: [{ attributes: { POSITION: 0 }, indices: 0 }] }],
+  });
+  assert.deepEqual(checkGlb(glb(mesh(300))), []);
+  assert.ok(checkGlb(glb(mesh(30000))).some((p) => p.includes("triangles")));
+  assert.ok(checkGlb(glb({ ...mesh(3), buffers: [{ uri: "x.bin", byteLength: 4 }] })).length > 0);
+  assert.ok(checkGlb(Buffer.from("not a model")).length > 0);
+});
+
+test("image size from PNG and JPEG headers", () => {
+  const png = Buffer.alloc(32);
+  png.writeUInt32BE(0x89504e47, 0);
+  png.writeUInt32BE(640, 16);
+  png.writeUInt32BE(480, 20);
+  assert.deepEqual(imageSize(png), { width: 640, height: 480 });
+  const jpeg = Buffer.from([0xff, 0xd8, 0xff, 0xc0, 0x00, 0x11, 0x08, 0x01, 0xe0, 0x02, 0x80, 0, 0, 0, 0, 0]);
+  assert.deepEqual(imageSize(jpeg), { width: 640, height: 480 });
+});
+
+test("the basis package passes", async () => {
+  const result = await checkPackage(join(root, "packages/basis"));
+  assert.deepEqual(result.errors, []);
+  assert.equal(result.manifest.id, "basis");
+});
+
+test("forbidden files, licences and broken references are found", async () => {
+  const dir = fixture();
+  writeFileSync(join(dir, "run.js"), "alert(1)");
+  const manifest = JSON.parse(readFileSync(join(dir, "manifest.json"), "utf8"));
+  manifest.licence = "CC-BY-NC-4.0";
+  manifest.network = ["example.org"];
+  writeFileSync(join(dir, "manifest.json"), JSON.stringify(manifest));
+  const elements = JSON.parse(readFileSync(join(dir, "elements.json"), "utf8"));
+  elements.elements[0].symbol = "symbols/missing.svg";
+  elements.elements.push({ ...elements.elements[1] });
+  writeFileSync(join(dir, "elements.json"), JSON.stringify(elements));
+  mkdirSync(join(dir, "models"));
+  writeFileSync(join(dir, "models/x.glb"), "nope");
+  const { errors } = await checkPackage(dir);
+  const text = errors.join("\n");
+  assert.match(text, /run\.js: file type not allowed/);
+  assert.match(text, /licence/);
+  assert.match(text, /network/);
+  assert.match(text, /missing\.svg is missing/);
+  assert.match(text, /used twice/);
+  assert.match(text, /x\.glb: not a GLB file/);
+});
+
+test("archives are the same for the same files", () => {
+  const a = packArchive(join(root, "packages/basis"), "basis");
+  const b = packArchive(fixture(), "basis");
+  assert.equal(sha256(a), sha256(b));
+});
+
+test("the catalogue lists the newest stable version first", () => {
+  const base = { id: "x", publisher: "domusvox", kind: "elements", name: { en: "X", de: "X" }, size: { download: 1, unpacked: 1 } };
+  const catalog = catalogFrom(
+    [
+      { ...base, version: "1.0.0" },
+      { ...base, version: "1.2.0" },
+      { ...base, version: "2.0.0-beta.1" },
+    ],
+    "2026-12-01T00:00:00Z",
+  );
+  assert.equal(catalog.format, 1);
+  assert.equal(catalog.packages[0].latest, "1.2.0");
+  assert.deepEqual(
+    catalog.packages[0].versions.map((v) => v.version),
+    ["2.0.0-beta.1", "1.2.0", "1.0.0"],
+  );
+});
+
+test("the template passes once copied to its folder name", async () => {
+  const dir = join(mkdtempSync(join(tmpdir(), "dvreg-")), "my_package");
+  cpSync(join(root, "template"), dir, { recursive: true });
+  const { errors } = await checkPackage(dir);
+  assert.deepEqual(errors, []);
+});
