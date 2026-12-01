@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3">
+  <title>Rocking chair</title>
+  <path d="M10 2 Q10 50 10 98 M90 2 Q90 50 90 98" stroke-width="5"/>
+  <rect x="14" y="22" width="72" height="50"/>
+  <line x1="14" y1="28" x2="86" y2="28"/>
+</svg>
