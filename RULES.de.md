@@ -42,6 +42,7 @@ Nur Lizenzen, die sich zusammen mit einem Apache-2.0-Projekt und mit den Hausdat
 - Nur diese Dateien: `.json`, `.md`, `.svg`, `.glb`, `.png`, `.jpg`/`.jpeg` und `LICENSE`. Keine Skripte, keine ausführbaren Dateien, keine Archive im Archiv.
 - **SVG-Symbole:** nur `svg`, `g`, `path`, `rect`, `circle`, `ellipse`, `line`, `polyline`, `polygon`, `title`, `desc`; keine Skripte, Ereignis-Attribute, Links, `style`, `url()`, Text oder externen Verweise. Mit `currentColor` zeichnen, damit das Symbol dem Stil folgt.
 - **Modelle:** glTF 2.0 als GLB mit allem eingebettet (keine externen Dateien, keine Data-URIs), geprüft mit dem Khronos glTF Validator. Nur die Erweiterungen `KHR_materials_unlit`, `KHR_texture_transform` und `KHR_mesh_quantization`.
+- **3D-Konvention:** Meter, Y nach oben, Ursprung in der Mitte der Grundfläche auf dem Boden, Vorderseite Richtung +Z (bei Elementen an der Wand: die Seite zum Raum). `model` ist das leichte Modell fürs Tablet; ein optionales `modelDetailed` unter `models/detailed/` ist für den Desktop. `modelFit` sagt, ob sich ein Modell auf die gewählte Größe streckt (`stretch`, Standard) oder seine Proportionen behält (`uniform`). Ohne Modell zeichnet DomusVox einen Block in der Größe des Elements.
 - **Keine personenbezogenen Daten:** keine echten Adressen, Namen, Fotos echter Wohnungen, Produktfotos mit Menschen.
 
 ## Größenbudget für das Flur-Tablet
@@ -50,6 +51,7 @@ Nur Lizenzen, die sich zusammen mit einem Apache-2.0-Projekt und mit den Hausdat
 | --- | --- |
 | Dreiecke je Modell | 3.000 |
 | Modelldatei | 300 KB |
+| detailliertes Modell unter `models/detailed/` | 50.000 Dreiecke, 4 MB |
 | Textur unter `textures/` | 512 × 512 px |
 | Plansymbol | 32 KB |
 | Archiv | 64 MB |

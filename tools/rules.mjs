@@ -81,6 +81,9 @@ export const LIMITS = {
   files: 2000,
   model: 300 * 1024,
   triangles: 3000,
+  /** Detailed models for desktops (models/detailed/). */
+  modelDetailed: 4 * 1024 * 1024,
+  trianglesDetailed: 50000,
   texture: 512,
   symbol: 32 * 1024,
 };

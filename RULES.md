@@ -42,6 +42,7 @@ Only licences that can be passed on together with an Apache-2.0 project and with
 - Only these files: `.json`, `.md`, `.svg`, `.glb`, `.png`, `.jpg`/`.jpeg`, and `LICENSE`. No scripts, no executables, no archives inside the archive.
 - **SVG symbols:** only `svg`, `g`, `path`, `rect`, `circle`, `ellipse`, `line`, `polyline`, `polygon`, `title`, `desc`; no scripts, event attributes, links, `style`, `url()`, text or external references. Draw with `currentColor` so the symbol follows the look.
 - **Models:** glTF 2.0 as GLB with everything embedded (no external files, no data URIs), passing the Khronos glTF Validator. Only the extensions `KHR_materials_unlit`, `KHR_texture_transform` and `KHR_mesh_quantization`.
+- **3D convention:** metres, Y up, origin at the centre of the footprint on the floor, front towards +Z (for elements at a wall: the side facing into the room). `model` is the light model for the tablet; an optional `modelDetailed` under `models/detailed/` is for desktops. `modelFit` says whether a model stretches to the chosen size (`stretch`, default) or keeps its proportions (`uniform`). Without a model DomusVox draws a block of the element's size.
 - **No personal data:** no real addresses, names, photos of real homes, product photos with people.
 
 ## Size budget for the hallway tablet
@@ -50,6 +51,7 @@ Only licences that can be passed on together with an Apache-2.0 project and with
 | --- | --- |
 | triangles per model | 3,000 |
 | model file | 300 KB |
+| detailed model under `models/detailed/` | 50,000 triangles, 4 MB |
 | texture under `textures/` | 512 × 512 px |
 | plan symbol | 32 KB |
 | archive | 64 MB |
