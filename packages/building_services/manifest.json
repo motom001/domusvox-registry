@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "id": "building_services",
+  "publisher": "domusvox",
+  "kind": "elements",
+  "version": "1.0.0",
+  "name": {
+    "en": "Building services",
+    "de": "Haustechnik"
+  },
+  "description": {
+    "en": "Panel radiator with a classic or smart thermostat, fuse box, electricity, water and gas meters, instant water heater, Wi-Fi access point, network switch, network storage (NAS), and shower heads: rain shower, head shower, hand shower, body jet.",
+    "de": "Flachheizkörper mit klassischem oder smartem Thermostat, Sicherungskasten, Strom-, Wasser- und Gaszähler, Durchlauferhitzer, WLAN-Accesspoint, Netzwerk-Switch, Netzwerkspeicher (NAS) und Duschköpfe: Regendusche, Kopfbrause, Handbrause, Seitendüse."
+  },
+  "licence": "CC0-1.0",
+  "authors": [
+    {
+      "name": "DomusVox contributors",
+      "url": "https://github.com/motom001/domusvox"
+    }
+  ],
+  "source": "https://github.com/motom001/domusvox-registry/tree/main/tools/models",
+  "domusvox": ">=0.4.0",
+  "dependencies": {
+    "basis": ">=1.0.0"
+  },
+  "extends": null,
+  "content": {
+    "elements": "elements.json"
+  },
+  "network": [],
+  "regions": [
+    "*"
+  ]
+}

@@ -1,0 +1,427 @@
+{
+  "schema": 1,
+  "elements": [
+    {
+      "key": "fuse_box",
+      "category": "electrical",
+      "names": {
+        "en": "Fuse box",
+        "de": "Sicherungskasten"
+      },
+      "spoken": {
+        "en": "Fuse box with three rows of breakers, 1.1 metres above the floor",
+        "de": "Sicherungskasten mit drei Reihen Sicherungen, 1,1 Meter über dem Boden"
+      },
+      "size": {
+        "width": 0.55,
+        "depth": 0.12,
+        "height": 0.8,
+        "elevation": 1.1
+      },
+      "resize": {
+        "width": [
+          0.3,
+          1.2
+        ],
+        "height": [
+          0.4,
+          1.4
+        ]
+      },
+      "placement": {
+        "rule": "at-wall"
+      },
+      "clearance": [
+        {
+          "side": "front",
+          "depth": 0.8
+        }
+      ],
+      "moving": [
+        {
+          "node": "door",
+          "names": {
+            "en": "Door",
+            "de": "Tür"
+          },
+          "motion": "swing",
+          "axis": "y",
+          "open": -110
+        }
+      ],
+      "model": "models/fuse-box.glb",
+      "symbol": "symbols/fuse-box.svg"
+    },
+    {
+      "key": "electricity_meter",
+      "category": "electrical",
+      "names": {
+        "en": "Electricity meter",
+        "de": "Stromzähler"
+      },
+      "spoken": {
+        "en": "Electricity meter, 1.3 metres above the floor",
+        "de": "Stromzähler, 1,3 Meter über dem Boden"
+      },
+      "size": {
+        "width": 0.22,
+        "depth": 0.15,
+        "height": 0.35,
+        "elevation": 1.3
+      },
+      "placement": {
+        "rule": "at-wall"
+      },
+      "model": "models/electricity-meter.glb",
+      "symbol": "symbols/electricity-meter.svg"
+    },
+    {
+      "key": "water_meter",
+      "category": "bath",
+      "names": {
+        "en": "Water meter",
+        "de": "Wasserzähler"
+      },
+      "spoken": {
+        "en": "Water meter on the incoming pipe, 50 centimetres above the floor",
+        "de": "Wasserzähler an der Hauswasserleitung, 50 Zentimeter über dem Boden"
+      },
+      "size": {
+        "width": 0.2,
+        "depth": 0.1,
+        "height": 0.13,
+        "elevation": 0.5
+      },
+      "placement": {
+        "rule": "at-wall",
+        "gap": 0.05
+      },
+      "model": "models/water-meter.glb",
+      "symbol": "symbols/water-meter.svg"
+    },
+    {
+      "key": "gas_meter",
+      "category": "heating",
+      "names": {
+        "en": "Gas meter",
+        "de": "Gaszähler"
+      },
+      "spoken": {
+        "en": "Gas meter, 1.2 metres above the floor",
+        "de": "Gaszähler, 1,2 Meter über dem Boden"
+      },
+      "size": {
+        "width": 0.33,
+        "depth": 0.2,
+        "height": 0.35,
+        "elevation": 1.2
+      },
+      "placement": {
+        "rule": "at-wall"
+      },
+      "model": "models/gas-meter.glb",
+      "symbol": "symbols/gas-meter.svg"
+    },
+    {
+      "key": "instant_water_heater",
+      "category": "bath",
+      "names": {
+        "en": "Instant water heater",
+        "de": "Durchlauferhitzer"
+      },
+      "spoken": {
+        "en": "Electric instant water heater, 1.2 metres above the floor",
+        "de": "Elektrischer Durchlauferhitzer, 1,2 Meter über dem Boden"
+      },
+      "size": {
+        "width": 0.23,
+        "depth": 0.1,
+        "height": 0.47,
+        "elevation": 1.2
+      },
+      "placement": {
+        "rule": "at-wall"
+      },
+      "model": "models/instant-water-heater.glb",
+      "symbol": "symbols/instant-water-heater.svg"
+    },
+    {
+      "key": "wifi_access_point",
+      "category": "electrical",
+      "names": {
+        "en": "Wi-Fi access point",
+        "de": "WLAN-Accesspoint"
+      },
+      "spoken": {
+        "en": "Wi-Fi access point on the ceiling",
+        "de": "WLAN-Accesspoint an der Decke"
+      },
+      "size": {
+        "width": 0.2,
+        "depth": 0.2,
+        "height": 0.04
+      },
+      "placement": {
+        "rule": "ceiling"
+      },
+      "model": "models/wifi-access-point.glb",
+      "symbol": "symbols/wifi-access-point.svg"
+    },
+    {
+      "key": "network_switch",
+      "category": "media",
+      "names": {
+        "en": "Network switch",
+        "de": "Netzwerk-Switch"
+      },
+      "spoken": {
+        "en": "Network switch with eight ports",
+        "de": "Netzwerk-Switch mit acht Anschlüssen"
+      },
+      "size": {
+        "width": 0.2,
+        "depth": 0.12,
+        "height": 0.03
+      },
+      "resize": {
+        "width": [
+          0.15,
+          0.48
+        ],
+        "depth": [
+          0.1,
+          0.3
+        ],
+        "height": [
+          0.025,
+          0.09
+        ]
+      },
+      "placement": {
+        "rule": "free"
+      },
+      "model": "models/network-switch.glb",
+      "symbol": "symbols/network-switch.svg"
+    },
+    {
+      "key": "nas",
+      "category": "media",
+      "names": {
+        "en": "Network storage (NAS)",
+        "de": "Netzwerkspeicher (NAS)"
+      },
+      "spoken": {
+        "en": "Network storage with four drive bays",
+        "de": "Netzwerkspeicher mit vier Festplatteneinschüben"
+      },
+      "size": {
+        "width": 0.2,
+        "depth": 0.23,
+        "height": 0.17
+      },
+      "resize": {
+        "width": [
+          0.1,
+          0.45
+        ],
+        "depth": [
+          0.15,
+          0.4
+        ],
+        "height": [
+          0.1,
+          0.35
+        ]
+      },
+      "placement": {
+        "rule": "free"
+      },
+      "clearance": [
+        {
+          "side": "back",
+          "depth": 0.1
+        }
+      ],
+      "model": "models/nas.glb",
+      "symbol": "symbols/nas.svg"
+    },
+    {
+      "key": "panel_radiator",
+      "category": "heating",
+      "names": {
+        "en": "Panel radiator",
+        "de": "Flachheizkörper"
+      },
+      "spoken": {
+        "en": "Panel radiator under the window, 1 metre wide, with a thermostat",
+        "de": "Flachheizkörper unter dem Fenster, 1 Meter breit, mit Thermostat"
+      },
+      "size": {
+        "width": 1,
+        "depth": 0.12,
+        "height": 0.6
+      },
+      "resize": {
+        "width": [
+          0.4,
+          3
+        ],
+        "depth": [
+          0.08,
+          0.2
+        ],
+        "height": [
+          0.3,
+          0.9
+        ]
+      },
+      "placement": {
+        "rule": "at-wall",
+        "gap": 0.04
+      },
+      "clearance": [
+        {
+          "side": "front",
+          "depth": 0.3
+        }
+      ],
+      "optional": [
+        {
+          "node": "valve_head",
+          "names": {
+            "en": "Thermostat head",
+            "de": "Thermostatkopf"
+          },
+          "on": true
+        },
+        {
+          "node": "smart_thermostat",
+          "names": {
+            "en": "Smart thermostat",
+            "de": "Smarter Thermostat"
+          },
+          "on": false
+        }
+      ],
+      "model": "models/panel-radiator.glb",
+      "symbol": "symbols/panel-radiator.svg"
+    },
+    {
+      "key": "rain_shower",
+      "category": "bath",
+      "names": {
+        "en": "Rain shower in the ceiling",
+        "de": "Regendusche in der Decke"
+      },
+      "spoken": {
+        "en": "Square rain shower head in the ceiling, 40 centimetres",
+        "de": "Quadratischer Regenduschkopf in der Decke, 40 Zentimeter"
+      },
+      "size": {
+        "width": 0.4,
+        "depth": 0.4,
+        "height": 0.03
+      },
+      "resize": {
+        "width": [
+          0.2,
+          0.6
+        ],
+        "depth": [
+          0.2,
+          0.6
+        ]
+      },
+      "placement": {
+        "rule": "ceiling"
+      },
+      "model": "models/rain-shower.glb",
+      "symbol": "symbols/rain-shower.svg"
+    },
+    {
+      "key": "head_shower",
+      "category": "bath",
+      "names": {
+        "en": "Head shower on the wall",
+        "de": "Kopfbrause an der Wand"
+      },
+      "spoken": {
+        "en": "Round head shower on a wall arm, 2 metres above the floor",
+        "de": "Runde Kopfbrause am Wandarm, 2 Meter über dem Boden"
+      },
+      "size": {
+        "width": 0.25,
+        "depth": 0.4,
+        "height": 0.12,
+        "elevation": 1.95
+      },
+      "resize": {
+        "width": [
+          0.15,
+          0.4
+        ],
+        "depth": [
+          0.25,
+          0.5
+        ]
+      },
+      "placement": {
+        "rule": "at-wall"
+      },
+      "model": "models/head-shower.glb",
+      "symbol": "symbols/head-shower.svg"
+    },
+    {
+      "key": "hand_shower",
+      "category": "bath",
+      "names": {
+        "en": "Hand shower on a slide bar",
+        "de": "Handbrause an der Wandstange"
+      },
+      "spoken": {
+        "en": "Hand shower on a slide bar, 90 centimetres long",
+        "de": "Handbrause an einer Wandstange, 90 Zentimeter lang"
+      },
+      "size": {
+        "width": 0.12,
+        "depth": 0.14,
+        "height": 0.9,
+        "elevation": 1
+      },
+      "resize": {
+        "height": [
+          0.6,
+          1.2
+        ]
+      },
+      "placement": {
+        "rule": "at-wall"
+      },
+      "model": "models/hand-shower.glb",
+      "symbol": "symbols/hand-shower.svg"
+    },
+    {
+      "key": "body_jet",
+      "category": "bath",
+      "names": {
+        "en": "Body jet",
+        "de": "Seitendüse"
+      },
+      "spoken": {
+        "en": "Round body jet in the shower wall, 1 metre above the floor",
+        "de": "Runde Seitendüse in der Duschwand, 1 Meter über dem Boden"
+      },
+      "size": {
+        "width": 0.07,
+        "depth": 0.03,
+        "height": 0.07,
+        "elevation": 1
+      },
+      "placement": {
+        "rule": "at-wall"
+      },
+      "model": "models/body-jet.glb",
+      "symbol": "symbols/body-jet.svg"
+    }
+  ]
+}

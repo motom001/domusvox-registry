@@ -1,0 +1,551 @@
+{
+  "schema": 1,
+  "elements": [
+    {
+      "key": "cooktop",
+      "category": "kitchen",
+      "names": {
+        "en": "Cooktop set into the worktop",
+        "de": "Kochfeld in der Arbeitsplatte"
+      },
+      "spoken": {
+        "en": "Flush glass ceramic cooktop with four zones, 60 centimetres wide",
+        "de": "Flächenbündiges Glaskeramik-Kochfeld mit vier Zonen, 60 Zentimeter breit"
+      },
+      "size": {
+        "width": 0.6,
+        "depth": 0.52,
+        "height": 0.006,
+        "elevation": 0.9
+      },
+      "resize": {
+        "width": [
+          0.3,
+          0.9
+        ],
+        "depth": [
+          0.4,
+          0.55
+        ]
+      },
+      "placement": {
+        "rule": "on",
+        "categories": [
+          "kitchen",
+          "storage",
+          "table"
+        ]
+      },
+      "scanCategories": [
+        "stove"
+      ],
+      "model": "models/cooktop.glb",
+      "symbol": "symbols/cooktop.svg"
+    },
+    {
+      "key": "tall_oven",
+      "category": "kitchen",
+      "names": {
+        "en": "Oven in a tall cabinet",
+        "de": "Backofen im Hochschrank"
+      },
+      "spoken": {
+        "en": "Tall cabinet with a built-in oven at eye level, drawers below",
+        "de": "Hochschrank mit Einbaubackofen in Augenhöhe, darunter Schubladen"
+      },
+      "size": {
+        "width": 0.6,
+        "depth": 0.58,
+        "height": 2.1
+      },
+      "resize": {
+        "width": [
+          0.6,
+          0.6
+        ],
+        "height": [
+          1.8,
+          2.4
+        ]
+      },
+      "placement": {
+        "rule": "at-wall"
+      },
+      "clearance": [
+        {
+          "side": "front",
+          "depth": 0.9
+        }
+      ],
+      "scanCategories": [
+        "oven"
+      ],
+      "moving": [
+        {
+          "node": "door",
+          "names": {
+            "en": "Oven door",
+            "de": "Backofentür"
+          },
+          "motion": "swing",
+          "axis": "x",
+          "open": 90
+        },
+        {
+          "node": "upper_door",
+          "names": {
+            "en": "Cabinet door",
+            "de": "Schranktür"
+          },
+          "motion": "swing",
+          "axis": "y",
+          "open": -100
+        }
+      ],
+      "colours": [
+        {
+          "slot": "front",
+          "names": {
+            "en": "Fronts",
+            "de": "Fronten"
+          },
+          "options": [
+            {
+              "key": "white",
+              "names": {
+                "en": "White",
+                "de": "Weiß"
+              },
+              "value": "#f2f1ed"
+            },
+            {
+              "key": "light_grey",
+              "names": {
+                "en": "Light grey",
+                "de": "Hellgrau"
+              },
+              "value": "#c9c9c4"
+            },
+            {
+              "key": "dark_grey",
+              "names": {
+                "en": "Dark grey",
+                "de": "Dunkelgrau"
+              },
+              "value": "#55575a"
+            },
+            {
+              "key": "oak",
+              "names": {
+                "en": "Oak",
+                "de": "Eiche"
+              },
+              "value": "#c8a57a"
+            },
+            {
+              "key": "walnut",
+              "names": {
+                "en": "Walnut",
+                "de": "Nussbaum"
+              },
+              "value": "#7a5640"
+            }
+          ]
+        }
+      ],
+      "model": "models/tall-oven.glb",
+      "symbol": "symbols/tall-oven.svg"
+    },
+    {
+      "key": "kettle",
+      "category": "kitchen",
+      "names": {
+        "en": "Kettle",
+        "de": "Wasserkocher"
+      },
+      "spoken": {
+        "en": "Electric kettle on its base",
+        "de": "Wasserkocher auf seinem Sockel"
+      },
+      "size": {
+        "width": 0.24,
+        "depth": 0.16,
+        "height": 0.26,
+        "elevation": 0.9
+      },
+      "placement": {
+        "rule": "on",
+        "categories": [
+          "kitchen",
+          "storage",
+          "table"
+        ]
+      },
+      "model": "models/kettle.glb",
+      "symbol": "symbols/kettle.svg"
+    },
+    {
+      "key": "ice_maker",
+      "category": "kitchen",
+      "names": {
+        "en": "Ice maker",
+        "de": "Eiswürfelmaschine"
+      },
+      "spoken": {
+        "en": "Ice maker for the worktop",
+        "de": "Eiswürfelmaschine für die Arbeitsplatte"
+      },
+      "size": {
+        "width": 0.25,
+        "depth": 0.36,
+        "height": 0.33,
+        "elevation": 0.9
+      },
+      "placement": {
+        "rule": "on",
+        "categories": [
+          "kitchen",
+          "storage",
+          "table"
+        ]
+      },
+      "moving": [
+        {
+          "node": "lid",
+          "names": {
+            "en": "Lid",
+            "de": "Deckel"
+          },
+          "motion": "swing",
+          "axis": "x",
+          "open": -80
+        }
+      ],
+      "model": "models/ice-maker.glb",
+      "symbol": "symbols/ice-maker.svg"
+    },
+    {
+      "key": "robot_vacuum",
+      "category": "appliance",
+      "names": {
+        "en": "Robot vacuum",
+        "de": "Saugroboter"
+      },
+      "spoken": {
+        "en": "Robot vacuum cleaner, 35 centimetres across",
+        "de": "Saugroboter, 35 Zentimeter Durchmesser"
+      },
+      "size": {
+        "width": 0.35,
+        "depth": 0.35,
+        "height": 0.1
+      },
+      "placement": {
+        "rule": "free"
+      },
+      "modelFit": "uniform",
+      "model": "models/robot-vacuum.glb",
+      "symbol": "symbols/robot-vacuum.svg"
+    },
+    {
+      "key": "drying_rack",
+      "category": "appliance",
+      "names": {
+        "en": "Drying rack",
+        "de": "Wäscheständer"
+      },
+      "spoken": {
+        "en": "Folding drying rack with two wings, 1.75 metres wide when open",
+        "de": "Wäscheständer mit zwei Flügeln, aufgeklappt 1,75 Meter breit"
+      },
+      "size": {
+        "width": 1.75,
+        "depth": 0.55,
+        "height": 0.95
+      },
+      "resize": {
+        "width": [
+          1,
+          2
+        ]
+      },
+      "placement": {
+        "rule": "free"
+      },
+      "clearance": [
+        {
+          "side": "front",
+          "depth": 0.5
+        },
+        {
+          "side": "back",
+          "depth": 0.5
+        }
+      ],
+      "moving": [
+        {
+          "node": "wing_left",
+          "names": {
+            "en": "Left wing, folded down",
+            "de": "Linker Flügel, abgeklappt"
+          },
+          "motion": "swing",
+          "axis": "z",
+          "open": 80
+        },
+        {
+          "node": "wing_right",
+          "names": {
+            "en": "Right wing, folded down",
+            "de": "Rechter Flügel, abgeklappt"
+          },
+          "motion": "swing",
+          "axis": "z",
+          "open": -80
+        }
+      ],
+      "model": "models/drying-rack.glb",
+      "symbol": "symbols/drying-rack.svg"
+    },
+    {
+      "key": "fan_heater",
+      "category": "heating",
+      "names": {
+        "en": "Fan heater",
+        "de": "Heizlüfter"
+      },
+      "spoken": {
+        "en": "Small portable fan heater",
+        "de": "Kleiner tragbarer Heizlüfter"
+      },
+      "size": {
+        "width": 0.25,
+        "depth": 0.15,
+        "height": 0.3
+      },
+      "placement": {
+        "rule": "free"
+      },
+      "clearance": [
+        {
+          "side": "front",
+          "depth": 1
+        }
+      ],
+      "model": "models/fan-heater.glb",
+      "symbol": "symbols/fan-heater.svg"
+    },
+    {
+      "key": "oil_radiator",
+      "category": "heating",
+      "names": {
+        "en": "Oil-filled radiator",
+        "de": "Ölradiator"
+      },
+      "spoken": {
+        "en": "Oil-filled radiator on castors, 60 centimetres wide",
+        "de": "Ölradiator auf Rollen, 60 Zentimeter breit"
+      },
+      "size": {
+        "width": 0.6,
+        "depth": 0.25,
+        "height": 0.65
+      },
+      "resize": {
+        "width": [
+          0.35,
+          0.9
+        ]
+      },
+      "placement": {
+        "rule": "free"
+      },
+      "clearance": [
+        {
+          "side": "front",
+          "depth": 0.5
+        },
+        {
+          "side": "back",
+          "depth": 0.2
+        }
+      ],
+      "model": "models/oil-radiator.glb",
+      "symbol": "symbols/oil-radiator.svg"
+    },
+    {
+      "key": "pc_tower",
+      "category": "media",
+      "names": {
+        "en": "PC tower",
+        "de": "PC-Gehäuse"
+      },
+      "spoken": {
+        "en": "Desktop computer in a tower case",
+        "de": "Desktop-PC im Tower-Gehäuse"
+      },
+      "size": {
+        "width": 0.21,
+        "depth": 0.45,
+        "height": 0.46
+      },
+      "resize": {
+        "width": [
+          0.15,
+          0.3
+        ],
+        "depth": [
+          0.3,
+          0.6
+        ],
+        "height": [
+          0.3,
+          0.65
+        ]
+      },
+      "placement": {
+        "rule": "free"
+      },
+      "clearance": [
+        {
+          "side": "front",
+          "depth": 0.3
+        }
+      ],
+      "model": "models/pc-tower.glb",
+      "symbol": "symbols/pc-tower.svg"
+    },
+    {
+      "key": "av_receiver",
+      "category": "media",
+      "names": {
+        "en": "AV receiver",
+        "de": "AV-Receiver"
+      },
+      "spoken": {
+        "en": "AV receiver for the home cinema",
+        "de": "AV-Receiver fürs Heimkino"
+      },
+      "size": {
+        "width": 0.43,
+        "depth": 0.38,
+        "height": 0.16
+      },
+      "resize": {
+        "width": [
+          0.3,
+          0.48
+        ],
+        "depth": [
+          0.25,
+          0.45
+        ],
+        "height": [
+          0.08,
+          0.2
+        ]
+      },
+      "placement": {
+        "rule": "on",
+        "categories": [
+          "storage",
+          "media",
+          "table"
+        ]
+      },
+      "model": "models/av-receiver.glb",
+      "symbol": "symbols/av-receiver.svg"
+    },
+    {
+      "key": "smart_speaker",
+      "category": "media",
+      "names": {
+        "en": "Small smart speaker",
+        "de": "Kleiner smarter Lautsprecher"
+      },
+      "spoken": {
+        "en": "Small round smart speaker, 10 centimetres",
+        "de": "Kleiner runder smarter Lautsprecher, 10 Zentimeter"
+      },
+      "size": {
+        "width": 0.1,
+        "depth": 0.1,
+        "height": 0.085
+      },
+      "resize": {
+        "width": [
+          0.08,
+          0.2
+        ],
+        "depth": [
+          0.08,
+          0.2
+        ],
+        "height": [
+          0.06,
+          0.2
+        ]
+      },
+      "placement": {
+        "rule": "free"
+      },
+      "modelFit": "uniform",
+      "model": "models/smart-speaker.glb",
+      "symbol": "symbols/smart-speaker.svg"
+    },
+    {
+      "key": "printer",
+      "category": "media",
+      "names": {
+        "en": "Printer or multifunction device",
+        "de": "Drucker oder Multifunktionsgerät"
+      },
+      "spoken": {
+        "en": "Printer with a scanner lid on top",
+        "de": "Drucker mit Scannerdeckel oben"
+      },
+      "size": {
+        "width": 0.45,
+        "depth": 0.4,
+        "height": 0.35
+      },
+      "resize": {
+        "width": [
+          0.35,
+          0.6
+        ],
+        "depth": [
+          0.3,
+          0.6
+        ],
+        "height": [
+          0.15,
+          0.6
+        ]
+      },
+      "placement": {
+        "rule": "free"
+      },
+      "clearance": [
+        {
+          "side": "front",
+          "depth": 0.4
+        }
+      ],
+      "moving": [
+        {
+          "node": "lid",
+          "names": {
+            "en": "Scanner lid",
+            "de": "Scannerdeckel"
+          },
+          "motion": "swing",
+          "axis": "x",
+          "open": -70
+        }
+      ],
+      "model": "models/printer.glb",
+      "symbol": "symbols/printer.svg"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "elements": [
+    "cooktop",
+    "tall_oven",
+    "kettle",
+    "ice_maker",
+    "robot_vacuum",
+    "drying_rack",
+    "fan_heater",
+    "oil_radiator",
+    "pc_tower",
+    "av_receiver",
+    "smart_speaker",
+    "printer"
+  ]
+}

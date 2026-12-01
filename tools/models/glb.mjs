@@ -26,12 +26,16 @@ export const COLOURS = {
   amber: [0.8, 0.42, 0.08],
   green: [0.12, 0.38, 0.18],
   red: [0.5, 0.07, 0.05],
+  cell: [0.012, 0.025, 0.07],
+  ceramic: [0.02, 0.02, 0.022],
 };
 
 const MATERIAL_OPTIONS = {
   mirror: { roughness: 0.2 },
   glass: { roughness: 0.1, alpha: 0.35 },
   pane: { roughness: 0.1 },
+  cell: { roughness: 0.15, metallic: 0.3 },
+  ceramic: { roughness: 0.08 },
 };
 
 /** One model under construction. */

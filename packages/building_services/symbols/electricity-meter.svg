@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3">
+  <title>Electricity meter</title>
+  <rect x="10" y="2" width="80" height="60"/>
+  <rect x="26" y="14" width="48" height="14"/>
+  <path d="M44 34 L36 50 H52 L44 62"/>
+</svg>

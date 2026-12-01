@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3">
+  <title>Robot vacuum</title>
+  <circle cx="50" cy="50" r="46"/>
+  <circle cx="50" cy="38" r="12"/>
+  <path d="M22 84 A40 40 0 0 0 78 84"/>
+</svg>

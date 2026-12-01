@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.1.0
+
+- Doorbell push, presence sensor, motion sensor, water leak sensor and climate sensor.
+- Glowing glass figure for the window sill, switched like a light.
+
 ## 2.0.0
 
 - Removed the double socket, the small round ceiling light and the chandelier with seven arms: a socket marker and the ceiling lamp in `basis` cover them.

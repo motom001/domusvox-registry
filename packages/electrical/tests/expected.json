@@ -10,6 +10,12 @@
     "wall_uplight",
     "wall_light_stained_glass",
     "led_strip",
-    "smoke_alarm"
+    "smoke_alarm",
+    "presence_sensor",
+    "motion_sensor",
+    "water_leak_sensor",
+    "climate_sensor",
+    "glowing_figure",
+    "bell_push"
   ]
 }

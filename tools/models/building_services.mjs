@@ -1,0 +1,314 @@
+// The building services package: fuse box, meters, instant water heater,
+// network gear and shower heads. Models are built here (CC0).
+// Wall elements face +Z (the room); ceiling elements hang from their top face.
+import { Model } from "./glb.mjs";
+import { svg, rect, circle, manifest as packageManifest, atWall } from "./common.mjs";
+
+function fuseBox({ w, h, d }) {
+  const m = new Model();
+  const z = d / 2 - 0.02;
+  m.box("white", { y: 0, z: -0.035, w, h, d: d - 0.07 }); // back box, open at the front
+  for (const x of [-w / 2 + 0.01, w / 2 - 0.01]) m.box("white", { x, y: 0, z: z - 0.025, w: 0.02, h, d: 0.05 });
+  for (const y of [0, h - 0.02]) m.box("white", { y, z: z - 0.025, w, h: 0.02, d: 0.05 });
+  // three rows of breakers behind the door, seen when it is open
+  for (let r = 0; r < 3; r++) {
+    const y = h * (0.18 + r * 0.27);
+    m.box("grey", { y: y - 0.01, z: z - 0.01, w: w - 0.08, h: 0.02, d: 0.01 });
+    const n = Math.floor((w - 0.1) / 0.018);
+    for (let i = 0; i < n; i++) m.box("white", { x: -w / 2 + 0.05 + 0.018 * (i + 0.5), y, z: z - 0.03, w: 0.016, h: 0.09, d: 0.05 });
+  }
+  m.part("door", [-w / 2, 0, z], () => {
+    m.box("white", { y: 0.01, z: z + 0.01, w: w - 0.01, h: h - 0.02, d: 0.02 });
+    m.box("glass", { y: h * 0.15, z: z + 0.021, w: w * 0.7, h: h * 0.7, d: 0.002 });
+    m.box("grey", { x: w / 2 - 0.04, y: h / 2 - 0.04, z: z + 0.025, w: 0.015, h: 0.08, d: 0.01 });
+  });
+  return m;
+}
+
+function electricityMeter({ w, h, d }) {
+  const m = new Model();
+  m.box("grey", { y: 0, w, h, d });
+  m.box("white", { y: h * 0.12, z: d / 2, w: w * 0.85, h: h * 0.82, d: 0.004 });
+  m.box("dark", { y: h * 0.62, z: d / 2 + 0.002, w: w * 0.55, h: h * 0.12, d: 0.003 }); // display
+  m.box("lamp", { x: -w * 0.25, y: h * 0.48, z: d / 2 + 0.002, w: 0.008, h: 0.008, d: 0.003 }); // pulse LED
+  m.box("dark", { y: -0.001, w: w * 0.7, h: h * 0.08, d: d * 0.8 }); // terminal cover
+  return m;
+}
+
+function waterMeter({ w, h, d }) {
+  const m = new Model();
+  m.cylinder("brass", { x: -w / 2, y: h * 0.3, r: h * 0.18, h: w, axis: "x", segments: 12 }); // pipe body
+  m.cylinder("brass", { y: h * 0.3, z: 0, r: Math.min(w, d) * 0.32, h: h * 0.5, segments: 16 });
+  m.cylinder("glass", { y: h * 0.8, r: Math.min(w, d) * 0.3, h: h * 0.08, segments: 16 });
+  m.cylinder("white", { y: h * 0.8, r: Math.min(w, d) * 0.26, h: 0.002, segments: 16 });
+  m.cylinder("dark", { y: h * 0.88, r: Math.min(w, d) * 0.32, h: h * 0.12, segments: 16 }); // lid
+  return m;
+}
+
+function gasMeter({ w, h, d }) {
+  const m = new Model();
+  m.box("amber", { y: 0, w, h: h * 0.85, d });
+  m.box("dark", { y: h * 0.55, z: d / 2, w: w * 0.5, h: h * 0.14, d: 0.004 }); // counter window
+  m.box("white", { y: h * 0.57, z: d / 2 + 0.002, w: w * 0.42, h: h * 0.1, d: 0.002 });
+  for (const x of [-w * 0.3, w * 0.3]) m.cylinder("metal", { x, y: h * 0.85, r: 0.018, h: h * 0.15, segments: 10 }); // pipe stubs
+  return m;
+}
+
+function instantHeater({ w, h, d }) {
+  const m = new Model();
+  m.box("white", { y: 0, w, h, d, z: 0 });
+  m.box("dark", { y: h * 0.6, z: d / 2, w: w * 0.45, h: h * 0.12, d: 0.004 }); // display
+  m.cylinder("grey", { y: h * 0.4, z: d / 2, r: 0.02, h: 0.01, axis: "z", segments: 12 }); // dial
+  for (const x of [-w * 0.25, 0, w * 0.25]) m.cylinder("metal", { x, y: -0.001, z: -d / 4, r: 0.008, h: 0.03, segments: 8 }); // pipes below
+  return m;
+}
+
+function accessPoint({ w, h }) {
+  const m = new Model();
+  m.cylinder("white", { y: 0, r: w / 2, h: h - 0.005, segments: 32 });
+  m.cylinder("white", { y: h - 0.005, r: w / 2 - 0.02, h: 0.005, segments: 24 }); // mount
+  m.cylinder("lamp", { y: -0.001, r: 0.008, h: 0.002, segments: 10 }); // status LED
+  return m;
+}
+
+function networkSwitch({ w, h, d }) {
+  const m = new Model();
+  m.box("dark", { y: 0, w, h, d });
+  const ports = Math.max(4, Math.min(24, Math.round((w - 0.06) / 0.017)));
+  const pw = (w - 0.06) / ports;
+  for (let i = 0; i < ports; i++) {
+    const x = -w / 2 + 0.04 + pw * (i + 0.5);
+    m.box("grey", { x, y: h * 0.25, z: d / 2, w: pw * 0.75, h: h * 0.4, d: 0.004 });
+    m.box("lamp", { x: x - pw * 0.25, y: h * 0.72, z: d / 2, w: 0.002, h: 0.002, d: 0.002 });
+  }
+  return m;
+}
+
+function nas({ w, h, d }) {
+  const m = new Model();
+  m.box("dark", { y: 0.01, w, h: h - 0.01, d });
+  const bays = Math.max(1, Math.round((w - 0.03) / 0.045));
+  const bw = (w - 0.03) / bays;
+  for (let i = 0; i < bays; i++) {
+    const x = -w / 2 + 0.015 + bw * (i + 0.5);
+    m.box("grey", { x, y: h * 0.12, z: d / 2, w: bw * 0.88, h: h * 0.72, d: 0.004 });
+    m.box("lamp", { x, y: h * 0.9, z: d / 2, w: 0.004, h: 0.004, d: 0.003 });
+  }
+  return m;
+}
+
+function panelRadiator({ w, h, d }) {
+  const m = new Model();
+  const body = d - 0.07;
+  m.box("white", { y: 0.15, z: -d / 2 + body / 2, w: w - 0.06, h: h - 0.15, d: body });
+  const ribs = Math.max(6, Math.round(w / 0.05));
+  for (let i = 0; i < ribs; i++) m.box("white", { x: -w / 2 + 0.03 + ((w - 0.06) * (i + 0.5)) / ribs, y: 0.16, z: -d / 2 + body + 0.002, w: 0.012, h: h - 0.17, d: 0.004 });
+  m.box("white", { y: h - 0.005, z: -d / 2 + body / 2, w: w - 0.06, h: 0.005, d: body * 0.9 }); // top grille
+  for (const x of [-w / 2 + 0.06, w / 2 - 0.06]) m.cylinder("metal", { x, y: 0, z: -d / 2 + body / 2, r: 0.008, h: 0.15, segments: 8 }); // pipes
+  // the valve at the side, and a classic or a smart head on it
+  const vx = w / 2 - 0.03;
+  const vy = h - 0.12;
+  const vz = -d / 2 + body / 2;
+  m.cylinder("metal", { x: vx, y: vy, z: vz, r: 0.012, h: 0.03, axis: "x", segments: 8 });
+  m.part("valve_head", [vx + 0.03, vy, vz], () => {
+    m.cylinder("white", { x: vx + 0.03, y: vy, z: vz, r: 0.026, h: 0.04, axis: "x", segments: 16 });
+  });
+  m.part("smart_thermostat", [vx + 0.03, vy, vz], () => {
+    m.cylinder("white", { x: vx + 0.03, y: vy, z: vz, r: 0.028, h: 0.06, axis: "x", segments: 16 });
+    m.box("dark", { x: vx + 0.06, y: vy + 0.005, z: vz + 0.026, w: 0.03, h: 0.014, d: 0.004 }); // display
+  });
+  return m;
+}
+
+function rainShower({ w, h, d }) {
+  const m = new Model();
+  m.box("metal", { y: 0, w, h: h * 0.4, d });
+  m.box("grey", { y: -0.001, w: w - 0.02, h: 0.002, d: d - 0.02 }); // nozzle plate
+  m.box("metal", { y: h * 0.4, w: w * 0.25, h: h * 0.6, d: d * 0.25 }); // ceiling mount
+  return m;
+}
+
+function headShower({ w, h, d }) {
+  const m = new Model();
+  m.box("metal", { y: h * 0.72, z: -d / 2 + 0.01, w: 0.06, h: 0.06, d: 0.02 }); // wall rose
+  m.cylinder("metal", { y: h * 0.75, z: -d / 2 + 0.01, r: 0.01, h: d - w / 2, axis: "z", segments: 8 }); // arm
+  m.cylinder("metal", { y: h * 0.62, z: d / 2 - w / 2, r: w / 2, h: 0.015, segments: 24 }); // head
+  m.cylinder("grey", { y: h * 0.62 - 0.001, z: d / 2 - w / 2, r: w / 2 - 0.01, h: 0.001, segments: 24 });
+  return m;
+}
+
+function handShower({ w, h, d }) {
+  const m = new Model();
+  m.cylinder("metal", { y: 0, z: -d / 2 + 0.02, r: 0.012, h, segments: 10 }); // slide bar
+  for (const y of [0, h - 0.03]) m.box("metal", { y, z: -d / 2 + 0.01, w: 0.03, h: 0.03, d: 0.03 });
+  m.box("metal", { y: h * 0.7, z: -d / 2 + 0.04, w: 0.04, h: 0.04, d: 0.04 }); // holder
+  m.cylinder("metal", { y: h * 0.48, z: -d / 2 + 0.07, r: 0.014, h: h * 0.24, segments: 10 }); // handle
+  m.cylinder("metal", { y: h * 0.72, z: d / 2 - w / 2, r: w / 2, h: 0.03, axis: "z", segments: 20 }); // head
+  m.cylinder("grey", { y: h * 0.72, z: d / 2, r: w / 2 - 0.008, h: 0.001, axis: "z", segments: 20 });
+  return m;
+}
+
+function bodyJet({ w, h, d }) {
+  const m = new Model();
+  m.cylinder("metal", { y: h / 2, z: -d / 2, r: w / 2, h: d * 0.6, axis: "z", segments: 20 });
+  m.cylinder("grey", { y: h / 2, z: -d / 2 + d * 0.6, r: w / 3, h: d * 0.4, axis: "z", segments: 16 });
+  return m;
+}
+
+export const manifest = packageManifest({
+  id: "building_services",
+  version: "1.0.0",
+  name: { en: "Building services", de: "Haustechnik" },
+  description: {
+    en: "Panel radiator with a classic or smart thermostat, fuse box, electricity, water and gas meters, instant water heater, Wi-Fi access point, network switch, network storage (NAS), and shower heads: rain shower, head shower, hand shower, body jet.",
+    de: "Flachheizkörper mit klassischem oder smartem Thermostat, Sicherungskasten, Strom-, Wasser- und Gaszähler, Durchlauferhitzer, WLAN-Accesspoint, Netzwerk-Switch, Netzwerkspeicher (NAS) und Duschköpfe: Regendusche, Kopfbrause, Handbrause, Seitendüse.",
+  },
+});
+
+export const elements = [
+  {
+    key: "fuse_box",
+    category: "electrical",
+    names: { en: "Fuse box", de: "Sicherungskasten" },
+    spoken: { en: "Fuse box with three rows of breakers, 1.1 metres above the floor", de: "Sicherungskasten mit drei Reihen Sicherungen, 1,1 Meter über dem Boden" },
+    size: { width: 0.55, depth: 0.12, height: 0.8, elevation: 1.1 },
+    resize: { width: [0.3, 1.2], height: [0.4, 1.4] },
+    placement: atWall(),
+    clearance: [{ side: "front", depth: 0.8 }],
+    moving: [{ node: "door", names: { en: "Door", de: "Tür" }, motion: "swing", axis: "y", open: -110 }],
+    build: fuseBox,
+    symbol: svg("Fuse box", `${rect(2, 2, 96, 40)}\n<path d="M14 12 V32 M26 12 V32 M38 12 V32 M50 12 V32 M62 12 V32 M74 12 V32 M86 12 V32"/>`),
+  },
+  {
+    key: "electricity_meter",
+    category: "electrical",
+    names: { en: "Electricity meter", de: "Stromzähler" },
+    spoken: { en: "Electricity meter, 1.3 metres above the floor", de: "Stromzähler, 1,3 Meter über dem Boden" },
+    size: { width: 0.22, depth: 0.15, height: 0.35, elevation: 1.3 },
+    placement: atWall(),
+    build: electricityMeter,
+    symbol: svg("Electricity meter", `${rect(10, 2, 80, 60)}\n${rect(26, 14, 48, 14)}\n<path d="M44 34 L36 50 H52 L44 62"/>`),
+  },
+  {
+    key: "water_meter",
+    category: "bath",
+    names: { en: "Water meter", de: "Wasserzähler" },
+    spoken: { en: "Water meter on the incoming pipe, 50 centimetres above the floor", de: "Wasserzähler an der Hauswasserleitung, 50 Zentimeter über dem Boden" },
+    size: { width: 0.2, depth: 0.1, height: 0.13, elevation: 0.5 },
+    placement: atWall(0.05),
+    build: waterMeter,
+    symbol: svg("Water meter", `<line x1="0" y1="50" x2="100" y2="50"/>\n${circle(50, 50, 30)}\n<path d="M50 30 Q38 48 42 56 A9 9 0 0 0 58 56 Q62 48 50 30 Z"/>`),
+  },
+  {
+    key: "gas_meter",
+    category: "heating",
+    names: { en: "Gas meter", de: "Gaszähler" },
+    spoken: { en: "Gas meter, 1.2 metres above the floor", de: "Gaszähler, 1,2 Meter über dem Boden" },
+    size: { width: 0.33, depth: 0.2, height: 0.35, elevation: 1.2 },
+    placement: atWall(),
+    build: gasMeter,
+    symbol: svg("Gas meter", `${rect(10, 2, 80, 70)}\n${rect(26, 14, 48, 14)}\n<path d="M50 36 Q36 52 44 62 Q50 56 50 50 Q56 56 58 62 Q66 52 50 36 Z"/>`),
+  },
+  {
+    key: "instant_water_heater",
+    category: "bath",
+    names: { en: "Instant water heater", de: "Durchlauferhitzer" },
+    spoken: { en: "Electric instant water heater, 1.2 metres above the floor", de: "Elektrischer Durchlauferhitzer, 1,2 Meter über dem Boden" },
+    size: { width: 0.23, depth: 0.1, height: 0.47, elevation: 1.2 },
+    placement: atWall(),
+    build: instantHeater,
+    symbol: svg("Instant water heater", `${rect(14, 2, 72, 60)}\n<path d="M30 40 Q40 20 50 40 T70 40"/>`),
+  },
+  {
+    key: "wifi_access_point",
+    category: "electrical",
+    names: { en: "Wi-Fi access point", de: "WLAN-Accesspoint" },
+    spoken: { en: "Wi-Fi access point on the ceiling", de: "WLAN-Accesspoint an der Decke" },
+    size: { width: 0.2, depth: 0.2, height: 0.04 },
+    placement: { rule: "ceiling" },
+    build: accessPoint,
+    symbol: svg("Wi-Fi access point", `${circle(50, 50, 44)}\n<path d="M30 46 A28 28 0 0 1 70 46 M38 56 A16 16 0 0 1 62 56"/>\n${circle(50, 66, 4, ' fill="currentColor"')}`),
+  },
+  {
+    key: "network_switch",
+    category: "media",
+    names: { en: "Network switch", de: "Netzwerk-Switch" },
+    spoken: { en: "Network switch with eight ports", de: "Netzwerk-Switch mit acht Anschlüssen" },
+    size: { width: 0.2, depth: 0.12, height: 0.03 },
+    resize: { width: [0.15, 0.48], depth: [0.1, 0.3], height: [0.025, 0.09] },
+    placement: { rule: "free" },
+    build: networkSwitch,
+    symbol: svg("Network switch", `${rect(2, 30, 96, 40)}\n<path d="M14 44 V56 M26 44 V56 M38 44 V56 M50 44 V56 M62 44 V56 M74 44 V56 M86 44 V56"/>`),
+  },
+  {
+    key: "nas",
+    category: "media",
+    names: { en: "Network storage (NAS)", de: "Netzwerkspeicher (NAS)" },
+    spoken: { en: "Network storage with four drive bays", de: "Netzwerkspeicher mit vier Festplatteneinschüben" },
+    size: { width: 0.2, depth: 0.23, height: 0.17 },
+    resize: { width: [0.1, 0.45], depth: [0.15, 0.4], height: [0.1, 0.35] },
+    placement: { rule: "free" },
+    clearance: [{ side: "back", depth: 0.1 }],
+    build: nas,
+    symbol: svg("Network storage", `${rect(2, 20, 96, 60)}\n<path d="M26 30 V70 M50 30 V70 M74 30 V70"/>`),
+  },
+  {
+    key: "panel_radiator",
+    category: "heating",
+    names: { en: "Panel radiator", de: "Flachheizkörper" },
+    spoken: { en: "Panel radiator under the window, 1 metre wide, with a thermostat", de: "Flachheizkörper unter dem Fenster, 1 Meter breit, mit Thermostat" },
+    size: { width: 1.0, depth: 0.12, height: 0.6 },
+    resize: { width: [0.4, 3.0], depth: [0.08, 0.2], height: [0.3, 0.9] },
+    placement: atWall(0.04),
+    clearance: [{ side: "front", depth: 0.3 }],
+    optional: [
+      { node: "valve_head", names: { en: "Thermostat head", de: "Thermostatkopf" }, on: true },
+      { node: "smart_thermostat", names: { en: "Smart thermostat", de: "Smarter Thermostat" }, on: false },
+    ],
+    build: panelRadiator,
+    symbol: svg("Panel radiator", `<line x1="0" y1="2" x2="100" y2="2"/>\n${rect(2, 8, 96, 22)}\n<path d="M14 8 V30 M26 8 V30 M38 8 V30 M50 8 V30 M62 8 V30 M74 8 V30 M86 8 V30"/>`, 2),
+  },
+  {
+    key: "rain_shower",
+    category: "bath",
+    names: { en: "Rain shower in the ceiling", de: "Regendusche in der Decke" },
+    spoken: { en: "Square rain shower head in the ceiling, 40 centimetres", de: "Quadratischer Regenduschkopf in der Decke, 40 Zentimeter" },
+    size: { width: 0.4, depth: 0.4, height: 0.03 },
+    resize: { width: [0.2, 0.6], depth: [0.2, 0.6] },
+    placement: { rule: "ceiling" },
+    build: rainShower,
+    symbol: svg("Rain shower", `${rect(4, 4, 92, 92)}\n${[20, 40, 60, 80].flatMap((x) => [20, 40, 60, 80].map((y) => circle(x, y, 3, ' fill="currentColor"'))).join("\n")}`),
+  },
+  {
+    key: "head_shower",
+    category: "bath",
+    names: { en: "Head shower on the wall", de: "Kopfbrause an der Wand" },
+    spoken: { en: "Round head shower on a wall arm, 2 metres above the floor", de: "Runde Kopfbrause am Wandarm, 2 Meter über dem Boden" },
+    size: { width: 0.25, depth: 0.4, height: 0.12, elevation: 1.95 },
+    resize: { width: [0.15, 0.4], depth: [0.25, 0.5] },
+    placement: atWall(),
+    build: headShower,
+    symbol: svg("Head shower", `<line x1="50" y1="0" x2="50" y2="40"/>\n${circle(50, 66, 30)}`),
+  },
+  {
+    key: "hand_shower",
+    category: "bath",
+    names: { en: "Hand shower on a slide bar", de: "Handbrause an der Wandstange" },
+    spoken: { en: "Hand shower on a slide bar, 90 centimetres long", de: "Handbrause an einer Wandstange, 90 Zentimeter lang" },
+    size: { width: 0.12, depth: 0.14, height: 0.9, elevation: 1.0 },
+    resize: { height: [0.6, 1.2] },
+    placement: atWall(),
+    build: handShower,
+    symbol: svg("Hand shower", `<line x1="10" y1="2" x2="90" y2="2" stroke-width="6"/>\n${circle(50, 40, 22)}\n<line x1="50" y1="2" x2="50" y2="18"/>`),
+  },
+  {
+    key: "body_jet",
+    category: "bath",
+    names: { en: "Body jet", de: "Seitendüse" },
+    spoken: { en: "Round body jet in the shower wall, 1 metre above the floor", de: "Runde Seitendüse in der Duschwand, 1 Meter über dem Boden" },
+    size: { width: 0.07, depth: 0.03, height: 0.07, elevation: 1.0 },
+    placement: atWall(),
+    build: bodyJet,
+    symbol: svg("Body jet", `<line x1="0" y1="2" x2="100" y2="2"/>\n<path d="M50 2 L20 60 M50 2 L50 70 M50 2 L80 60"/>`),
+  },
+];

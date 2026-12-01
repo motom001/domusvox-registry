@@ -138,16 +138,66 @@ function smokeAlarm({ w, h }) {
   return m;
 }
 
+function presenceSensor({ w, h }) {
+  const m = new Model();
+  m.cylinder("white", { y: h * 0.4, r: w / 2, h: h * 0.6, segments: 24 });
+  m.cylinder("white", { y: h * 0.15, r: w * 0.4, h: h * 0.25, segments: 24 });
+  m.cylinder("glass", { y: 0, r: w * 0.28, h: h * 0.15, segments: 20 }); // lens
+  return m;
+}
+
+function motionSensor({ w, h, d }) {
+  const m = new Model();
+  m.box("white", { y: 0, z: -d / 4, w, h, d: d / 2 });
+  m.box("white", { y: h * 0.15, z: d / 4, w: w * 0.85, h: h * 0.7, d: d / 2, rx: 0.25 });
+  m.box("glass", { y: h * 0.3, z: d / 2, w: w * 0.6, h: h * 0.4, d: 0.004 }); // lens
+  return m;
+}
+
+function leakSensor({ w, h }) {
+  const m = new Model();
+  m.cylinder("white", { y: 0.003, r: w / 2, h: h - 0.003, segments: 24 });
+  for (const t of [0, 2.1, 4.2]) m.cylinder("metal", { x: Math.cos(t) * w * 0.35, z: Math.sin(t) * w * 0.35, y: 0, r: 0.003, h: 0.003, segments: 6 }); // probes
+  m.cylinder("lamp", { y: h, r: 0.004, h: 0.001, segments: 8 });
+  return m;
+}
+
+function climateSensor({ w, h, d }) {
+  const m = new Model();
+  m.box("white", { y: 0, w, h, d });
+  m.box("dark", { y: h * 0.25, z: d / 2, w: w * 0.75, h: h * 0.5, d: 0.003 }); // display
+  return m;
+}
+
+function glowingFigure({ w, h, d }) {
+  const m = new Model();
+  m.cylinder("dark", { y: 0, r: Math.min(w, d) * 0.45, h: h * 0.08, segments: 20 }); // base with the light
+  const rings = [0.75, 0.95, 1.0, 0.95, 0.85, 0.75, 0.8, 0.85, 0.75, 0.5];
+  const r = Math.min(w, d) / 2;
+  const step = (h * 0.92) / rings.length;
+  rings.forEach((k, i) => m.cylinder("glass", { y: h * 0.08 + i * step, r: r * k, h: step, segments: 20 }));
+  m.cylinder("lamp", { y: h * 0.1, r: r * 0.35, h: h * 0.5, segments: 12 }); // the glow inside
+  return m;
+}
+
+function bellPush({ w, h, d }) {
+  const m = new Model();
+  m.box("metal", { y: 0, w, h, d });
+  m.cylinder("grey", { y: h * 0.3, z: d / 2, r: Math.min(w, h) * 0.2, h: 0.004, axis: "z", segments: 16 }); // button
+  m.box("lamp", { y: h * 0.7, z: d / 2, w: w * 0.6, h: h * 0.1, d: 0.002 }); // name plate light
+  return m;
+}
+
 export const manifest = {
   schema: 1,
   id: "electrical",
   publisher: "domusvox",
   kind: "elements",
-  version: "2.0.0",
+  version: "2.1.0",
   name: { en: "Electrical installation", de: "Elektroinstallation" },
   description: {
-    en: "Sockets, switches and network sockets; a chandelier, pendants, spots, wall lights and LED strips; smoke alarms. Each at its usual height.",
-    de: "Steckdosen, Schalter und Netzwerkdosen; Kronleuchter, Pendel, Strahler, Wandleuchten und LED-Leisten; Rauchmelder. Jeweils in der üblichen Höhe.",
+    en: "Sockets, switches and network sockets; a chandelier, pendants, spots, wall lights, LED strips and a glowing glass figure; smoke alarms, a doorbell push, presence, motion, water leak and climate sensors. Each at its usual height.",
+    de: "Steckdosen, Schalter und Netzwerkdosen; Kronleuchter, Pendel, Strahler, Wandleuchten, LED-Leisten und eine leuchtende Glasfigur; Rauchmelder, Klingeltaster, Präsenz-, Bewegungs-, Wasser- und Klimasensoren. Jeweils in der üblichen Höhe.",
   },
   licence: "CC0-1.0",
   authors: [{ name: "DomusVox contributors", url: "https://github.com/motom001/domusvox" }],
@@ -294,5 +344,67 @@ export const elements = [
     placement: { rule: "ceiling" },
     build: smokeAlarm,
     symbol: svg("Smoke alarm", `<circle cx="50" cy="50" r="44"/>\n<circle cx="50" cy="50" r="26"/>\n<circle cx="50" cy="50" r="8" fill="currentColor"/>`),
+  },
+  {
+    key: "presence_sensor",
+    category: "electrical",
+    names: { en: "Presence sensor", de: "Präsenzmelder" },
+    spoken: { en: "Presence sensor on the ceiling, notices people sitting still", de: "Präsenzmelder an der Decke, erkennt auch ruhig sitzende Menschen" },
+    size: { width: 0.1, depth: 0.1, height: 0.05 },
+    placement: { rule: "ceiling" },
+    build: presenceSensor,
+    symbol: svg("Presence sensor", `<circle cx="50" cy="50" r="44"/>\n<path d="M26 64 A28 28 0 0 1 74 64 M36 64 A16 16 0 0 1 64 64"/>\n<circle cx="50" cy="64" r="4" fill="currentColor"/>`),
+  },
+  {
+    key: "motion_sensor",
+    category: "electrical",
+    names: { en: "Motion sensor", de: "Bewegungsmelder" },
+    spoken: { en: "Motion sensor on the wall, 2.2 metres above the floor", de: "Bewegungsmelder an der Wand, 2,2 Meter über dem Boden" },
+    size: { width: 0.06, depth: 0.05, height: 0.08, elevation: 2.2 },
+    placement: wall(),
+    build: motionSensor,
+    symbol: svg("Motion sensor", `<line x1="0" y1="2" x2="100" y2="2"/>\n<path d="M50 2 L10 90 M50 2 L90 90" stroke-dasharray="6 5"/>\n<rect x="36" y="2" width="28" height="18"/>`),
+  },
+  {
+    key: "water_leak_sensor",
+    category: "electrical",
+    names: { en: "Water leak sensor", de: "Wassermelder" },
+    spoken: { en: "Water leak sensor on the floor", de: "Wassermelder auf dem Boden" },
+    size: { width: 0.06, depth: 0.06, height: 0.025 },
+    placement: { rule: "free" },
+    build: leakSensor,
+    symbol: svg("Water leak sensor", `<circle cx="50" cy="50" r="44"/>\n<path d="M50 22 Q30 50 36 62 A16 16 0 0 0 64 62 Q70 50 50 22 Z"/>`),
+  },
+  {
+    key: "climate_sensor",
+    category: "electrical",
+    names: { en: "Climate sensor", de: "Klimasensor" },
+    spoken: { en: "Sensor for temperature, humidity and brightness, 1.5 metres above the floor", de: "Sensor für Temperatur, Luftfeuchte und Helligkeit, 1,5 Meter über dem Boden" },
+    size: { width: 0.06, depth: 0.02, height: 0.06, elevation: 1.5 },
+    placement: wall(),
+    build: climateSensor,
+    symbol: svg("Climate sensor", `<line x1="0" y1="2" x2="100" y2="2"/>\n<rect x="20" y="2" width="60" height="50"/>\n<path d="M38 40 V18 M38 40 A6 6 0 1 0 38.1 40 M54 18 Q48 30 54 36 Q60 30 54 18"/>`),
+  },
+  {
+    key: "glowing_figure",
+    category: "lighting",
+    names: { en: "Glowing glass figure", de: "Leuchtende Glasfigur" },
+    spoken: { en: "Glass figure with a light inside, for the window sill, 25 centimetres high", de: "Glasfigur mit Licht im Inneren für die Fensterbank, 25 Zentimeter hoch" },
+    size: { width: 0.12, depth: 0.1, height: 0.25, elevation: 0.9 },
+    resize: { width: [0.06, 0.4], depth: [0.06, 0.4], height: [0.1, 0.8] },
+    placement: { rule: "free" },
+    modelFit: "uniform",
+    build: glowingFigure,
+    symbol: svg("Glowing glass figure", `<circle cx="50" cy="50" r="40"/>\n<path d="M50 2 V14 M50 86 V98 M2 50 H14 M86 50 H98"/>\n<circle cx="50" cy="50" r="12" fill="currentColor"/>`),
+  },
+  {
+    key: "bell_push",
+    category: "electrical",
+    names: { en: "Doorbell push", de: "Klingeltaster" },
+    spoken: { en: "Doorbell push beside the front door, 1.3 metres above the ground", de: "Klingeltaster neben der Haustür, 1,3 Meter über dem Boden" },
+    size: { width: 0.08, depth: 0.025, height: 0.12, elevation: 1.3 },
+    placement: wall(),
+    build: bellPush,
+    symbol: svg("Doorbell push", `<line x1="0" y1="2" x2="100" y2="2"/>\n<rect x="25" y="2" width="50" height="40"/>\n<circle cx="50" cy="22" r="10" fill="currentColor"/>`),
   },
 ];

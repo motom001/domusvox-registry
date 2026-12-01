@@ -289,6 +289,27 @@ const FRONTS = [
   ["glass_top", "Glass at the top", "Oben Glas"],
 ];
 
+function wheeledStool({ w, h }) {
+  const m = new Model();
+  const r = w / 2;
+  const seat = Math.min(0.66, h * 0.62);
+  // five legs on castors
+  for (let i = 0; i < 5; i++) {
+    const t = (i / 5) * Math.PI * 2 + Math.PI / 2;
+    const [x, z] = [Math.cos(t) * r * 0.85, -Math.sin(t) * r * 0.85];
+    m.box("dark", { x: x / 2, y: 0.05, z: z / 2, w: r * 0.85, h: 0.025, d: 0.035, ry: t });
+    m.cylinder("dark", { x, y: 0, z, r: 0.025, h: 0.05, segments: 10 });
+  }
+  m.cylinder("metal", { y: 0.05, r: 0.025, h: seat - 0.1, segments: 12 }); // gas lift
+  m.cylinder("dark", { y: seat - 0.05, r: r * 0.85, h: 0.02, segments: 24 });
+  m.cylinder("fabric", { y: seat - 0.03, r: r * 0.85, h: 0.07, segments: 24 }); // round seat
+  m.part("backrest", [0, seat, -r * 0.6], () => {
+    m.box("metal", { y: seat, z: -r * 0.75, w: 0.03, h: h - seat - 0.12, d: 0.02 });
+    m.box("fabric", { y: h - 0.16, z: -r * 0.75, w: w * 0.6, h: 0.16, d: 0.05, rx: -0.1 });
+  });
+  return m;
+}
+
 // ---- the package -----------------------------------------------------------
 
 const rect = (x, y, w, h, extra = "") => `<rect x="${x}" y="${y}" width="${w}" height="${h}"${extra}/>`;
@@ -298,11 +319,11 @@ export const manifest = {
   id: "furniture_home",
   publisher: "domusvox",
   kind: "furniture",
-  version: "2.2.0",
+  version: "2.3.0",
   name: { en: "Furniture for the home", de: "Möbel fürs Zuhause" },
   description: {
-    en: "Rocking chair, wood stove, modular wardrobes and cabinets with closed, mirror or glass fronts in colours of your choice, a bathroom mirror cabinet, and office furniture.",
-    de: "Schaukelstuhl, Kaminofen, Systemschränke und Hängeschränke mit geschlossenen, Spiegel- oder Glasfronten in wählbaren Farben, Spiegelschrank fürs Bad und Büromöbel.",
+    en: "Rocking chair, stool on castors with an optional backrest, wood stove, modular wardrobes and cabinets with closed, mirror or glass fronts in colours of your choice, a bathroom mirror cabinet, and office furniture.",
+    de: "Schaukelstuhl, Rollhocker mit abnehmbarer Rückenlehne, Kaminofen, Systemschränke und Hängeschränke mit geschlossenen, Spiegel- oder Glasfronten in wählbaren Farben, Spiegelschrank fürs Bad und Büromöbel.",
   },
   licence: "CC0-1.0",
   authors: [
@@ -337,6 +358,19 @@ export const elements = [
     ),
   },
 
+  {
+    key: "wheeled_stool",
+    category: "seating",
+    names: { en: "Stool on castors", de: "Rollhocker" },
+    spoken: { en: "Height-adjustable stool on castors, as in a practice, with or without a backrest", de: "Höhenverstellbarer Rollhocker wie in der Arztpraxis, mit oder ohne Rückenlehne" },
+    size: { width: 0.55, depth: 0.55, height: 0.9 },
+    resize: { height: [0.7, 1.1] },
+    placement: { rule: "free" },
+    scanCategories: ["chair"],
+    optional: [{ node: "backrest", names: { en: "Backrest", de: "Rückenlehne" }, on: true }],
+    build: wheeledStool,
+    symbol: svg("Stool on castors", `<circle cx="50" cy="50" r="30"/>\n<path d="M50 50 L50 2 M50 50 L96 36 M50 50 L78 94 M50 50 L22 94 M50 50 L4 36"/>\n<path d="M30 12 H70" stroke-width="6"/>`),
+  },
   {
     key: "wood_stove",
     category: "fireplace",

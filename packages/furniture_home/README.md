@@ -5,6 +5,7 @@ Pieces that a plain home plan misses (openPlan3D already has a sofa, a corner so
 | Element | Size (width × depth × height) | Model |
 | --- | --- | --- |
 | Rocking chair | 0.65 × 0.95 × 1.05 m | own |
+| Stool on castors, backrest optional | 0.55 × 0.55 × 0.9 m | own |
 | Wood stove, free-standing with stone sides, log compartment and a flue pipe rising into the wall | 0.55 × 0.6 × 2.2 m | own |
 | Modular wardrobe: closed, mirror, mirror at the top, glass, glass at the top | 1.0 × 0.58 × 2.36 m | own |
 | Wardrobe with sliding doors: one mirror, closed, both mirrors | 1.5 × 0.66 × 2.36 m | own |
