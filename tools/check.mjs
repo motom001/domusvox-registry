@@ -75,8 +75,11 @@ export function readGlbJson(buffer) {
   return JSON.parse(buffer.subarray(20, 20 + length).toString("utf8"));
 }
 
-/** Light models only: no external files, a triangle budget for the tablet. */
-export function checkGlb(buffer) {
+/**
+ * Light models only: no external files, a triangle budget for the tablet
+ * (a larger one for detailed desktop models).
+ */
+export function checkGlb(buffer, maxTriangles = LIMITS.triangles) {
   const problems = [];
   let gltf;
   try {
@@ -103,7 +106,7 @@ export function checkGlb(buffer) {
       triangles += mode === 4 ? count / 3 : mode === 5 || mode === 6 ? Math.max(0, count - 2) : 0;
     }
   }
-  if (triangles > LIMITS.triangles) problems.push(`${Math.round(triangles)} triangles, at most ${LIMITS.triangles} allowed`);
+  if (triangles > maxTriangles) problems.push(`${Math.round(triangles)} triangles, at most ${maxTriangles} allowed`);
   return [...new Set(problems)];
 }
 
@@ -166,8 +169,12 @@ export async function checkPackage(dir) {
       for (const problem of checkSvg(buffer.toString("utf8"))) errors.push(`${file.rel}: ${problem}`);
     }
     if (ext === ".glb") {
-      if (file.size > LIMITS.model) errors.push(`${file.rel}: model larger than ${LIMITS.model} bytes (tablet budget)`);
-      const problems = checkGlb(buffer);
+      const detailed = file.rel.startsWith("models/detailed/");
+      const maxBytes = detailed ? LIMITS.modelDetailed : LIMITS.model;
+      if (file.size > maxBytes) {
+        errors.push(`${file.rel}: model larger than ${maxBytes} bytes (${detailed ? "desktop" : "tablet"} budget)`);
+      }
+      const problems = checkGlb(buffer, detailed ? LIMITS.trianglesDetailed : LIMITS.triangles);
       for (const problem of problems) errors.push(`${file.rel}: ${problem}`);
       if (!problems.length) {
         try {
@@ -230,13 +237,15 @@ export async function checkPackage(dir) {
       const where = `${elementsPath}/elements/${index}`;
       if (keys.has(element.key)) errors.push(`${where}: key "${element.key}" is used twice`);
       keys.add(element.key);
-      for (const ref of [element.symbol, element.model]) {
+      for (const ref of [element.symbol, element.model, element.modelDetailed]) {
         if (ref && !names.has(ref)) errors.push(`${where}: file ${ref} is missing`);
       }
       const rule = element.placement?.rule;
       if ((rule === "under" || rule === "on") && !(element.placement.categories ?? []).length) {
         errors.push(`${where}: placement "${rule}" needs categories`);
       }
+      if (element.modelDetailed && !element.model) errors.push(`${where}: modelDetailed needs a light model for the tablet too`);
+      if (element.model?.startsWith("models/detailed/")) errors.push(`${where}: model must be the light one, outside models/detailed/`);
       if (rule !== "in-wall" && element.placement?.swing) errors.push(`${where}: swing only applies to in-wall elements`);
       if (element.licence?.startsWith("CC-BY") && !element.attribution && !manifest.attribution) {
         errors.push(`${where}: CC BY needs an attribution line`);

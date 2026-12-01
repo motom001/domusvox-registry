@@ -59,6 +59,7 @@ test("models must be light and self-contained", () => {
   });
   assert.deepEqual(checkGlb(glb(mesh(300))), []);
   assert.ok(checkGlb(glb(mesh(30000))).some((p) => p.includes("triangles")));
+  assert.deepEqual(checkGlb(glb(mesh(30000)), 50000), [], "detailed models have a larger budget");
   assert.ok(checkGlb(glb({ ...mesh(3), buffers: [{ uri: "x.bin", byteLength: 4 }] })).length > 0);
   assert.ok(checkGlb(Buffer.from("not a model")).length > 0);
 });
@@ -100,6 +101,20 @@ test("forbidden files, licences and broken references are found", async () => {
   assert.match(text, /missing\.svg is missing/);
   assert.match(text, /used twice/);
   assert.match(text, /x\.glb: not a GLB file/);
+});
+
+test("a detailed model needs a light one and lives under models/detailed/", async () => {
+  const dir = fixture();
+  const elements = JSON.parse(readFileSync(join(dir, "elements.json"), "utf8"));
+  elements.elements[0].modelDetailed = "models/detailed/door.glb";
+  elements.elements[0].modelFit = "stretch";
+  elements.elements[1].model = "models/detailed/door.glb";
+  writeFileSync(join(dir, "elements.json"), JSON.stringify(elements));
+  const { errors } = await checkPackage(dir);
+  const text = errors.join("\n");
+  assert.match(text, /modelDetailed needs a light model/);
+  assert.match(text, /model must be the light one/);
+  assert.match(text, /door\.glb is missing/);
 });
 
 test("archives are the same for the same files", () => {

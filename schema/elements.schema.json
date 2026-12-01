@@ -82,7 +82,9 @@
           }
         },
         "symbol": { "type": "string", "pattern": "^[a-z0-9_/.-]+\\.svg$" },
-        "model": { "type": "string", "pattern": "^[a-z0-9_/.-]+\\.glb$" },
+        "model": { "type": "string", "pattern": "^[a-z0-9_/.-]+\\.glb$", "description": "3D model (glTF binary), light enough for the tablet. Metres, Y up, origin at the centre of the footprint on the floor, front towards +Z (the room side for elements at a wall). Without a model the 3D view draws a block of size." },
+        "modelDetailed": { "type": "string", "pattern": "^models/detailed/[a-z0-9_/.-]+\\.glb$", "description": "Optional heavier model with more detail for desktops, under models/detailed/; same convention as model." },
+        "modelFit": { "enum": ["stretch", "uniform"], "description": "How the model is brought to the chosen size: stretch each side (default) or keep proportions and fit inside." },
         "scanCategories": {
           "type": "array",
           "items": { "enum": ["bathtub", "bed", "chair", "dishwasher", "fireplace", "oven", "refrigerator", "sink", "sofa", "stairs", "storage", "stove", "table", "television", "toilet", "washerDryer"] }
