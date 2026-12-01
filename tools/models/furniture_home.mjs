@@ -194,24 +194,33 @@ function rockingChair({ w, h, d }) {
 
 function woodStove({ w, h, d }) {
   const m = new Model();
-  const bw = w;
-  const bd = 0.42;
-  const bz = d / 2 - bd / 2; // body at the front, flue pipe runs back to the wall
-  const bodyH = 1.05;
-  m.box("grey", { y: 0, z: bz, w: bw - 0.08, h: 0.08, d: bd - 0.06 }); // base
-  m.box("dark", { y: 0.08, z: bz, w: bw, h: bodyH - 0.08, d: bd });
-  m.box("grey", { y: bodyH, z: bz, w: bw + 0.02, h: 0.03, d: bd + 0.02 }); // top plate
+  const bd = 0.45;
+  const bz = d / 2 - bd / 2; // body at the front, the flue pipe rises and turns back into the wall
+  const bodyH = 1.1;
+  const side = 0.05; // stone side panels
   const fz = bz + bd / 2;
-  m.box("grey", { y: 0.4, z: fz + 0.005, w: bw - 0.06, h: 0.5, d: 0.012 }); // door frame
-  m.box("pane", { y: 0.44, z: fz + 0.012, w: bw - 0.14, h: 0.42, d: 0.006 });
-  m.box("fire", { y: 0.46, z: fz + 0.016, w: bw - 0.26, h: 0.12, d: 0.004 });
-  m.box("metal", { x: bw / 2 - 0.06, y: 0.6, z: fz + 0.03, w: 0.02, h: 0.12, d: 0.025 }); // handle
-  m.box("grey", { y: 0.12, z: fz + 0.005, w: bw - 0.06, h: 0.2, d: 0.012 }); // ash drawer
-  // flue: up from the top, then back into the wall
+  const shelf = 0.26; // open log compartment below the firebox
+  m.box("dark", { y: shelf, z: bz, w: w - 2 * side, h: bodyH - shelf, d: bd });
+  m.box("dark", { y: 0, z: bz, w: w - 2 * side, h: 0.03, d: bd }); // compartment floor
+  m.box("pane", { y: 0.03, z: bz - bd / 2 + 0.01, w: w - 2 * side, h: shelf - 0.03, d: 0.02 }); // compartment back
+  for (const x of [-(w - side) / 2, (w - side) / 2]) m.box("stone", { x, y: 0, z: bz, w: side, h: bodyH, d: bd });
+  m.box("stone", { y: bodyH, z: bz, w: w + 0.01, h: 0.035, d: bd + 0.01 }); // top plate
+  const inner = w - 2 * side;
+  for (const [y, z] of [[0.065, fz - 0.12], [0.065, fz - 0.22], [0.13, fz - 0.17]]) {
+    m.cylinder("log", { x: -(inner - 0.08) / 2, y, z, r: 0.035, h: inner - 0.08, segments: 8, axis: "x" });
+  }
+  m.box("dark", { y: 0.29, z: fz + 0.006, w: inner - 0.04, h: 0.13, d: 0.012 }); // ash drawer
+  m.box("metal", { y: 0.35, z: fz + 0.016, w: 0.08, h: 0.012, d: 0.012 });
+  m.box("dark", { y: 0.46, z: fz + 0.006, w: inner - 0.02, h: 0.52, d: 0.012 }); // door
+  m.box("pane", { y: 0.5, z: fz + 0.013, w: inner - 0.1, h: 0.42, d: 0.006 });
+  m.box("fire", { y: 0.52, z: fz + 0.017, w: inner - 0.2, h: 0.1, d: 0.004 });
+  m.box("metal", { x: inner / 2 - 0.035, y: 0.62, z: fz + 0.03, w: 0.015, h: 0.14, d: 0.02 }); // handle
+  m.box("metal", { y: 1.03, z: fz + 0.006, w: 0.06, h: 0.012, d: 0.012 }); // air slider
+  // flue: straight up from the top, then back into the wall
   const r = 0.075;
-  const up = h - bodyH - 2 * r - 0.01;
-  m.cylinder("dark", { y: bodyH + 0.03, z: bz, r, h: up, segments: 12 });
+  m.cylinder("dark", { y: bodyH + 0.035, z: bz, r, h: h - bodyH - 0.035 - r, segments: 12 });
   m.cylinder("dark", { y: h - 2 * r, z: -d / 2, r, h: bz + d / 2 + r, segments: 12, axis: "z" });
+  m.cylinder("dark", { y: h - 2 * r - 0.01, z: -d / 2 + 0.005, r: r + 0.05, h: 0.01, segments: 16, axis: "z" }); // wall rosette
   return m;
 }
 
@@ -250,7 +259,7 @@ export const manifest = {
   id: "furniture_home",
   publisher: "domusvox",
   kind: "furniture",
-  version: "2.0.0",
+  version: "2.1.0",
   name: { en: "Furniture for the home", de: "Möbel fürs Zuhause" },
   description: {
     en: "Rocking chair, wood stove, modular wardrobes and cabinets with closed, mirror or glass fronts in colours of your choice, a bathroom mirror cabinet, and office furniture.",
@@ -294,11 +303,11 @@ export const elements = [
     category: "fireplace",
     names: { en: "Wood stove", de: "Kaminofen" },
     spoken: {
-      en: "Free-standing wood stove in front of the wall, with a flue pipe into the chimney",
-      de: "Freistehender Kaminofen vor der Wand, mit Ofenrohr in den Schornstein",
+      en: "Free-standing wood stove with stone sides and a log compartment, its flue pipe rising to the chimney in the wall",
+      de: "Freistehender Kaminofen mit Steinseiten und Holzfach, das Ofenrohr steigt senkrecht zum Schornstein in der Wand",
     },
-    size: { width: 0.55, depth: 0.65, height: 1.45 },
-    resize: { width: [0.4, 1.0], height: [1.1, 2.4] },
+    size: { width: 0.55, depth: 0.6, height: 2.2 },
+    resize: { width: [0.45, 1.0], height: [1.4, 3.0] },
     placement: { rule: "at-wall" },
     clearance: [{ side: "front", depth: 0.8 }, { side: "left", depth: 0.2 }, { side: "right", depth: 0.2 }],
     scanCategories: ["fireplace"],
