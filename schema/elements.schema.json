@@ -31,7 +31,7 @@
       "properties": {
         "key": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,59}$" },
         "category": {
-          "enum": ["door", "window", "opening", "stairs", "seating", "table", "bed", "storage", "kitchen", "appliance", "bath", "heating", "fireplace", "lighting", "media", "plant", "decor", "other"]
+          "enum": ["door", "window", "opening", "stairs", "seating", "table", "bed", "storage", "kitchen", "appliance", "bath", "heating", "fireplace", "lighting", "electrical", "media", "plant", "decor", "other"]
         },
         "names": { "$ref": "#/$defs/texts" },
         "spoken": { "$ref": "#/$defs/texts", "description": "A short sentence for screen readers, e.g. \"Sofa for three, 2.2 metres wide\"." },
@@ -64,7 +64,7 @@
             "categories": {
               "type": "array",
               "description": "under / on: the categories this element fits under or stands on.",
-              "items": { "enum": ["door", "window", "opening", "stairs", "seating", "table", "bed", "storage", "kitchen", "appliance", "bath", "heating", "fireplace", "lighting", "media", "plant", "decor", "other"] }
+              "items": { "enum": ["door", "window", "opening", "stairs", "seating", "table", "bed", "storage", "kitchen", "appliance", "bath", "heating", "fireplace", "lighting", "electrical", "media", "plant", "decor", "other"] }
             },
             "swing": { "enum": ["none", "single", "double", "sliding"], "description": "in-wall: how a door or window opens; the editor draws the arc and lets people flip the side." }
           }

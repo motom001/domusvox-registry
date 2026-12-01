@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "id": "furniture_home",
+  "publisher": "domusvox",
+  "kind": "furniture",
+  "version": "1.0.0",
+  "name": {
+    "en": "Furniture for the home",
+    "de": "Möbel fürs Zuhause"
+  },
+  "description": {
+    "en": "Corner sofa, rocking chair, bar stool, wood stove, wardrobes with doors, mirrors or sliding doors, and office furniture with fronts.",
+    "de": "Ecksofa, Schaukelstuhl, Barhocker, Kaminofen, Kleiderschränke mit Türen, Spiegeln oder Schiebetüren und Büromöbel mit Fronten."
+  },
+  "licence": "CC0-1.0",
+  "authors": [
+    {
+      "name": "DomusVox contributors",
+      "url": "https://github.com/motom001/domusvox"
+    },
+    {
+      "name": "Kenney",
+      "url": "https://kenney.nl/assets/furniture-kit"
+    }
+  ],
+  "source": "https://github.com/motom001/domusvox-registry/tree/main/tools/models",
+  "domusvox": ">=0.4.0",
+  "dependencies": {
+    "basis": ">=1.0.0"
+  },
+  "extends": null,
+  "content": {
+    "elements": "elements.json"
+  },
+  "network": [],
+  "regions": [
+    "*"
+  ]
+}

@@ -1,0 +1,29 @@
+# Electrical installation
+
+Where sockets, switches and lights are, so the plan shows where to plug in and, later, which smart plug or switch sits where.
+
+| Element | Category | Placement |
+| --- | --- | --- |
+| Socket, double socket | electrical | at the wall, 30 cm above the floor |
+| Network socket | electrical | at the wall, 30 cm above the floor |
+| Light switch | electrical | at the wall, 1.05 m above the floor |
+| Small round ceiling light | lighting | ceiling |
+| Chandelier with five or seven arms | lighting | ceiling, hangs 70 or 80 cm |
+| Pendant light | lighting | ceiling, hangs 80 cm |
+| Recessed spotlight | lighting | ceiling |
+| Wall light, wall uplight for indirect light | lighting | at the wall, 1.8 m above the floor |
+| Wall light with stained-glass shade | lighting | at the wall, 1.6 m above the floor |
+| LED strip, 10 cm to 10 m | lighting | at the wall, 2.3 m above the floor (e.g. in a cove) |
+| Smoke alarm | electrical | ceiling |
+
+The ceiling lamp without a model is in `basis`. Whether an LED strip shines warm white, cold white or in colour comes from the device it is tied to, not from the element. Plan symbols follow the usual electrical drawing symbols. Ceiling elements hang from the top face of their model.
+
+Needs DomusVox with the category `electrical`.
+
+## Sources
+
+All models are built by `tools/models/electrical.mjs` in this repository. Rebuild with `node tools/models/build.mjs electrical`.
+
+## Licence
+
+CC0 1.0: no rights reserved, no credit needed.

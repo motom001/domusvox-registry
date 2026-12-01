@@ -24,6 +24,7 @@ export const CATEGORIES = [
   "heating",
   "fireplace",
   "lighting",
+  "electrical",
   "media",
   "plant",
   "decor",
