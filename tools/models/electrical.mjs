@@ -73,21 +73,52 @@ function wallLight({ w, h, d }) {
   return m;
 }
 
+/** A thin rod from point `a` to point `b`, as a box standing on `a`. */
+function rod(m, mat, a, b, t = 0.01) {
+  const [dx, dy, dz] = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+  const len = Math.hypot(dx, dy, dz);
+  const flat = Math.hypot(dx, dz);
+  m.box(mat, { x: a[0], y: a[1], z: a[2], w: t, h: len, d: t, rz: Math.atan2(flat, dy), ry: flat ? Math.atan2(dz, -dx) : 0 });
+}
+
+/** A glass drop: two pyramids base to base, hanging with its tip down from `y`. */
+function drop(m, x, y, z, size) {
+  m.pyramid("glass", { x, y: y - size * 0.6, z, w: size * 0.6, h: size * 0.6, d: size * 0.6 });
+  m.pyramid("glass", { x, y: y - size * 0.6, z, w: size * 0.6, h: size * 1.2, d: size * 0.6, rx: Math.PI });
+}
+
 function chandelier(arms) {
   return ({ w, h }) => {
     const m = new Model();
     const r = w / 2 - 0.03;
-    const armY = 0.12;
-    m.cylinder("brass", { y: h - 0.02, r: 0.06, h: 0.02, segments: 12 }); // canopy
-    m.cylinder("brass", { y: armY + 0.08, r: 0.008, h: h - armY - 0.1, segments: 6 }); // rod
-    m.cylinder("brass", { y: armY - 0.04, r: 0.045, h: 0.12, segments: 10 }); // hub
+    const armY = 0.2;
+    m.cylinder("brass", { y: h - 0.02, r: 0.06, h: 0.02, segments: 16 }); // canopy
+    m.cylinder("brass", { y: armY + 0.12, r: 0.006, h: h - armY - 0.14, segments: 6 }); // rod
+    // the turned centre column: a stack of rings, widest at the arms
+    const column = [[-0.1, 0.012, 0.03], [-0.07, 0.03, 0.03], [-0.04, 0.045, 0.04], [0, 0.035, 0.03], [0.03, 0.02, 0.05], [0.08, 0.03, 0.02], [0.1, 0.012, 0.02]];
+    for (const [dy, rr, hh] of column) m.cylinder("brass", { y: armY + dy, r: rr, h: hh, segments: 16 });
+    m.pyramid("brass", { y: armY - 0.1, w: 0.02, h: 0.04, d: 0.02, rx: Math.PI }); // finial
+    // each arm swings out and down from the column, then curls up to its candle
+    const steps = 10;
+    const at = (s) => [0.04 + (r - 0.04) * s, armY + 0.01 - 0.09 * Math.sin(Math.PI * s) + 0.07 * s ** 3];
     for (let i = 0; i < arms; i++) {
       const t = (i / arms) * Math.PI * 2;
-      const [x, z] = [Math.cos(t) * r, -Math.sin(t) * r];
-      m.box("brass", { x: x / 2, y: armY, z: z / 2, w: r, h: 0.012, d: 0.012, ry: t });
-      m.cylinder("brass", { x, y: armY - 0.005, r: 0.025, h: 0.02, segments: 8 }); // dish
-      m.cylinder("white", { x, y: armY + 0.015, r: 0.011, h: 0.09, segments: 8 }); // candle
-      m.cylinder("lamp", { x, y: armY + 0.105, r: 0.007, h: 0.03, segments: 6 }); // bulb
+      const [cx, cz] = [Math.cos(t), -Math.sin(t)];
+      const point = (s) => { const [rho, y] = at(s); return [cx * rho, y, cz * rho]; };
+      for (let k = 0; k < steps; k++) rod(m, "brass", point(k / steps), point((k + 1) / steps), 0.012);
+      const [x, y, z] = point(1);
+      m.cylinder("brass", { x, y, z, r: 0.028, h: 0.012, segments: 12 }); // drip pan
+      m.cylinder("white", { x, y: y + 0.012, z, r: 0.011, h: 0.08, segments: 10 }); // candle
+      m.pyramid("lamp", { x, y: y + 0.092, z, w: 0.012, h: 0.035, d: 0.012 }); // flame bulb
+      // glass drops: one from the drip pan, one from the low point of the arm
+      drop(m, x, y, z, 0.03);
+      const [lx, ly, lz] = point(0.5);
+      drop(m, lx, ly, lz, 0.04);
+    }
+    // a ring of drops below the column
+    for (let i = 0; i < arms; i++) {
+      const t = ((i + 0.5) / arms) * Math.PI * 2;
+      drop(m, Math.cos(t) * 0.04, armY - 0.07, -Math.sin(t) * 0.04, 0.035);
     }
     return m;
   };
@@ -193,7 +224,7 @@ export const manifest = {
   id: "electrical",
   publisher: "domusvox",
   kind: "elements",
-  version: "2.1.0",
+  version: "2.1.1",
   name: { en: "Electrical installation", de: "Elektroinstallation" },
   description: {
     en: "Sockets, switches and network sockets; a chandelier, pendants, spots, wall lights, LED strips and a glowing glass figure; smoke and carbon monoxide alarms, a doorbell push, presence, motion, water leak and climate sensors. Each at its usual height.",
