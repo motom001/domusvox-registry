@@ -45,22 +45,22 @@
         "de": "Kaminofen"
       },
       "spoken": {
-        "en": "Free-standing wood stove in front of the wall, with a flue pipe into the chimney",
-        "de": "Freistehender Kaminofen vor der Wand, mit Ofenrohr in den Schornstein"
+        "en": "Free-standing wood stove with stone sides and a log compartment, its flue pipe rising to the chimney in the wall",
+        "de": "Freistehender Kaminofen mit Steinseiten und Holzfach, das Ofenrohr steigt senkrecht zum Schornstein in der Wand"
       },
       "size": {
         "width": 0.55,
-        "depth": 0.65,
-        "height": 1.45
+        "depth": 0.6,
+        "height": 2.2
       },
       "resize": {
         "width": [
-          0.4,
+          0.45,
           1
         ],
         "height": [
-          1.1,
-          2.4
+          1.4,
+          3
         ]
       },
       "placement": {
