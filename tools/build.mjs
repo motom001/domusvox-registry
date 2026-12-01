@@ -11,7 +11,7 @@ import { zipSync } from "fflate";
 import semver from "semver";
 import { checkPackage, listFiles, packageDirs } from "./check.mjs";
 import { LIMITS, SITE } from "./rules.mjs";
-import { GALLERY_ZIP, galleryArchive, galleryEntries, galleryHtml } from "./gallery.mjs";
+import { GALLERY_ZIP, galleryArchive, galleryEntries, galleryHtml, openPlanEntries } from "./gallery.mjs";
 
 const root = resolve(fileURLToPath(new URL("..", import.meta.url)));
 // A fixed time for every entry, so the same files always give the same archive.
@@ -239,7 +239,16 @@ async function main() {
     }
     for (const p of [e.preview, e.previewOpen].filter(Boolean)) copyFileSync(join(root, p), join(site, p));
   }
-  writeFileSync(join(site, "gallery", "index.html"), galleryHtml(entries, zip.length));
+  // openPlan3D's own objects, to see everything in one place (not in the ZIP).
+  const openPlan = openPlanEntries();
+  for (const e of openPlan) {
+    const target = join(site, "gallery", "openplan3d", e.model);
+    mkdirSync(join(target, ".."), { recursive: true });
+    copyFileSync(e.source, target);
+    for (const p of [e.preview, e.previewOpen].filter(Boolean)) copyFileSync(join(root, p), join(site, p));
+  }
+  copyFileSync(join(root, "tools", "gallery-viewer.js"), join(site, "gallery", "viewer.js"));
+  writeFileSync(join(site, "gallery", "index.html"), galleryHtml(entries, zip.length, openPlan));
   console.log(`catalogue written: ${catalog.packages.length} package(s), ${added} new version(s)`);
 }
 

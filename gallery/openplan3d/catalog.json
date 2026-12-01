@@ -1,0 +1,3558 @@
+{
+ "source": "https://github.com/motom001/openplan3d",
+ "state": "embed-mode at 986be23 with the laptop, washing machine and dryer from motom001/openplan3d#53",
+ "models": [
+  {
+   "id": "sofa",
+   "names": {
+    "en": "Sofa",
+    "de": "Sofa"
+   },
+   "category": "Living Room",
+   "size": {
+    "width": 2,
+    "depth": 0.9,
+    "height": 0.8
+   },
+   "origin": "kenney",
+   "model": "models/sofa.glb",
+   "moving": []
+  },
+  {
+   "id": "corner_sofa",
+   "names": {
+    "en": "Corner Sofa",
+    "de": "Ecksofa"
+   },
+   "category": "Living Room",
+   "size": {
+    "width": 2.6,
+    "depth": 1.8,
+    "height": 0.85
+   },
+   "origin": "kenney",
+   "model": "models/corner_sofa.glb",
+   "moving": []
+  },
+  {
+   "id": "loveseat",
+   "names": {
+    "en": "Loveseat",
+    "de": "Zweisitzer"
+   },
+   "category": "Living Room",
+   "size": {
+    "width": 1.4,
+    "depth": 0.85,
+    "height": 0.8
+   },
+   "origin": "kenney",
+   "model": "models/loveseat.glb",
+   "moving": []
+  },
+  {
+   "id": "chair",
+   "names": {
+    "en": "Armchair",
+    "de": "Sessel"
+   },
+   "category": "Living Room",
+   "size": {
+    "width": 0.8,
+    "depth": 0.8,
+    "height": 0.9
+   },
+   "origin": "kenney",
+   "model": "models/chair.glb",
+   "moving": []
+  },
+  {
+   "id": "coffee_table",
+   "names": {
+    "en": "Coffee Table",
+    "de": "Couchtisch"
+   },
+   "category": "Living Room",
+   "size": {
+    "width": 1.2,
+    "depth": 0.6,
+    "height": 0.45
+   },
+   "origin": "kenney",
+   "model": "models/coffee_table.glb",
+   "moving": []
+  },
+  {
+   "id": "tv_stand",
+   "names": {
+    "en": "TV Stand",
+    "de": "TV-Möbel"
+   },
+   "category": "Living Room",
+   "size": {
+    "width": 1.5,
+    "depth": 0.45,
+    "height": 0.5
+   },
+   "origin": "kenney",
+   "model": "models/tv_stand.glb",
+   "moving": []
+  },
+  {
+   "id": "bookshelf",
+   "names": {
+    "en": "Bookshelf",
+    "de": "Bücherregal"
+   },
+   "category": "Living Room",
+   "size": {
+    "width": 0.8,
+    "depth": 0.3,
+    "height": 1.8
+   },
+   "origin": "kenney",
+   "model": "models/bookshelf.glb",
+   "moving": []
+  },
+  {
+   "id": "side_table",
+   "names": {
+    "en": "Side Table",
+    "de": "Beistelltisch"
+   },
+   "category": "Living Room",
+   "size": {
+    "width": 0.5,
+    "depth": 0.5,
+    "height": 0.55
+   },
+   "origin": "kenney",
+   "model": "models/side_table.glb",
+   "moving": []
+  },
+  {
+   "id": "bed_queen",
+   "names": {
+    "en": "Queen Bed",
+    "de": "Doppelbett"
+   },
+   "category": "Bedroom",
+   "size": {
+    "width": 2,
+    "depth": 1.5,
+    "height": 0.5
+   },
+   "origin": "kenney",
+   "model": "models/bed_queen.glb",
+   "moving": []
+  },
+  {
+   "id": "bed_twin",
+   "names": {
+    "en": "Twin Bed",
+    "de": "Einzelbett"
+   },
+   "category": "Bedroom",
+   "size": {
+    "width": 1.9,
+    "depth": 1,
+    "height": 0.5
+   },
+   "origin": "kenney",
+   "model": "models/bed_twin.glb",
+   "moving": []
+  },
+  {
+   "id": "nightstand",
+   "names": {
+    "en": "Nightstand",
+    "de": "Nachttisch"
+   },
+   "category": "Bedroom",
+   "size": {
+    "width": 0.5,
+    "depth": 0.4,
+    "height": 0.55
+   },
+   "origin": "kenney",
+   "model": "models/nightstand.glb",
+   "moving": []
+  },
+  {
+   "id": "dresser",
+   "names": {
+    "en": "Dresser",
+    "de": "Kommode"
+   },
+   "category": "Bedroom",
+   "size": {
+    "width": 1.2,
+    "depth": 0.5,
+    "height": 0.8
+   },
+   "origin": "kenney",
+   "model": "models/dresser.glb",
+   "moving": []
+  },
+  {
+   "id": "wardrobe",
+   "names": {
+    "en": "Wardrobe",
+    "de": "Kleiderschrank"
+   },
+   "category": "Bedroom",
+   "size": {
+    "width": 1.2,
+    "depth": 0.6,
+    "height": 2
+   },
+   "origin": "kenney",
+   "model": "models/wardrobe.glb",
+   "moving": []
+  },
+  {
+   "id": "stove",
+   "names": {
+    "en": "Stove",
+    "de": "Herd"
+   },
+   "category": "Kitchen",
+   "size": {
+    "width": 0.6,
+    "depth": 0.6,
+    "height": 0.85
+   },
+   "origin": "kenney",
+   "model": "models/stove.glb",
+   "moving": []
+  },
+  {
+   "id": "fridge",
+   "names": {
+    "en": "Fridge",
+    "de": "Kühlschrank"
+   },
+   "category": "Kitchen",
+   "size": {
+    "width": 0.7,
+    "depth": 0.7,
+    "height": 1.8
+   },
+   "origin": "kenney",
+   "model": "models/fridge.glb",
+   "moving": []
+  },
+  {
+   "id": "sink_k",
+   "names": {
+    "en": "Sink",
+    "de": "Spüle"
+   },
+   "category": "Kitchen",
+   "size": {
+    "width": 0.6,
+    "depth": 0.45,
+    "height": 0.85
+   },
+   "origin": "kenney",
+   "model": "models/sink_k.glb",
+   "moving": []
+  },
+  {
+   "id": "counter",
+   "names": {
+    "en": "Counter",
+    "de": "Arbeitsplatte"
+   },
+   "category": "Kitchen",
+   "size": {
+    "width": 1.2,
+    "depth": 0.6,
+    "height": 0.85
+   },
+   "origin": "kenney",
+   "model": "models/counter.glb",
+   "moving": []
+  },
+  {
+   "id": "dishwasher",
+   "names": {
+    "en": "Dishwasher",
+    "de": "Geschirrspüler"
+   },
+   "category": "Kitchen",
+   "size": {
+    "width": 0.6,
+    "depth": 0.6,
+    "height": 0.85
+   },
+   "origin": "kenney",
+   "model": "models/dishwasher.glb",
+   "moving": []
+  },
+  {
+   "id": "oven",
+   "names": {
+    "en": "Oven",
+    "de": "Backofen"
+   },
+   "category": "Kitchen",
+   "size": {
+    "width": 0.6,
+    "depth": 0.6,
+    "height": 0.85
+   },
+   "origin": "kenney",
+   "model": "models/oven.glb",
+   "moving": []
+  },
+  {
+   "id": "toilet",
+   "names": {
+    "en": "Toilet",
+    "de": "WC"
+   },
+   "category": "Bathroom",
+   "size": {
+    "width": 0.4,
+    "depth": 0.65,
+    "height": 0.4
+   },
+   "origin": "kenney",
+   "model": "models/toilet.glb",
+   "moving": []
+  },
+  {
+   "id": "bathtub",
+   "names": {
+    "en": "Bathtub",
+    "de": "Badewanne"
+   },
+   "category": "Bathroom",
+   "size": {
+    "width": 1.7,
+    "depth": 0.75,
+    "height": 0.6
+   },
+   "origin": "kenney",
+   "model": "models/bathtub.glb",
+   "moving": []
+  },
+  {
+   "id": "shower",
+   "names": {
+    "en": "Shower",
+    "de": "Dusche"
+   },
+   "category": "Bathroom",
+   "size": {
+    "width": 0.9,
+    "depth": 0.9,
+    "height": 2.1
+   },
+   "origin": "kenney",
+   "model": "models/shower.glb",
+   "moving": []
+  },
+  {
+   "id": "sink_b",
+   "names": {
+    "en": "Sink",
+    "de": "Waschbecken"
+   },
+   "category": "Bathroom",
+   "size": {
+    "width": 0.6,
+    "depth": 0.45,
+    "height": 0.85
+   },
+   "origin": "kenney",
+   "model": "models/sink_b.glb",
+   "moving": []
+  },
+  {
+   "id": "washer_dryer",
+   "names": {
+    "en": "Washer/Dryer",
+    "de": "Waschtrockner"
+   },
+   "category": "Bathroom",
+   "size": {
+    "width": 0.6,
+    "depth": 0.65,
+    "height": 0.85
+   },
+   "origin": "kenney",
+   "model": "models/washer_dryer.glb",
+   "moving": []
+  },
+  {
+   "id": "desk",
+   "names": {
+    "en": "Desk",
+    "de": "Schreibtisch"
+   },
+   "category": "Office",
+   "size": {
+    "width": 1.4,
+    "depth": 0.7,
+    "height": 0.75
+   },
+   "origin": "kenney",
+   "model": "models/desk.glb",
+   "moving": []
+  },
+  {
+   "id": "office_chair",
+   "names": {
+    "en": "Office Chair",
+    "de": "Bürostuhl"
+   },
+   "category": "Office",
+   "size": {
+    "width": 0.45,
+    "depth": 0.45,
+    "height": 0.9
+   },
+   "origin": "kenney",
+   "model": "models/office_chair.glb",
+   "moving": []
+  },
+  {
+   "id": "dining_table",
+   "names": {
+    "en": "Dining Table",
+    "de": "Esstisch"
+   },
+   "category": "Dining",
+   "size": {
+    "width": 1.2,
+    "depth": 0.8,
+    "height": 0.75
+   },
+   "origin": "kenney",
+   "model": "models/dining_table.glb",
+   "moving": []
+  },
+  {
+   "id": "bar_stool_back",
+   "names": {
+    "en": "Bar Stool with Back",
+    "de": "Barhocker mit Lehne"
+   },
+   "category": "Dining",
+   "size": {
+    "width": 0.45,
+    "depth": 0.5,
+    "height": 1.05
+   },
+   "origin": "procedural",
+   "model": "models/bar_stool_back.glb",
+   "moving": []
+  },
+  {
+   "id": "bar_stool",
+   "names": {
+    "en": "Bar Stool",
+    "de": "Barhocker"
+   },
+   "category": "Dining",
+   "size": {
+    "width": 0.4,
+    "depth": 0.4,
+    "height": 0.75
+   },
+   "origin": "kenney",
+   "model": "models/bar_stool.glb",
+   "moving": []
+  },
+  {
+   "id": "dining_chair",
+   "names": {
+    "en": "Dining Chair",
+    "de": "Esszimmerstuhl"
+   },
+   "category": "Dining",
+   "size": {
+    "width": 0.45,
+    "depth": 0.45,
+    "height": 0.9
+   },
+   "origin": "kenney",
+   "model": "models/dining_chair.glb",
+   "moving": []
+  },
+  {
+   "id": "fireplace",
+   "names": {
+    "en": "Fireplace",
+    "de": "Kamin"
+   },
+   "category": "Living Room",
+   "size": {
+    "width": 1.2,
+    "depth": 0.4,
+    "height": 1.2
+   },
+   "origin": "procedural",
+   "model": "models/fireplace.glb",
+   "moving": []
+  },
+  {
+   "id": "television",
+   "names": {
+    "en": "Television",
+    "de": "Fernseher"
+   },
+   "category": "Living Room",
+   "size": {
+    "width": 1.2,
+    "depth": 0.08,
+    "height": 0.7
+   },
+   "origin": "kenney",
+   "model": "models/television.glb",
+   "moving": []
+  },
+  {
+   "id": "storage",
+   "names": {
+    "en": "Storage Cabinet",
+    "de": "Schrank"
+   },
+   "category": "Living Room",
+   "size": {
+    "width": 1,
+    "depth": 0.5,
+    "height": 1.2
+   },
+   "origin": "kenney",
+   "model": "models/storage.glb",
+   "moving": []
+  },
+  {
+   "id": "table",
+   "names": {
+    "en": "Table",
+    "de": "Tisch"
+   },
+   "category": "Living Room",
+   "size": {
+    "width": 1,
+    "depth": 0.6,
+    "height": 0.75
+   },
+   "origin": "kenney",
+   "model": "models/table.glb",
+   "moving": []
+  },
+  {
+   "id": "rug",
+   "names": {
+    "en": "Rug",
+    "de": "Teppich"
+   },
+   "category": "Decor",
+   "size": {
+    "width": 2,
+    "depth": 3,
+    "height": 0.01
+   },
+   "origin": "procedural",
+   "model": "models/rug.glb",
+   "moving": []
+  },
+  {
+   "id": "round_rug",
+   "names": {
+    "en": "Round Rug",
+    "de": "Runder Teppich"
+   },
+   "category": "Decor",
+   "size": {
+    "width": 2,
+    "depth": 2,
+    "height": 0.01
+   },
+   "origin": "procedural",
+   "model": "models/round_rug.glb",
+   "moving": []
+  },
+  {
+   "id": "runner_rug",
+   "names": {
+    "en": "Runner Rug",
+    "de": "Läufer"
+   },
+   "category": "Decor",
+   "size": {
+    "width": 0.8,
+    "depth": 2.5,
+    "height": 0.01
+   },
+   "origin": "procedural",
+   "model": "models/runner_rug.glb",
+   "moving": []
+  },
+  {
+   "id": "potted_plant",
+   "names": {
+    "en": "Potted Plant",
+    "de": "Topfpflanze"
+   },
+   "category": "Decor",
+   "size": {
+    "width": 0.4,
+    "depth": 0.4,
+    "height": 0.6
+   },
+   "origin": "kenney",
+   "model": "models/potted_plant.glb",
+   "moving": []
+  },
+  {
+   "id": "floor_plant",
+   "names": {
+    "en": "Floor Plant",
+    "de": "Bodenpflanze"
+   },
+   "category": "Decor",
+   "size": {
+    "width": 0.5,
+    "depth": 0.5,
+    "height": 1.2
+   },
+   "origin": "kenney",
+   "model": "models/floor_plant.glb",
+   "moving": []
+  },
+  {
+   "id": "hanging_plant",
+   "names": {
+    "en": "Hanging Plant",
+    "de": "Hängepflanze"
+   },
+   "category": "Decor",
+   "size": {
+    "width": 0.3,
+    "depth": 0.3,
+    "height": 0.4
+   },
+   "origin": "procedural",
+   "model": "models/hanging_plant.glb",
+   "moving": []
+  },
+  {
+   "id": "curtain",
+   "names": {
+    "en": "Curtain",
+    "de": "Vorhang"
+   },
+   "category": "Decor",
+   "size": {
+    "width": 1.2,
+    "depth": 0.1,
+    "height": 2.6
+   },
+   "origin": "procedural",
+   "model": "models/curtain.glb",
+   "moving": []
+  },
+  {
+   "id": "sheer_curtain",
+   "names": {
+    "en": "Sheer Curtain",
+    "de": "Gardine"
+   },
+   "category": "Decor",
+   "size": {
+    "width": 1.2,
+    "depth": 0.1,
+    "height": 2.6
+   },
+   "origin": "procedural",
+   "model": "models/sheer_curtain.glb",
+   "moving": []
+  },
+  {
+   "id": "wall_art",
+   "names": {
+    "en": "Wall Art",
+    "de": "Wandbild"
+   },
+   "category": "Decor",
+   "size": {
+    "width": 0.8,
+    "depth": 0.05,
+    "height": 0.6
+   },
+   "origin": "procedural",
+   "model": "models/wall_art.glb",
+   "moving": []
+  },
+  {
+   "id": "mirror",
+   "names": {
+    "en": "Mirror",
+    "de": "Spiegel"
+   },
+   "category": "Decor",
+   "size": {
+    "width": 0.6,
+    "depth": 0.05,
+    "height": 0.9
+   },
+   "origin": "procedural",
+   "model": "models/mirror.glb",
+   "moving": []
+  },
+  {
+   "id": "clock",
+   "names": {
+    "en": "Clock",
+    "de": "Uhr"
+   },
+   "category": "Decor",
+   "size": {
+    "width": 0.3,
+    "depth": 0.05,
+    "height": 0.3
+   },
+   "origin": "procedural",
+   "model": "models/clock.glb",
+   "moving": []
+  },
+  {
+   "id": "ceiling_light",
+   "names": {
+    "en": "Ceiling Light",
+    "de": "Deckenleuchte"
+   },
+   "category": "Lighting",
+   "size": {
+    "width": 0.4,
+    "depth": 0.4,
+    "height": 0.15
+   },
+   "origin": "procedural",
+   "model": "models/ceiling_light.glb",
+   "moving": []
+  },
+  {
+   "id": "chandelier",
+   "names": {
+    "en": "Chandelier",
+    "de": "Kronleuchter"
+   },
+   "category": "Lighting",
+   "size": {
+    "width": 0.6,
+    "depth": 0.6,
+    "height": 0.5
+   },
+   "origin": "procedural",
+   "model": "models/chandelier.glb",
+   "moving": []
+  },
+  {
+   "id": "recessed_light",
+   "names": {
+    "en": "Recessed Light",
+    "de": "Einbauleuchte"
+   },
+   "category": "Lighting",
+   "size": {
+    "width": 0.15,
+    "depth": 0.15,
+    "height": 0.05
+   },
+   "origin": "procedural",
+   "model": "models/recessed_light.glb",
+   "moving": []
+  },
+  {
+   "id": "floor_lamp",
+   "names": {
+    "en": "Floor Lamp",
+    "de": "Stehleuchte"
+   },
+   "category": "Lighting",
+   "size": {
+    "width": 0.4,
+    "depth": 0.4,
+    "height": 1.6
+   },
+   "origin": "procedural",
+   "model": "models/floor_lamp.glb",
+   "moving": []
+  },
+  {
+   "id": "table_lamp",
+   "names": {
+    "en": "Table Lamp",
+    "de": "Tischleuchte"
+   },
+   "category": "Lighting",
+   "size": {
+    "width": 0.25,
+    "depth": 0.25,
+    "height": 0.45
+   },
+   "origin": "procedural",
+   "model": "models/table_lamp.glb",
+   "moving": []
+  },
+  {
+   "id": "wall_sconce",
+   "names": {
+    "en": "Wall Sconce",
+    "de": "Wandleuchte"
+   },
+   "category": "Lighting",
+   "size": {
+    "width": 0.15,
+    "depth": 0.1,
+    "height": 0.2
+   },
+   "origin": "procedural",
+   "model": "models/wall_sconce.glb",
+   "moving": []
+  },
+  {
+   "id": "pendant_light",
+   "names": {
+    "en": "Pendant Light",
+    "de": "Pendelleuchte"
+   },
+   "category": "Lighting",
+   "size": {
+    "width": 0.3,
+    "depth": 0.3,
+    "height": 0.3
+   },
+   "origin": "procedural",
+   "model": "models/pendant_light.glb",
+   "moving": []
+  },
+  {
+   "id": "computer_screen",
+   "names": {
+    "en": "Computer Screen",
+    "de": "Bildschirm"
+   },
+   "category": "Office",
+   "size": {
+    "width": 0.6,
+    "depth": 0.2,
+    "height": 0.45
+   },
+   "origin": "kenney",
+   "model": "models/computer_screen.glb",
+   "moving": []
+  },
+  {
+   "id": "desk_corner",
+   "names": {
+    "en": "Corner Desk",
+    "de": "Eckschreibtisch"
+   },
+   "category": "Office",
+   "size": {
+    "width": 1.6,
+    "depth": 1.6,
+    "height": 0.75
+   },
+   "origin": "kenney",
+   "model": "models/desk_corner.glb",
+   "moving": []
+  },
+  {
+   "id": "range_hood",
+   "names": {
+    "en": "Range Hood",
+    "de": "Dunstabzugshaube"
+   },
+   "category": "Kitchen",
+   "size": {
+    "width": 0.9,
+    "depth": 0.5,
+    "height": 0.8
+   },
+   "origin": "kenney",
+   "model": "models/range_hood.glb",
+   "moving": []
+  },
+  {
+   "id": "kitchen_upper",
+   "names": {
+    "en": "Wall Cabinet",
+    "de": "Oberschrank"
+   },
+   "category": "Kitchen",
+   "size": {
+    "width": 0.6,
+    "depth": 0.35,
+    "height": 0.7
+   },
+   "origin": "kenney",
+   "model": "models/kitchen_upper.glb",
+   "moving": []
+  },
+  {
+   "id": "kitchen_upper_double",
+   "names": {
+    "en": "Wall Cabinet, Double",
+    "de": "Oberschrank, zweitürig"
+   },
+   "category": "Kitchen",
+   "size": {
+    "width": 0.8,
+    "depth": 0.35,
+    "height": 0.7
+   },
+   "origin": "kenney",
+   "model": "models/kitchen_upper_double.glb",
+   "moving": []
+  },
+  {
+   "id": "kitchen_upper_low",
+   "names": {
+    "en": "Wall Cabinet, Low",
+    "de": "Oberschrank, flach"
+   },
+   "category": "Kitchen",
+   "size": {
+    "width": 0.6,
+    "depth": 0.35,
+    "height": 0.35
+   },
+   "origin": "kenney",
+   "model": "models/kitchen_upper_low.glb",
+   "moving": []
+  },
+  {
+   "id": "kitchen_upper_corner",
+   "names": {
+    "en": "Wall Shelf, Corner",
+    "de": "Eckregal, hängend"
+   },
+   "category": "Kitchen",
+   "size": {
+    "width": 0.35,
+    "depth": 0.35,
+    "height": 0.7
+   },
+   "origin": "kenney",
+   "model": "models/kitchen_upper_corner.glb",
+   "moving": []
+  },
+  {
+   "id": "kitchen_corner",
+   "names": {
+    "en": "Corner Base Cabinet",
+    "de": "Eckunterschrank"
+   },
+   "category": "Kitchen",
+   "size": {
+    "width": 0.9,
+    "depth": 0.9,
+    "height": 0.85
+   },
+   "origin": "kenney",
+   "model": "models/kitchen_corner.glb",
+   "moving": []
+  },
+  {
+   "id": "kitchen_corner_round",
+   "names": {
+    "en": "Rounded End Cabinet",
+    "de": "Abschlussschrank, rund"
+   },
+   "category": "Kitchen",
+   "size": {
+    "width": 0.6,
+    "depth": 0.6,
+    "height": 0.85
+   },
+   "origin": "kenney",
+   "model": "models/kitchen_corner_round.glb",
+   "moving": []
+  },
+  {
+   "id": "kitchen_bar",
+   "names": {
+    "en": "Breakfast Bar",
+    "de": "Theke"
+   },
+   "category": "Kitchen",
+   "size": {
+    "width": 1.2,
+    "depth": 0.5,
+    "height": 1.05
+   },
+   "origin": "kenney",
+   "model": "models/kitchen_bar.glb",
+   "moving": []
+  },
+  {
+   "id": "kitchen_bar_end",
+   "names": {
+    "en": "Breakfast Bar End",
+    "de": "Thekenende"
+   },
+   "category": "Kitchen",
+   "size": {
+    "width": 0.3,
+    "depth": 0.5,
+    "height": 1.05
+   },
+   "origin": "kenney",
+   "model": "models/kitchen_bar_end.glb",
+   "moving": []
+  },
+  {
+   "id": "fridge_small",
+   "names": {
+    "en": "Under-counter Fridge",
+    "de": "Unterbaukühlschrank"
+   },
+   "category": "Kitchen",
+   "size": {
+    "width": 0.6,
+    "depth": 0.6,
+    "height": 0.85
+   },
+   "origin": "kenney",
+   "model": "models/fridge_small.glb",
+   "moving": []
+  },
+  {
+   "id": "fridge_builtin",
+   "names": {
+    "en": "Built-in Fridge",
+    "de": "Einbaukühlschrank"
+   },
+   "category": "Kitchen",
+   "size": {
+    "width": 0.6,
+    "depth": 0.6,
+    "height": 1.25
+   },
+   "origin": "kenney",
+   "model": "models/fridge_builtin.glb",
+   "moving": []
+  },
+  {
+   "id": "microwave",
+   "names": {
+    "en": "Microwave",
+    "de": "Mikrowelle"
+   },
+   "category": "Kitchen",
+   "size": {
+    "width": 0.5,
+    "depth": 0.38,
+    "height": 0.3
+   },
+   "origin": "kenney",
+   "model": "models/microwave.glb",
+   "moving": []
+  },
+  {
+   "id": "coffee_machine",
+   "names": {
+    "en": "Coffee Machine",
+    "de": "Kaffeemaschine"
+   },
+   "category": "Kitchen",
+   "size": {
+    "width": 0.25,
+    "depth": 0.35,
+    "height": 0.35
+   },
+   "origin": "kenney",
+   "model": "models/coffee_machine.glb",
+   "moving": []
+  },
+  {
+   "id": "blender",
+   "names": {
+    "en": "Blender",
+    "de": "Mixer"
+   },
+   "category": "Kitchen",
+   "size": {
+    "width": 0.18,
+    "depth": 0.15,
+    "height": 0.4
+   },
+   "origin": "kenney",
+   "model": "models/blender.glb",
+   "moving": []
+  },
+  {
+   "id": "toaster",
+   "names": {
+    "en": "Toaster",
+    "de": "Toaster"
+   },
+   "category": "Kitchen",
+   "size": {
+    "width": 0.28,
+    "depth": 0.15,
+    "height": 0.2
+   },
+   "origin": "kenney",
+   "model": "models/toaster.glb",
+   "moving": []
+  },
+  {
+   "id": "sofa_chaise",
+   "names": {
+    "en": "Sofa with Chaise",
+    "de": "Sofa mit Récamiere"
+   },
+   "category": "Living Room",
+   "size": {
+    "width": 2.2,
+    "depth": 1.8,
+    "height": 0.85
+   },
+   "origin": "kenney",
+   "model": "models/sofa_chaise.glb",
+   "moving": []
+  },
+  {
+   "id": "ottoman",
+   "names": {
+    "en": "Ottoman",
+    "de": "Hocker"
+   },
+   "category": "Living Room",
+   "size": {
+    "width": 0.8,
+    "depth": 0.8,
+    "height": 0.42
+   },
+   "origin": "kenney",
+   "model": "models/ottoman.glb",
+   "moving": []
+  },
+  {
+   "id": "speaker",
+   "names": {
+    "en": "Floor Speaker",
+    "de": "Standlautsprecher"
+   },
+   "category": "Living Room",
+   "size": {
+    "width": 0.25,
+    "depth": 0.25,
+    "height": 1.05
+   },
+   "origin": "kenney",
+   "model": "models/speaker.glb",
+   "moving": []
+  },
+  {
+   "id": "speaker_small",
+   "names": {
+    "en": "Bookshelf Speaker",
+    "de": "Regallautsprecher"
+   },
+   "category": "Living Room",
+   "size": {
+    "width": 0.18,
+    "depth": 0.16,
+    "height": 0.35
+   },
+   "origin": "kenney",
+   "model": "models/speaker_small.glb",
+   "moving": []
+  },
+  {
+   "id": "washer",
+   "names": {
+    "en": "Washing Machine",
+    "de": "Waschmaschine"
+   },
+   "category": "Bathroom",
+   "size": {
+    "width": 0.6,
+    "depth": 0.6,
+    "height": 0.85
+   },
+   "origin": "kenney",
+   "model": "models/washer.glb",
+   "moving": []
+  },
+  {
+   "id": "dryer",
+   "names": {
+    "en": "Tumble Dryer",
+    "de": "Wäschetrockner"
+   },
+   "category": "Bathroom",
+   "size": {
+    "width": 0.6,
+    "depth": 0.6,
+    "height": 0.85
+   },
+   "origin": "kenney",
+   "model": "models/dryer.glb",
+   "moving": []
+  },
+  {
+   "id": "laptop",
+   "names": {
+    "en": "Laptop",
+    "de": "Laptop"
+   },
+   "category": "Office",
+   "size": {
+    "width": 0.34,
+    "depth": 0.24,
+    "height": 0.22
+   },
+   "origin": "kenney",
+   "model": "models/laptop.glb",
+   "moving": []
+  },
+  {
+   "id": "security_camera",
+   "names": {
+    "en": "Security Camera",
+    "de": "Überwachungskamera"
+   },
+   "category": "Electrical",
+   "size": {
+    "width": 0.12,
+    "depth": 0.28,
+    "height": 0.14
+   },
+   "origin": "procedural",
+   "model": "models/security_camera.glb",
+   "moving": []
+  },
+  {
+   "id": "hearth_plate",
+   "names": {
+    "en": "Hearth Glass Plate",
+    "de": "Funkenschutzplatte aus Glas"
+   },
+   "category": "Living Room",
+   "size": {
+    "width": 1,
+    "depth": 0.8,
+    "height": 0.01
+   },
+   "origin": "procedural",
+   "model": "models/hearth_plate.glb",
+   "moving": []
+  },
+  {
+   "id": "patio_table",
+   "names": {
+    "en": "Patio Table",
+    "de": "Terrassentisch"
+   },
+   "category": "Outdoor Furniture",
+   "size": {
+    "width": 1.2,
+    "depth": 1.2,
+    "height": 0.75
+   },
+   "origin": "procedural",
+   "model": "models/patio_table.glb",
+   "moving": []
+  },
+  {
+   "id": "patio_chair",
+   "names": {
+    "en": "Patio Chair",
+    "de": "Terrassenstuhl"
+   },
+   "category": "Outdoor Furniture",
+   "size": {
+    "width": 0.55,
+    "depth": 0.55,
+    "height": 0.85
+   },
+   "origin": "procedural",
+   "model": "models/patio_chair.glb",
+   "moving": []
+  },
+  {
+   "id": "bench_outdoor",
+   "names": {
+    "en": "Park Bench",
+    "de": "Parkbank"
+   },
+   "category": "Outdoor Furniture",
+   "size": {
+    "width": 1.5,
+    "depth": 0.5,
+    "height": 0.8
+   },
+   "origin": "procedural",
+   "model": "models/bench_outdoor.glb",
+   "moving": []
+  },
+  {
+   "id": "lounger",
+   "names": {
+    "en": "Sun Lounger",
+    "de": "Sonnenliege"
+   },
+   "category": "Outdoor Furniture",
+   "size": {
+    "width": 0.7,
+    "depth": 1.9,
+    "height": 0.35
+   },
+   "origin": "procedural",
+   "model": "models/lounger.glb",
+   "moving": []
+  },
+  {
+   "id": "umbrella",
+   "names": {
+    "en": "Patio Umbrella",
+    "de": "Sonnenschirm"
+   },
+   "category": "Outdoor Furniture",
+   "size": {
+    "width": 2,
+    "depth": 2,
+    "height": 2.3
+   },
+   "origin": "procedural",
+   "model": "models/umbrella.glb",
+   "moving": []
+  },
+  {
+   "id": "bbq_grill",
+   "names": {
+    "en": "BBQ Grill",
+    "de": "Grill"
+   },
+   "category": "Outdoor Furniture",
+   "size": {
+    "width": 0.8,
+    "depth": 0.5,
+    "height": 1
+   },
+   "origin": "procedural",
+   "model": "models/bbq_grill.glb",
+   "moving": []
+  },
+  {
+   "id": "fire_pit",
+   "names": {
+    "en": "Fire Pit",
+    "de": "Feuerstelle"
+   },
+   "category": "Outdoor Furniture",
+   "size": {
+    "width": 0.9,
+    "depth": 0.9,
+    "height": 0.4
+   },
+   "origin": "kenney",
+   "model": "models/fire_pit.glb",
+   "moving": []
+  },
+  {
+   "id": "campfire",
+   "names": {
+    "en": "Campfire",
+    "de": "Lagerfeuer"
+   },
+   "category": "Outdoor Furniture",
+   "size": {
+    "width": 0.6,
+    "depth": 0.6,
+    "height": 0.3
+   },
+   "origin": "kenney",
+   "model": "models/campfire.glb",
+   "moving": []
+  },
+  {
+   "id": "picnic_table",
+   "names": {
+    "en": "Picnic Table",
+    "de": "Picknicktisch"
+   },
+   "category": "Outdoor Furniture",
+   "size": {
+    "width": 1.8,
+    "depth": 1.4,
+    "height": 0.75
+   },
+   "origin": "procedural",
+   "model": "models/picnic_table.glb",
+   "moving": []
+  },
+  {
+   "id": "tent",
+   "names": {
+    "en": "Tent",
+    "de": "Zelt"
+   },
+   "category": "Outdoor Furniture",
+   "size": {
+    "width": 2,
+    "depth": 2,
+    "height": 1.4
+   },
+   "origin": "kenney",
+   "model": "models/tent.glb",
+   "moving": []
+  },
+  {
+   "id": "outdoor_sign",
+   "names": {
+    "en": "Sign",
+    "de": "Schild"
+   },
+   "category": "Outdoor Furniture",
+   "size": {
+    "width": 0.4,
+    "depth": 0.1,
+    "height": 1.2
+   },
+   "origin": "kenney",
+   "model": "models/outdoor_sign.glb",
+   "moving": []
+  },
+  {
+   "id": "outdoor_pot_large",
+   "names": {
+    "en": "Large Pot",
+    "de": "Großer Pflanzkübel"
+   },
+   "category": "Outdoor Furniture",
+   "size": {
+    "width": 0.4,
+    "depth": 0.4,
+    "height": 0.35
+   },
+   "origin": "kenney",
+   "model": "models/outdoor_pot_large.glb",
+   "moving": []
+  },
+  {
+   "id": "outdoor_pot_small",
+   "names": {
+    "en": "Small Pot",
+    "de": "Kleiner Pflanzkübel"
+   },
+   "category": "Outdoor Furniture",
+   "size": {
+    "width": 0.25,
+    "depth": 0.25,
+    "height": 0.25
+   },
+   "origin": "kenney",
+   "model": "models/outdoor_pot_small.glb",
+   "moving": []
+  },
+  {
+   "id": "tree_oak",
+   "names": {
+    "en": "Oak Tree",
+    "de": "Eiche"
+   },
+   "category": "Landscaping",
+   "size": {
+    "width": 3,
+    "depth": 3,
+    "height": 5
+   },
+   "origin": "kenney",
+   "model": "models/tree_oak.glb",
+   "moving": []
+  },
+  {
+   "id": "tree_default",
+   "names": {
+    "en": "Deciduous Tree",
+    "de": "Laubbaum"
+   },
+   "category": "Landscaping",
+   "size": {
+    "width": 2.5,
+    "depth": 2.5,
+    "height": 4.5
+   },
+   "origin": "kenney",
+   "model": "models/tree_default.glb",
+   "moving": []
+  },
+  {
+   "id": "tree_detailed",
+   "names": {
+    "en": "Detailed Tree",
+    "de": "Detaillierter Baum"
+   },
+   "category": "Landscaping",
+   "size": {
+    "width": 2.8,
+    "depth": 2.8,
+    "height": 4.8
+   },
+   "origin": "kenney",
+   "model": "models/tree_detailed.glb",
+   "moving": []
+  },
+  {
+   "id": "tree_pine",
+   "names": {
+    "en": "Pine Tree",
+    "de": "Kiefer"
+   },
+   "category": "Landscaping",
+   "size": {
+    "width": 1.5,
+    "depth": 1.5,
+    "height": 5
+   },
+   "origin": "kenney",
+   "model": "models/tree_pine.glb",
+   "moving": []
+  },
+  {
+   "id": "tree_pine_tall",
+   "names": {
+    "en": "Tall Pine",
+    "de": "Hohe Kiefer"
+   },
+   "category": "Landscaping",
+   "size": {
+    "width": 1.2,
+    "depth": 1.2,
+    "height": 6
+   },
+   "origin": "kenney",
+   "model": "models/tree_pine_tall.glb",
+   "moving": []
+  },
+  {
+   "id": "tree_palm",
+   "names": {
+    "en": "Palm Tree",
+    "de": "Palme"
+   },
+   "category": "Landscaping",
+   "size": {
+    "width": 2,
+    "depth": 2,
+    "height": 5
+   },
+   "origin": "kenney",
+   "model": "models/tree_palm.glb",
+   "moving": []
+  },
+  {
+   "id": "tree_palm_bend",
+   "names": {
+    "en": "Bent Palm",
+    "de": "Geneigte Palme"
+   },
+   "category": "Landscaping",
+   "size": {
+    "width": 2,
+    "depth": 2,
+    "height": 4.5
+   },
+   "origin": "kenney",
+   "model": "models/tree_palm_bend.glb",
+   "moving": []
+  },
+  {
+   "id": "tree_palm_tall",
+   "names": {
+    "en": "Tall Palm",
+    "de": "Hohe Palme"
+   },
+   "category": "Landscaping",
+   "size": {
+    "width": 1.5,
+    "depth": 1.5,
+    "height": 6
+   },
+   "origin": "kenney",
+   "model": "models/tree_palm_tall.glb",
+   "moving": []
+  },
+  {
+   "id": "tree_fat",
+   "names": {
+    "en": "Fat Tree",
+    "de": "Breiter Baum"
+   },
+   "category": "Landscaping",
+   "size": {
+    "width": 3.5,
+    "depth": 3.5,
+    "height": 4
+   },
+   "origin": "kenney",
+   "model": "models/tree_fat.glb",
+   "moving": []
+  },
+  {
+   "id": "tree_simple",
+   "names": {
+    "en": "Simple Tree",
+    "de": "Einfacher Baum"
+   },
+   "category": "Landscaping",
+   "size": {
+    "width": 2,
+    "depth": 2,
+    "height": 3.5
+   },
+   "origin": "kenney",
+   "model": "models/tree_simple.glb",
+   "moving": []
+  },
+  {
+   "id": "tree_thin",
+   "names": {
+    "en": "Thin Tree",
+    "de": "Schmaler Baum"
+   },
+   "category": "Landscaping",
+   "size": {
+    "width": 1,
+    "depth": 1,
+    "height": 4.5
+   },
+   "origin": "kenney",
+   "model": "models/tree_thin.glb",
+   "moving": []
+  },
+  {
+   "id": "tree_tall",
+   "names": {
+    "en": "Tall Tree",
+    "de": "Hoher Baum"
+   },
+   "category": "Landscaping",
+   "size": {
+    "width": 2,
+    "depth": 2,
+    "height": 5.5
+   },
+   "origin": "kenney",
+   "model": "models/tree_tall.glb",
+   "moving": []
+  },
+  {
+   "id": "tree_cone",
+   "names": {
+    "en": "Cone Tree",
+    "de": "Kegelförmiger Baum"
+   },
+   "category": "Landscaping",
+   "size": {
+    "width": 1.5,
+    "depth": 1.5,
+    "height": 4
+   },
+   "origin": "kenney",
+   "model": "models/tree_cone.glb",
+   "moving": []
+  },
+  {
+   "id": "tree_blocky",
+   "names": {
+    "en": "Blocky Tree",
+    "de": "Kantiger Baum"
+   },
+   "category": "Landscaping",
+   "size": {
+    "width": 2,
+    "depth": 2,
+    "height": 4
+   },
+   "origin": "kenney",
+   "model": "models/tree_blocky.glb",
+   "moving": []
+  },
+  {
+   "id": "tree_small",
+   "names": {
+    "en": "Small Tree",
+    "de": "Kleiner Baum"
+   },
+   "category": "Landscaping",
+   "size": {
+    "width": 1.2,
+    "depth": 1.2,
+    "height": 2.5
+   },
+   "origin": "kenney",
+   "model": "models/tree_small.glb",
+   "moving": []
+  },
+  {
+   "id": "bush",
+   "names": {
+    "en": "Bush",
+    "de": "Busch"
+   },
+   "category": "Landscaping",
+   "size": {
+    "width": 0.8,
+    "depth": 0.8,
+    "height": 0.6
+   },
+   "origin": "kenney",
+   "model": "models/bush.glb",
+   "moving": []
+  },
+  {
+   "id": "bush_detailed",
+   "names": {
+    "en": "Detailed Bush",
+    "de": "Detaillierter Busch"
+   },
+   "category": "Landscaping",
+   "size": {
+    "width": 0.9,
+    "depth": 0.9,
+    "height": 0.7
+   },
+   "origin": "kenney",
+   "model": "models/bush_detailed.glb",
+   "moving": []
+  },
+  {
+   "id": "bush_large",
+   "names": {
+    "en": "Large Bush",
+    "de": "Großer Busch"
+   },
+   "category": "Landscaping",
+   "size": {
+    "width": 1.2,
+    "depth": 1.2,
+    "height": 0.9
+   },
+   "origin": "kenney",
+   "model": "models/bush_large.glb",
+   "moving": []
+  },
+  {
+   "id": "bush_large_triangle",
+   "names": {
+    "en": "Large Triangle Bush",
+    "de": "Großer dreieckiger Busch"
+   },
+   "category": "Landscaping",
+   "size": {
+    "width": 1.2,
+    "depth": 1.2,
+    "height": 1
+   },
+   "origin": "kenney",
+   "model": "models/bush_large_triangle.glb",
+   "moving": []
+  },
+  {
+   "id": "bush_small",
+   "names": {
+    "en": "Small Bush",
+    "de": "Kleiner Busch"
+   },
+   "category": "Landscaping",
+   "size": {
+    "width": 0.5,
+    "depth": 0.5,
+    "height": 0.4
+   },
+   "origin": "kenney",
+   "model": "models/bush_small.glb",
+   "moving": []
+  },
+  {
+   "id": "bush_triangle",
+   "names": {
+    "en": "Triangle Bush",
+    "de": "Dreieckiger Busch"
+   },
+   "category": "Landscaping",
+   "size": {
+    "width": 0.8,
+    "depth": 0.8,
+    "height": 0.8
+   },
+   "origin": "kenney",
+   "model": "models/bush_triangle.glb",
+   "moving": []
+  },
+  {
+   "id": "hedge_row",
+   "names": {
+    "en": "Hedge Row",
+    "de": "Hecke"
+   },
+   "category": "Landscaping",
+   "size": {
+    "width": 2,
+    "depth": 0.6,
+    "height": 1.2
+   },
+   "origin": "procedural",
+   "model": "models/hedge_row.glb",
+   "moving": []
+  },
+  {
+   "id": "cactus_short",
+   "names": {
+    "en": "Short Cactus",
+    "de": "Niedriger Kaktus"
+   },
+   "category": "Landscaping",
+   "size": {
+    "width": 0.3,
+    "depth": 0.3,
+    "height": 0.6
+   },
+   "origin": "kenney",
+   "model": "models/cactus_short.glb",
+   "moving": []
+  },
+  {
+   "id": "cactus_tall",
+   "names": {
+    "en": "Tall Cactus",
+    "de": "Hoher Kaktus"
+   },
+   "category": "Landscaping",
+   "size": {
+    "width": 0.3,
+    "depth": 0.3,
+    "height": 1.2
+   },
+   "origin": "kenney",
+   "model": "models/cactus_tall.glb",
+   "moving": []
+  },
+  {
+   "id": "hanging_moss",
+   "names": {
+    "en": "Hanging Moss",
+    "de": "Hängemoos"
+   },
+   "category": "Landscaping",
+   "size": {
+    "width": 0.4,
+    "depth": 0.4,
+    "height": 0.8
+   },
+   "origin": "kenney",
+   "model": "models/hanging_moss.glb",
+   "moving": []
+  },
+  {
+   "id": "flower_purple",
+   "names": {
+    "en": "Purple Flower",
+    "de": "Lila Blume"
+   },
+   "category": "Landscaping",
+   "size": {
+    "width": 0.2,
+    "depth": 0.2,
+    "height": 0.3
+   },
+   "origin": "kenney",
+   "model": "models/flower_purple.glb",
+   "moving": []
+  },
+  {
+   "id": "flower_red",
+   "names": {
+    "en": "Red Flower",
+    "de": "Rote Blume"
+   },
+   "category": "Landscaping",
+   "size": {
+    "width": 0.2,
+    "depth": 0.2,
+    "height": 0.3
+   },
+   "origin": "kenney",
+   "model": "models/flower_red.glb",
+   "moving": []
+  },
+  {
+   "id": "flower_yellow",
+   "names": {
+    "en": "Yellow Flower",
+    "de": "Gelbe Blume"
+   },
+   "category": "Landscaping",
+   "size": {
+    "width": 0.2,
+    "depth": 0.2,
+    "height": 0.3
+   },
+   "origin": "kenney",
+   "model": "models/flower_yellow.glb",
+   "moving": []
+  },
+  {
+   "id": "flower_purple_b",
+   "names": {
+    "en": "Purple Flower B",
+    "de": "Lila Blume B"
+   },
+   "category": "Landscaping",
+   "size": {
+    "width": 0.25,
+    "depth": 0.25,
+    "height": 0.35
+   },
+   "origin": "kenney",
+   "model": "models/flower_purple_b.glb",
+   "moving": []
+  },
+  {
+   "id": "flower_red_b",
+   "names": {
+    "en": "Red Flower B",
+    "de": "Rote Blume B"
+   },
+   "category": "Landscaping",
+   "size": {
+    "width": 0.25,
+    "depth": 0.25,
+    "height": 0.35
+   },
+   "origin": "kenney",
+   "model": "models/flower_red_b.glb",
+   "moving": []
+  },
+  {
+   "id": "flower_yellow_b",
+   "names": {
+    "en": "Yellow Flower B",
+    "de": "Gelbe Blume B"
+   },
+   "category": "Landscaping",
+   "size": {
+    "width": 0.25,
+    "depth": 0.25,
+    "height": 0.35
+   },
+   "origin": "kenney",
+   "model": "models/flower_yellow_b.glb",
+   "moving": []
+  },
+  {
+   "id": "flower_bed",
+   "names": {
+    "en": "Flower Bed",
+    "de": "Blumenbeet"
+   },
+   "category": "Landscaping",
+   "size": {
+    "width": 1,
+    "depth": 0.4,
+    "height": 0.2
+   },
+   "origin": "procedural",
+   "model": "models/flower_bed.glb",
+   "moving": []
+  },
+  {
+   "id": "lily",
+   "names": {
+    "en": "Water Lily",
+    "de": "Seerose"
+   },
+   "category": "Landscaping",
+   "size": {
+    "width": 0.3,
+    "depth": 0.3,
+    "height": 0.05
+   },
+   "origin": "kenney",
+   "model": "models/lily.glb",
+   "moving": []
+  },
+  {
+   "id": "grass_tuft",
+   "names": {
+    "en": "Grass Tuft",
+    "de": "Grasbüschel"
+   },
+   "category": "Landscaping",
+   "size": {
+    "width": 0.3,
+    "depth": 0.3,
+    "height": 0.15
+   },
+   "origin": "kenney",
+   "model": "models/grass_tuft.glb",
+   "moving": []
+  },
+  {
+   "id": "grass_large",
+   "names": {
+    "en": "Large Grass",
+    "de": "Hohes Gras"
+   },
+   "category": "Landscaping",
+   "size": {
+    "width": 0.4,
+    "depth": 0.4,
+    "height": 0.25
+   },
+   "origin": "kenney",
+   "model": "models/grass_large.glb",
+   "moving": []
+  },
+  {
+   "id": "grass_leafs",
+   "names": {
+    "en": "Grass Leaves",
+    "de": "Grashalme"
+   },
+   "category": "Landscaping",
+   "size": {
+    "width": 0.3,
+    "depth": 0.3,
+    "height": 0.2
+   },
+   "origin": "kenney",
+   "model": "models/grass_leafs.glb",
+   "moving": []
+  },
+  {
+   "id": "grass_leafs_large",
+   "names": {
+    "en": "Large Grass Leaves",
+    "de": "Große Grashalme"
+   },
+   "category": "Landscaping",
+   "size": {
+    "width": 0.4,
+    "depth": 0.4,
+    "height": 0.3
+   },
+   "origin": "kenney",
+   "model": "models/grass_leafs_large.glb",
+   "moving": []
+  },
+  {
+   "id": "rock_large",
+   "names": {
+    "en": "Large Rock",
+    "de": "Großer Fels"
+   },
+   "category": "Landscaping",
+   "size": {
+    "width": 1,
+    "depth": 0.8,
+    "height": 0.6
+   },
+   "origin": "kenney",
+   "model": "models/rock_large.glb",
+   "moving": []
+  },
+  {
+   "id": "rock_large_b",
+   "names": {
+    "en": "Large Rock B",
+    "de": "Großer Fels B"
+   },
+   "category": "Landscaping",
+   "size": {
+    "width": 0.9,
+    "depth": 0.7,
+    "height": 0.55
+   },
+   "origin": "kenney",
+   "model": "models/rock_large_b.glb",
+   "moving": []
+  },
+  {
+   "id": "rock_tall",
+   "names": {
+    "en": "Tall Rock",
+    "de": "Hoher Fels"
+   },
+   "category": "Landscaping",
+   "size": {
+    "width": 0.6,
+    "depth": 0.5,
+    "height": 1
+   },
+   "origin": "kenney",
+   "model": "models/rock_tall.glb",
+   "moving": []
+  },
+  {
+   "id": "rock_small",
+   "names": {
+    "en": "Small Rock",
+    "de": "Kleiner Fels"
+   },
+   "category": "Landscaping",
+   "size": {
+    "width": 0.3,
+    "depth": 0.25,
+    "height": 0.2
+   },
+   "origin": "kenney",
+   "model": "models/rock_small.glb",
+   "moving": []
+  },
+  {
+   "id": "rock_small_b",
+   "names": {
+    "en": "Small Rock B",
+    "de": "Kleiner Fels B"
+   },
+   "category": "Landscaping",
+   "size": {
+    "width": 0.25,
+    "depth": 0.2,
+    "height": 0.18
+   },
+   "origin": "kenney",
+   "model": "models/rock_small_b.glb",
+   "moving": []
+  },
+  {
+   "id": "stone_large",
+   "names": {
+    "en": "Large Stone",
+    "de": "Großer Stein"
+   },
+   "category": "Landscaping",
+   "size": {
+    "width": 0.8,
+    "depth": 0.6,
+    "height": 0.5
+   },
+   "origin": "kenney",
+   "model": "models/stone_large.glb",
+   "moving": []
+  },
+  {
+   "id": "stone_tall",
+   "names": {
+    "en": "Tall Stone",
+    "de": "Hoher Stein"
+   },
+   "category": "Landscaping",
+   "size": {
+    "width": 0.5,
+    "depth": 0.4,
+    "height": 0.9
+   },
+   "origin": "kenney",
+   "model": "models/stone_tall.glb",
+   "moving": []
+  },
+  {
+   "id": "boulder",
+   "names": {
+    "en": "Boulder",
+    "de": "Findling"
+   },
+   "category": "Landscaping",
+   "size": {
+    "width": 1.5,
+    "depth": 1.2,
+    "height": 1
+   },
+   "origin": "procedural",
+   "model": "models/boulder.glb",
+   "moving": []
+  },
+  {
+   "id": "mushroom_red",
+   "names": {
+    "en": "Red Mushroom",
+    "de": "Roter Pilz"
+   },
+   "category": "Landscaping",
+   "size": {
+    "width": 0.2,
+    "depth": 0.2,
+    "height": 0.25
+   },
+   "origin": "kenney",
+   "model": "models/mushroom_red.glb",
+   "moving": []
+  },
+  {
+   "id": "mushroom_group",
+   "names": {
+    "en": "Mushroom Group",
+    "de": "Pilzgruppe"
+   },
+   "category": "Landscaping",
+   "size": {
+    "width": 0.3,
+    "depth": 0.3,
+    "height": 0.2
+   },
+   "origin": "kenney",
+   "model": "models/mushroom_group.glb",
+   "moving": []
+  },
+  {
+   "id": "mushroom_tan",
+   "names": {
+    "en": "Tan Mushroom",
+    "de": "Hellbrauner Pilz"
+   },
+   "category": "Landscaping",
+   "size": {
+    "width": 0.2,
+    "depth": 0.2,
+    "height": 0.25
+   },
+   "origin": "kenney",
+   "model": "models/mushroom_tan.glb",
+   "moving": []
+  },
+  {
+   "id": "log_single",
+   "names": {
+    "en": "Log",
+    "de": "Baumstamm"
+   },
+   "category": "Landscaping",
+   "size": {
+    "width": 0.3,
+    "depth": 1,
+    "height": 0.3
+   },
+   "origin": "kenney",
+   "model": "models/log_single.glb",
+   "moving": []
+  },
+  {
+   "id": "log_large",
+   "names": {
+    "en": "Large Log",
+    "de": "Großer Baumstamm"
+   },
+   "category": "Landscaping",
+   "size": {
+    "width": 0.4,
+    "depth": 1.2,
+    "height": 0.4
+   },
+   "origin": "kenney",
+   "model": "models/log_large.glb",
+   "moving": []
+  },
+  {
+   "id": "log_stack",
+   "names": {
+    "en": "Log Stack",
+    "de": "Holzstapel"
+   },
+   "category": "Landscaping",
+   "size": {
+    "width": 0.8,
+    "depth": 0.6,
+    "height": 0.5
+   },
+   "origin": "kenney",
+   "model": "models/log_stack.glb",
+   "moving": []
+  },
+  {
+   "id": "stump_old",
+   "names": {
+    "en": "Old Stump",
+    "de": "Alter Baumstumpf"
+   },
+   "category": "Landscaping",
+   "size": {
+    "width": 0.4,
+    "depth": 0.4,
+    "height": 0.3
+   },
+   "origin": "kenney",
+   "model": "models/stump_old.glb",
+   "moving": []
+  },
+  {
+   "id": "stump_round",
+   "names": {
+    "en": "Round Stump",
+    "de": "Runder Baumstumpf"
+   },
+   "category": "Landscaping",
+   "size": {
+    "width": 0.35,
+    "depth": 0.35,
+    "height": 0.25
+   },
+   "origin": "kenney",
+   "model": "models/stump_round.glb",
+   "moving": []
+  },
+  {
+   "id": "corn",
+   "names": {
+    "en": "Corn Stalks",
+    "de": "Maispflanzen"
+   },
+   "category": "Landscaping",
+   "size": {
+    "width": 0.3,
+    "depth": 0.3,
+    "height": 1.2
+   },
+   "origin": "kenney",
+   "model": "models/corn.glb",
+   "moving": []
+  },
+  {
+   "id": "pumpkin",
+   "names": {
+    "en": "Pumpkin",
+    "de": "Kürbis"
+   },
+   "category": "Landscaping",
+   "size": {
+    "width": 0.3,
+    "depth": 0.3,
+    "height": 0.25
+   },
+   "origin": "kenney",
+   "model": "models/pumpkin.glb",
+   "moving": []
+  },
+  {
+   "id": "statue_column",
+   "names": {
+    "en": "Column Statue",
+    "de": "Säulenstatue"
+   },
+   "category": "Landscaping",
+   "size": {
+    "width": 0.3,
+    "depth": 0.3,
+    "height": 2
+   },
+   "origin": "kenney",
+   "model": "models/statue_column.glb",
+   "moving": []
+  },
+  {
+   "id": "obelisk",
+   "names": {
+    "en": "Obelisk",
+    "de": "Obelisk"
+   },
+   "category": "Landscaping",
+   "size": {
+    "width": 0.4,
+    "depth": 0.4,
+    "height": 2.5
+   },
+   "origin": "kenney",
+   "model": "models/obelisk.glb",
+   "moving": []
+  },
+  {
+   "id": "fence_simple",
+   "names": {
+    "en": "Simple Fence",
+    "de": "Einfacher Zaun"
+   },
+   "category": "Fencing",
+   "size": {
+    "width": 2,
+    "depth": 0.1,
+    "height": 1
+   },
+   "origin": "kenney",
+   "model": "models/fence_simple.glb",
+   "moving": []
+  },
+  {
+   "id": "fence_planks",
+   "names": {
+    "en": "Plank Fence",
+    "de": "Bretterzaun"
+   },
+   "category": "Fencing",
+   "size": {
+    "width": 2,
+    "depth": 0.1,
+    "height": 1.2
+   },
+   "origin": "kenney",
+   "model": "models/fence_planks.glb",
+   "moving": []
+  },
+  {
+   "id": "fence_gate",
+   "names": {
+    "en": "Fence Gate",
+    "de": "Gartentor"
+   },
+   "category": "Fencing",
+   "size": {
+    "width": 1,
+    "depth": 0.1,
+    "height": 1
+   },
+   "origin": "kenney",
+   "model": "models/fence_gate.glb",
+   "moving": []
+  },
+  {
+   "id": "fence_corner",
+   "names": {
+    "en": "Fence Corner",
+    "de": "Zaunecke"
+   },
+   "category": "Fencing",
+   "size": {
+    "width": 1,
+    "depth": 1,
+    "height": 1
+   },
+   "origin": "kenney",
+   "model": "models/fence_corner.glb",
+   "moving": []
+  },
+  {
+   "id": "picket_fence",
+   "names": {
+    "en": "Picket Fence",
+    "de": "Lattenzaun"
+   },
+   "category": "Fencing",
+   "size": {
+    "width": 2,
+    "depth": 0.1,
+    "height": 0.9
+   },
+   "origin": "procedural",
+   "model": "models/picket_fence.glb",
+   "moving": []
+  },
+  {
+   "id": "metal_fence",
+   "names": {
+    "en": "Metal Fence",
+    "de": "Metallzaun"
+   },
+   "category": "Fencing",
+   "size": {
+    "width": 2,
+    "depth": 0.1,
+    "height": 1.2
+   },
+   "origin": "procedural",
+   "model": "models/metal_fence.glb",
+   "moving": []
+  },
+  {
+   "id": "metal_gate",
+   "names": {
+    "en": "Metal Gate",
+    "de": "Metalltor, Fußgänger"
+   },
+   "category": "Fencing",
+   "size": {
+    "width": 1.1,
+    "depth": 0.1,
+    "height": 1.2
+   },
+   "origin": "procedural",
+   "model": "models/metal_gate.glb",
+   "moving": [
+    {
+     "node": "leaf_1",
+     "names": {
+      "en": "Leaf 1",
+      "de": "Flügel 1"
+     },
+     "motion": "swing",
+     "axis": "y",
+     "open": -90
+    }
+   ]
+  },
+  {
+   "id": "metal_gate_drive",
+   "names": {
+    "en": "Metal Driveway Gate",
+    "de": "Metalltor, Einfahrt"
+   },
+   "category": "Fencing",
+   "size": {
+    "width": 3.6,
+    "depth": 0.1,
+    "height": 1.2
+   },
+   "origin": "procedural",
+   "model": "models/metal_gate_drive.glb",
+   "moving": [
+    {
+     "node": "leaf_1",
+     "names": {
+      "en": "Leaf 1",
+      "de": "Flügel 1"
+     },
+     "motion": "swing",
+     "axis": "y",
+     "open": -90
+    },
+    {
+     "node": "leaf_2",
+     "names": {
+      "en": "Leaf 2",
+      "de": "Flügel 2"
+     },
+     "motion": "swing",
+     "axis": "y",
+     "open": 90
+    }
+   ]
+  },
+  {
+   "id": "pergola",
+   "names": {
+    "en": "Pergola",
+    "de": "Pergola"
+   },
+   "category": "Structures",
+   "size": {
+    "width": 3,
+    "depth": 3,
+    "height": 2.5
+   },
+   "origin": "procedural",
+   "model": "models/pergola.glb",
+   "moving": []
+  },
+  {
+   "id": "deck_patio",
+   "names": {
+    "en": "Deck/Patio",
+    "de": "Terrasse"
+   },
+   "category": "Structures",
+   "size": {
+    "width": 4,
+    "depth": 3,
+    "height": 0.15
+   },
+   "origin": "procedural",
+   "model": "models/deck_patio.glb",
+   "moving": []
+  },
+  {
+   "id": "raised_garden_bed",
+   "names": {
+    "en": "Raised Garden Bed",
+    "de": "Gartenhochbeet"
+   },
+   "category": "Structures",
+   "size": {
+    "width": 1.2,
+    "depth": 0.6,
+    "height": 0.4
+   },
+   "origin": "procedural",
+   "model": "models/raised_garden_bed.glb",
+   "moving": []
+  },
+  {
+   "id": "shed",
+   "names": {
+    "en": "Garden Shed",
+    "de": "Gartenhaus"
+   },
+   "category": "Structures",
+   "size": {
+    "width": 2,
+    "depth": 2.5,
+    "height": 2.3
+   },
+   "origin": "procedural",
+   "model": "models/shed.glb",
+   "moving": []
+  },
+  {
+   "id": "gazebo",
+   "names": {
+    "en": "Gazebo",
+    "de": "Pavillon"
+   },
+   "category": "Structures",
+   "size": {
+    "width": 3,
+    "depth": 3,
+    "height": 2.8
+   },
+   "origin": "procedural",
+   "model": "models/gazebo.glb",
+   "moving": []
+  },
+  {
+   "id": "planter_box",
+   "names": {
+    "en": "Planter Box",
+    "de": "Pflanzkasten"
+   },
+   "category": "Structures",
+   "size": {
+    "width": 0.8,
+    "depth": 0.3,
+    "height": 0.3
+   },
+   "origin": "procedural",
+   "model": "models/planter_box.glb",
+   "moving": []
+  },
+  {
+   "id": "raised_bed",
+   "names": {
+    "en": "Raised Bed",
+    "de": "Hochbeet"
+   },
+   "category": "Structures",
+   "size": {
+    "width": 1.8,
+    "depth": 0.9,
+    "height": 0.4
+   },
+   "origin": "procedural",
+   "model": "models/raised_bed.glb",
+   "moving": []
+  },
+  {
+   "id": "pool_rectangular",
+   "names": {
+    "en": "Rectangular Pool",
+    "de": "Rechteckiger Pool"
+   },
+   "category": "Pool & Spa",
+   "size": {
+    "width": 5,
+    "depth": 3,
+    "height": 0.15
+   },
+   "origin": "procedural",
+   "model": "models/pool_rectangular.glb",
+   "moving": []
+  },
+  {
+   "id": "pool_round",
+   "names": {
+    "en": "Round Pool",
+    "de": "Runder Pool"
+   },
+   "category": "Pool & Spa",
+   "size": {
+    "width": 3,
+    "depth": 3,
+    "height": 0.15
+   },
+   "origin": "procedural",
+   "model": "models/pool_round.glb",
+   "moving": []
+  },
+  {
+   "id": "pool_lshaped",
+   "names": {
+    "en": "L-Shaped Pool",
+    "de": "L-förmiger Pool"
+   },
+   "category": "Pool & Spa",
+   "size": {
+    "width": 6,
+    "depth": 4,
+    "height": 0.15
+   },
+   "origin": "procedural",
+   "model": "models/pool_lshaped.glb",
+   "moving": []
+  },
+  {
+   "id": "pool_kidney",
+   "names": {
+    "en": "Kidney Pool",
+    "de": "Nierenförmiger Pool"
+   },
+   "category": "Pool & Spa",
+   "size": {
+    "width": 5,
+    "depth": 2.8,
+    "height": 0.15
+   },
+   "origin": "procedural",
+   "model": "models/pool_kidney.glb",
+   "moving": []
+  },
+  {
+   "id": "hot_tub",
+   "names": {
+    "en": "Hot Tub",
+    "de": "Whirlpool"
+   },
+   "category": "Pool & Spa",
+   "size": {
+    "width": 2,
+    "depth": 2,
+    "height": 0.8
+   },
+   "origin": "procedural",
+   "model": "models/hot_tub.glb",
+   "moving": []
+  },
+  {
+   "id": "pool_ladder",
+   "names": {
+    "en": "Pool Ladder",
+    "de": "Poolleiter"
+   },
+   "category": "Pool & Spa",
+   "size": {
+    "width": 0.5,
+    "depth": 0.3,
+    "height": 1
+   },
+   "origin": "procedural",
+   "model": "models/pool_ladder.glb",
+   "moving": []
+  },
+  {
+   "id": "diving_board",
+   "names": {
+    "en": "Diving Board",
+    "de": "Sprungbrett"
+   },
+   "category": "Pool & Spa",
+   "size": {
+    "width": 0.5,
+    "depth": 2,
+    "height": 0.8
+   },
+   "origin": "procedural",
+   "model": "models/diving_board.glb",
+   "moving": []
+  },
+  {
+   "id": "pool_lounge",
+   "names": {
+    "en": "Pool Lounger",
+    "de": "Poolliege"
+   },
+   "category": "Pool & Spa",
+   "size": {
+    "width": 0.7,
+    "depth": 1.9,
+    "height": 0.35
+   },
+   "origin": "procedural",
+   "model": "models/pool_lounge.glb",
+   "moving": []
+  },
+  {
+   "id": "car_sedan",
+   "names": {
+    "en": "Car (Sedan)",
+    "de": "Auto (Limousine)"
+   },
+   "category": "Garage",
+   "size": {
+    "width": 1.8,
+    "depth": 4.5,
+    "height": 1.5
+   },
+   "origin": "procedural",
+   "model": "models/car_sedan.glb",
+   "moving": []
+  },
+  {
+   "id": "car_suv",
+   "names": {
+    "en": "Car (SUV)",
+    "de": "Auto (SUV)"
+   },
+   "category": "Garage",
+   "size": {
+    "width": 1.9,
+    "depth": 4.8,
+    "height": 1.7
+   },
+   "origin": "procedural",
+   "model": "models/car_suv.glb",
+   "moving": []
+  },
+  {
+   "id": "garage_door_single",
+   "names": {
+    "en": "Garage Door (Single)",
+    "de": "Garagentor (einfach)"
+   },
+   "category": "Garage",
+   "size": {
+    "width": 2.8,
+    "depth": 0.1,
+    "height": 2.2
+   },
+   "origin": "procedural",
+   "model": "models/garage_door_single.glb",
+   "moving": []
+  },
+  {
+   "id": "garage_door_double",
+   "names": {
+    "en": "Garage Door (Double)",
+    "de": "Garagentor (doppelt)"
+   },
+   "category": "Garage",
+   "size": {
+    "width": 5,
+    "depth": 0.1,
+    "height": 2.2
+   },
+   "origin": "procedural",
+   "model": "models/garage_door_double.glb",
+   "moving": []
+  },
+  {
+   "id": "workbench",
+   "names": {
+    "en": "Workbench",
+    "de": "Werkbank"
+   },
+   "category": "Garage",
+   "size": {
+    "width": 1.8,
+    "depth": 0.6,
+    "height": 0.9
+   },
+   "origin": "procedural",
+   "model": "models/workbench.glb",
+   "moving": []
+  },
+  {
+   "id": "tool_cabinet",
+   "names": {
+    "en": "Tool Cabinet",
+    "de": "Werkzeugschrank"
+   },
+   "category": "Garage",
+   "size": {
+    "width": 0.7,
+    "depth": 0.45,
+    "height": 1.4
+   },
+   "origin": "procedural",
+   "model": "models/tool_cabinet.glb",
+   "moving": []
+  },
+  {
+   "id": "bike",
+   "names": {
+    "en": "Bicycle",
+    "de": "Fahrrad"
+   },
+   "category": "Garage",
+   "size": {
+    "width": 0.6,
+    "depth": 1.7,
+    "height": 1.1
+   },
+   "origin": "procedural",
+   "model": "models/bike.glb",
+   "moving": []
+  },
+  {
+   "id": "motorcycle",
+   "names": {
+    "en": "Motorcycle",
+    "de": "Motorrad"
+   },
+   "category": "Garage",
+   "size": {
+    "width": 0.8,
+    "depth": 2.1,
+    "height": 1.1
+   },
+   "origin": "procedural",
+   "model": "models/motorcycle.glb",
+   "moving": []
+  },
+  {
+   "id": "lawn_rect",
+   "names": {
+    "en": "Lawn (Rectangle)",
+    "de": "Rasen (rechteckig)"
+   },
+   "category": "Paths & Lawns",
+   "size": {
+    "width": 4,
+    "depth": 3,
+    "height": 0.03
+   },
+   "origin": "procedural",
+   "model": "models/lawn_rect.glb",
+   "moving": []
+  },
+  {
+   "id": "lawn_square",
+   "names": {
+    "en": "Lawn (Square)",
+    "de": "Rasen (quadratisch)"
+   },
+   "category": "Paths & Lawns",
+   "size": {
+    "width": 3,
+    "depth": 3,
+    "height": 0.03
+   },
+   "origin": "procedural",
+   "model": "models/lawn_square.glb",
+   "moving": []
+  },
+  {
+   "id": "lawn_large",
+   "names": {
+    "en": "Lawn (Large)",
+    "de": "Rasen (groß)"
+   },
+   "category": "Paths & Lawns",
+   "size": {
+    "width": 6,
+    "depth": 4,
+    "height": 0.03
+   },
+   "origin": "procedural",
+   "model": "models/lawn_large.glb",
+   "moving": []
+  },
+  {
+   "id": "path_straight",
+   "names": {
+    "en": "Path (Straight)",
+    "de": "Weg (gerade)"
+   },
+   "category": "Paths & Lawns",
+   "size": {
+    "width": 1,
+    "depth": 3,
+    "height": 0.03
+   },
+   "origin": "procedural",
+   "model": "models/path_straight.glb",
+   "moving": []
+  },
+  {
+   "id": "path_wide",
+   "names": {
+    "en": "Path (Wide)",
+    "de": "Weg (breit)"
+   },
+   "category": "Paths & Lawns",
+   "size": {
+    "width": 1.5,
+    "depth": 3,
+    "height": 0.03
+   },
+   "origin": "procedural",
+   "model": "models/path_wide.glb",
+   "moving": []
+  },
+  {
+   "id": "patio_stone",
+   "names": {
+    "en": "Stone Patio",
+    "de": "Steinterrasse"
+   },
+   "category": "Paths & Lawns",
+   "size": {
+    "width": 3,
+    "depth": 3,
+    "height": 0.05
+   },
+   "origin": "procedural",
+   "model": "models/patio_stone.glb",
+   "moving": []
+  },
+  {
+   "id": "gravel_area",
+   "names": {
+    "en": "Gravel Area",
+    "de": "Kiesfläche"
+   },
+   "category": "Paths & Lawns",
+   "size": {
+    "width": 2,
+    "depth": 2,
+    "height": 0.03
+   },
+   "origin": "procedural",
+   "model": "models/gravel_area.glb",
+   "moving": []
+  },
+  {
+   "id": "stepping_stones",
+   "names": {
+    "en": "Stepping Stones",
+    "de": "Trittsteine"
+   },
+   "category": "Paths & Lawns",
+   "size": {
+    "width": 0.6,
+    "depth": 3,
+    "height": 0.03
+   },
+   "origin": "procedural",
+   "model": "models/stepping_stones.glb",
+   "moving": []
+  },
+  {
+   "id": "driveway",
+   "names": {
+    "en": "Driveway",
+    "de": "Einfahrt"
+   },
+   "category": "Paths & Lawns",
+   "size": {
+    "width": 3,
+    "depth": 6,
+    "height": 0.03
+   },
+   "origin": "procedural",
+   "model": "models/driveway.glb",
+   "moving": []
+  },
+  {
+   "id": "sandbox",
+   "names": {
+    "en": "Sandbox",
+    "de": "Sandkasten"
+   },
+   "category": "Paths & Lawns",
+   "size": {
+    "width": 2,
+    "depth": 2,
+    "height": 0.2
+   },
+   "origin": "procedural",
+   "model": "models/sandbox.glb",
+   "moving": []
+  },
+  {
+   "id": "lamp_post",
+   "names": {
+    "en": "Lamp Post",
+    "de": "Laternenmast"
+   },
+   "category": "Outdoor Lighting",
+   "size": {
+    "width": 0.3,
+    "depth": 0.3,
+    "height": 3
+   },
+   "origin": "procedural",
+   "model": "models/lamp_post.glb",
+   "moving": []
+  },
+  {
+   "id": "lamp_post_double",
+   "names": {
+    "en": "Double Lamp Post",
+    "de": "Doppelter Laternenmast"
+   },
+   "category": "Outdoor Lighting",
+   "size": {
+    "width": 0.6,
+    "depth": 0.3,
+    "height": 3
+   },
+   "origin": "procedural",
+   "model": "models/lamp_post_double.glb",
+   "moving": []
+  },
+  {
+   "id": "bollard_light",
+   "names": {
+    "en": "Bollard Light",
+    "de": "Pollerleuchte"
+   },
+   "category": "Outdoor Lighting",
+   "size": {
+    "width": 0.15,
+    "depth": 0.15,
+    "height": 0.8
+   },
+   "origin": "procedural",
+   "model": "models/bollard_light.glb",
+   "moving": []
+  },
+  {
+   "id": "wall_sconce_outdoor",
+   "names": {
+    "en": "Wall Sconce",
+    "de": "Außenwandleuchte"
+   },
+   "category": "Outdoor Lighting",
+   "size": {
+    "width": 0.2,
+    "depth": 0.15,
+    "height": 0.3
+   },
+   "origin": "procedural",
+   "model": "models/wall_sconce_outdoor.glb",
+   "moving": []
+  },
+  {
+   "id": "spot_light_outdoor",
+   "names": {
+    "en": "Spot Light",
+    "de": "Strahler"
+   },
+   "category": "Outdoor Lighting",
+   "size": {
+    "width": 0.15,
+    "depth": 0.15,
+    "height": 0.25
+   },
+   "origin": "procedural",
+   "model": "models/spot_light_outdoor.glb",
+   "moving": []
+  },
+  {
+   "id": "string_lights",
+   "names": {
+    "en": "String Lights",
+    "de": "Lichterkette"
+   },
+   "category": "Outdoor Lighting",
+   "size": {
+    "width": 3,
+    "depth": 0.1,
+    "height": 2.5
+   },
+   "origin": "procedural",
+   "model": "models/string_lights.glb",
+   "moving": []
+  },
+  {
+   "id": "solar_path_light",
+   "names": {
+    "en": "Solar Path Light",
+    "de": "Solar-Wegeleuchte"
+   },
+   "category": "Outdoor Lighting",
+   "size": {
+    "width": 0.12,
+    "depth": 0.12,
+    "height": 0.4
+   },
+   "origin": "procedural",
+   "model": "models/solar_path_light.glb",
+   "moving": []
+  },
+  {
+   "id": "flood_light",
+   "names": {
+    "en": "Flood Light",
+    "de": "Flutlicht"
+   },
+   "category": "Outdoor Lighting",
+   "size": {
+    "width": 0.25,
+    "depth": 0.2,
+    "height": 0.3
+   },
+   "origin": "procedural",
+   "model": "models/flood_light.glb",
+   "moving": []
+  },
+  {
+   "id": "greenhouse",
+   "names": {
+    "en": "Greenhouse",
+    "de": "Gewächshaus"
+   },
+   "category": "Garden Structures",
+   "size": {
+    "width": 3,
+    "depth": 4,
+    "height": 2.5
+   },
+   "origin": "procedural",
+   "model": "models/greenhouse.glb",
+   "moving": []
+  },
+  {
+   "id": "greenhouse_small",
+   "names": {
+    "en": "Small Greenhouse",
+    "de": "Kleines Gewächshaus"
+   },
+   "category": "Garden Structures",
+   "size": {
+    "width": 2,
+    "depth": 2.5,
+    "height": 2
+   },
+   "origin": "procedural",
+   "model": "models/greenhouse_small.glb",
+   "moving": []
+  },
+  {
+   "id": "trellis",
+   "names": {
+    "en": "Trellis",
+    "de": "Rankgitter"
+   },
+   "category": "Garden Structures",
+   "size": {
+    "width": 1.5,
+    "depth": 0.1,
+    "height": 2
+   },
+   "origin": "procedural",
+   "model": "models/trellis.glb",
+   "moving": []
+  },
+  {
+   "id": "arbor",
+   "names": {
+    "en": "Garden Arbor",
+    "de": "Rosenbogen"
+   },
+   "category": "Garden Structures",
+   "size": {
+    "width": 1.5,
+    "depth": 0.6,
+    "height": 2.3
+   },
+   "origin": "procedural",
+   "model": "models/arbor.glb",
+   "moving": []
+  },
+  {
+   "id": "compost_bin",
+   "names": {
+    "en": "Compost Bin",
+    "de": "Komposter"
+   },
+   "category": "Garden Structures",
+   "size": {
+    "width": 0.8,
+    "depth": 0.8,
+    "height": 0.9
+   },
+   "origin": "procedural",
+   "model": "models/compost_bin.glb",
+   "moving": []
+  },
+  {
+   "id": "rain_barrel",
+   "names": {
+    "en": "Rain Barrel",
+    "de": "Regentonne"
+   },
+   "category": "Garden Structures",
+   "size": {
+    "width": 0.6,
+    "depth": 0.6,
+    "height": 0.9
+   },
+   "origin": "procedural",
+   "model": "models/rain_barrel.glb",
+   "moving": []
+  },
+  {
+   "id": "bird_bath",
+   "names": {
+    "en": "Bird Bath",
+    "de": "Vogeltränke"
+   },
+   "category": "Garden Structures",
+   "size": {
+    "width": 0.5,
+    "depth": 0.5,
+    "height": 0.8
+   },
+   "origin": "procedural",
+   "model": "models/bird_bath.glb",
+   "moving": []
+  },
+  {
+   "id": "fountain",
+   "names": {
+    "en": "Garden Fountain",
+    "de": "Gartenbrunnen"
+   },
+   "category": "Garden Structures",
+   "size": {
+    "width": 1.2,
+    "depth": 1.2,
+    "height": 1.5
+   },
+   "origin": "procedural",
+   "model": "models/fountain.glb",
+   "moving": []
+  },
+  {
+   "id": "statue",
+   "names": {
+    "en": "Garden Statue",
+    "de": "Gartenstatue"
+   },
+   "category": "Garden Structures",
+   "size": {
+    "width": 0.4,
+    "depth": 0.4,
+    "height": 1.2
+   },
+   "origin": "procedural",
+   "model": "models/statue.glb",
+   "moving": []
+  },
+  {
+   "id": "mailbox",
+   "names": {
+    "en": "Mailbox",
+    "de": "Briefkasten"
+   },
+   "category": "Garden Structures",
+   "size": {
+    "width": 0.3,
+    "depth": 0.2,
+    "height": 1.1
+   },
+   "origin": "procedural",
+   "model": "models/mailbox.glb",
+   "moving": []
+  },
+  {
+   "id": "sym_outlet",
+   "names": {
+    "en": "Power Outlet",
+    "de": "Steckdose"
+   },
+   "category": "Electrical",
+   "size": {
+    "width": 0.15,
+    "depth": 0.15,
+    "height": 0
+   },
+   "origin": "procedural",
+   "model": "models/sym_outlet.glb",
+   "moving": []
+  },
+  {
+   "id": "sym_switch",
+   "names": {
+    "en": "Light Switch",
+    "de": "Lichtschalter"
+   },
+   "category": "Electrical",
+   "size": {
+    "width": 0.15,
+    "depth": 0.15,
+    "height": 0
+   },
+   "origin": "procedural",
+   "model": "models/sym_switch.glb",
+   "moving": []
+  },
+  {
+   "id": "sym_ceiling_light",
+   "names": {
+    "en": "Ceiling Light",
+    "de": "Deckenleuchte"
+   },
+   "category": "Electrical",
+   "size": {
+    "width": 0.2,
+    "depth": 0.2,
+    "height": 0
+   },
+   "origin": "procedural",
+   "model": "models/sym_ceiling_light.glb",
+   "moving": []
+  },
+  {
+   "id": "sym_recessed_light",
+   "names": {
+    "en": "Recessed Light",
+    "de": "Einbauleuchte"
+   },
+   "category": "Electrical",
+   "size": {
+    "width": 0.15,
+    "depth": 0.15,
+    "height": 0
+   },
+   "origin": "procedural",
+   "model": "models/sym_recessed_light.glb",
+   "moving": []
+  },
+  {
+   "id": "sym_pendant",
+   "names": {
+    "en": "Pendant Light",
+    "de": "Pendelleuchte"
+   },
+   "category": "Electrical",
+   "size": {
+    "width": 0.18,
+    "depth": 0.18,
+    "height": 0
+   },
+   "origin": "procedural",
+   "model": "models/sym_pendant.glb",
+   "moving": []
+  },
+  {
+   "id": "sym_ceiling_fan",
+   "names": {
+    "en": "Ceiling Fan",
+    "de": "Deckenventilator"
+   },
+   "category": "Electrical",
+   "size": {
+    "width": 0.25,
+    "depth": 0.25,
+    "height": 0
+   },
+   "origin": "procedural",
+   "model": "models/sym_ceiling_fan.glb",
+   "moving": []
+  },
+  {
+   "id": "sym_junction",
+   "names": {
+    "en": "Junction Box",
+    "de": "Abzweigdose"
+   },
+   "category": "Electrical",
+   "size": {
+    "width": 0.12,
+    "depth": 0.12,
+    "height": 0
+   },
+   "origin": "procedural",
+   "model": "models/sym_junction.glb",
+   "moving": []
+  },
+  {
+   "id": "sym_smoke",
+   "names": {
+    "en": "Smoke Detector",
+    "de": "Rauchmelder"
+   },
+   "category": "Electrical",
+   "size": {
+    "width": 0.15,
+    "depth": 0.15,
+    "height": 0
+   },
+   "origin": "procedural",
+   "model": "models/sym_smoke.glb",
+   "moving": []
+  },
+  {
+   "id": "sym_water_supply",
+   "names": {
+    "en": "Water Supply",
+    "de": "Wasseranschluss"
+   },
+   "category": "Plumbing",
+   "size": {
+    "width": 0.15,
+    "depth": 0.15,
+    "height": 0
+   },
+   "origin": "procedural",
+   "model": "models/sym_water_supply.glb",
+   "moving": []
+  },
+  {
+   "id": "sym_drain",
+   "names": {
+    "en": "Drain Point",
+    "de": "Abfluss"
+   },
+   "category": "Plumbing",
+   "size": {
+    "width": 0.15,
+    "depth": 0.15,
+    "height": 0
+   },
+   "origin": "procedural",
+   "model": "models/sym_drain.glb",
+   "moving": []
+  },
+  {
+   "id": "sym_water_heater",
+   "names": {
+    "en": "Water Heater",
+    "de": "Warmwasserbereiter"
+   },
+   "category": "Plumbing",
+   "size": {
+    "width": 0.2,
+    "depth": 0.2,
+    "height": 0
+   },
+   "origin": "procedural",
+   "model": "models/sym_water_heater.glb",
+   "moving": []
+  },
+  {
+   "id": "sym_washer_hookup",
+   "names": {
+    "en": "Washer Hookup",
+    "de": "Waschmaschinenanschluss"
+   },
+   "category": "Plumbing",
+   "size": {
+    "width": 0.15,
+    "depth": 0.15,
+    "height": 0
+   },
+   "origin": "procedural",
+   "model": "models/sym_washer_hookup.glb",
+   "moving": []
+  },
+  {
+   "id": "sym_gas_line",
+   "names": {
+    "en": "Gas Line",
+    "de": "Gasleitung"
+   },
+   "category": "Plumbing",
+   "size": {
+    "width": 0.15,
+    "depth": 0.15,
+    "height": 0
+   },
+   "origin": "procedural",
+   "model": "models/sym_gas_line.glb",
+   "moving": []
+  }
+ ]
+}
