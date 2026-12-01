@@ -37,12 +37,32 @@ const MATERIAL_OPTIONS = {
 /** One model under construction. */
 export class Model {
   constructor() {
-    this.materials = new Map(); // name → { colour, metallic, roughness, emissive, parts: [] }
+    this.materials = new Map(); // name → { colour, metallic, roughness, emissive, alpha, positions, normals, indices }
+    /** Moving parts (doors, flaps): name → { pivot, materials }, see `part`. */
+    this.parts = new Map();
+    this.current = null;
   }
 
   material(name, colour, { metallic = 0, roughness = 1, emissive = null, alpha = 1 } = {}) {
     if (!this.materials.has(name)) this.materials.set(name, { colour, metallic, roughness, emissive, alpha, positions: [], normals: [], indices: [] });
     return name;
+  }
+
+  /**
+   * Builds a moving part: everything `build` adds goes into its own node `name`
+   * whose origin is `pivot` [x, y, z], the point it turns about (a hinge) or
+   * slides from. The model shows the part closed; elements.json says how it moves.
+   */
+  part(name, pivot, build) {
+    if (this.current) throw new Error("parts cannot be nested");
+    if (!this.parts.has(name)) this.parts.set(name, { pivot: [...pivot], materials: new Map() });
+    this.current = this.parts.get(name);
+    try {
+      build(this);
+    } finally {
+      this.current = null;
+    }
+    return this;
   }
 
   #mat(name) {
@@ -51,14 +71,23 @@ export class Model {
       if (!colour) throw new Error(`unknown material ${name}`);
       this.material(name, colour, MATERIAL_OPTIONS[name] ?? {});
     }
-    return this.materials.get(name);
+    if (!this.current) return this.materials.get(name);
+    const own = this.current.materials;
+    if (!own.has(name)) own.set(name, { positions: [], normals: [], indices: [] });
+    return own.get(name);
+  }
+
+  /** Every group of geometry: the fixed body (pivot 0) and each moving part. */
+  #groups() {
+    return [{ name: null, pivot: [0, 0, 0], materials: this.materials }, ...[...this.parts].map(([name, p]) => ({ name, ...p }))];
   }
 
   /** Adds flat-shaded quads/triangles; `faces` are lists of [x,y,z] corners, counter-clockwise seen from outside. */
   #faces(mat, faces, transform) {
     const m = this.#mat(mat);
+    const pivot = this.current?.pivot ?? [0, 0, 0];
     for (const face of faces) {
-      const pts = face.map(transform);
+      const pts = face.map(transform).map((p) => [p[0] - pivot[0], p[1] - pivot[1], p[2] - pivot[2]]);
       const n = normal(pts);
       const base = m.positions.length / 3;
       for (const p of pts) {
@@ -113,21 +142,28 @@ export class Model {
   fit({ width, height, depth }) {
     const min = [Infinity, Infinity, Infinity];
     const max = [-Infinity, -Infinity, -Infinity];
-    for (const m of this.materials.values()) {
-      for (let i = 0; i < m.positions.length; i++) {
-        min[i % 3] = Math.min(min[i % 3], m.positions[i]);
-        max[i % 3] = Math.max(max[i % 3], m.positions[i]);
+    for (const g of this.#groups()) {
+      for (const m of g.materials.values()) {
+        for (let i = 0; i < m.positions.length; i++) {
+          min[i % 3] = Math.min(min[i % 3], m.positions[i] + g.pivot[i % 3]);
+          max[i % 3] = Math.max(max[i % 3], m.positions[i] + g.pivot[i % 3]);
+        }
       }
     }
     const want = [width, height, depth];
     const s = want.map((w, i) => w / (max[i] - min[i]));
     const o = [(min[0] + max[0]) / 2, min[1], (min[2] + max[2]) / 2];
-    for (const m of this.materials.values()) {
-      for (let i = 0; i < m.positions.length; i++) m.positions[i] = (m.positions[i] - o[i % 3]) * s[i % 3];
-      for (let i = 0; i < m.normals.length; i += 3) {
-        const n = [m.normals[i] / s[0], m.normals[i + 1] / s[1], m.normals[i + 2] / s[2]];
-        const l = Math.hypot(...n) || 1;
-        for (let k = 0; k < 3; k++) m.normals[i + k] = n[k] / l;
+    // A part's pivot moves with the model; its points stay relative to the pivot.
+    for (const p of this.parts.values()) p.pivot = p.pivot.map((v, i) => (v - o[i]) * s[i]);
+    for (const g of this.#groups()) {
+      for (const m of g.materials.values()) {
+        const shift = g.name === null ? o : [0, 0, 0];
+        for (let i = 0; i < m.positions.length; i++) m.positions[i] = (m.positions[i] - shift[i % 3]) * s[i % 3];
+        for (let i = 0; i < m.normals.length; i += 3) {
+          const n = [m.normals[i] / s[0], m.normals[i + 1] / s[1], m.normals[i + 2] / s[2]];
+          const l = Math.hypot(...n) || 1;
+          for (let k = 0; k < 3; k++) m.normals[i + k] = n[k] / l;
+        }
       }
     }
     return this;
@@ -135,7 +171,9 @@ export class Model {
 
   /** Writes the model as GLB bytes. */
   toGlb(name) {
-    const mats = [...this.materials.entries()].filter(([, m]) => m.indices.length);
+    const used = (name) => this.#groups().some((g) => g.materials.get(name)?.indices.length);
+    const mats = [...this.materials.entries()].filter(([key]) => used(key));
+    const matIndex = new Map(mats.map(([key], i) => [key, i]));
     const chunks = [];
     const bufferViews = [];
     const accessors = [];
@@ -150,7 +188,7 @@ export class Model {
       offset += padded;
       return bufferViews.length - 1;
     };
-    const primitives = mats.map(([, m], index) => {
+    const primitivesOf = (group) => [...group.materials.entries()].filter(([, m]) => m.indices.length).map(([key, m]) => {
       const pos = new Float32Array(m.positions.map((v) => Math.round(v * 1e5) / 1e5));
       const min = [Infinity, Infinity, Infinity];
       const max = [-Infinity, -Infinity, -Infinity];
@@ -164,14 +202,21 @@ export class Model {
       const n = accessors.length - 1;
       const idx = pos.length / 3 > 65535 ? new Uint32Array(m.indices) : new Uint16Array(m.indices);
       accessors.push({ bufferView: add(idx, 34963), componentType: idx instanceof Uint32Array ? 5125 : 5123, count: idx.length, type: "SCALAR" });
-      return { attributes: { POSITION: p, NORMAL: n }, indices: accessors.length - 1, material: index };
+      return { attributes: { POSITION: p, NORMAL: n }, indices: accessors.length - 1, material: matIndex.get(key) };
+    });
+    const round = (v) => Math.round(v * 1e5) / 1e5;
+    const meshes = [{ name, primitives: primitivesOf(this.#groups()[0]) }];
+    // Moving parts are child nodes with their pivot as origin, so a viewer turns them in place.
+    const children = [...this.parts].map(([partName, p]) => {
+      meshes.push({ name: partName, primitives: primitivesOf({ materials: p.materials }) });
+      return { name: partName, mesh: meshes.length - 1, translation: p.pivot.map(round) };
     });
     const json = {
       asset: { version: "2.0", generator: "domusvox-registry tools/models" },
       scene: 0,
       scenes: [{ nodes: [0] }],
-      nodes: [{ name, mesh: 0 }],
-      meshes: [{ name, primitives }],
+      nodes: [{ name, mesh: 0, ...(children.length ? { children: children.map((_, i) => i + 1) } : {}) }, ...children],
+      meshes,
       materials: mats.map(([key, m]) => ({
         name: key,
         pbrMetallicRoughness: { baseColorFactor: [...m.colour, m.alpha], metallicFactor: m.metallic, roughnessFactor: m.roughness },
@@ -187,7 +232,7 @@ export class Model {
 
   get triangles() {
     let t = 0;
-    for (const m of this.materials.values()) t += m.indices.length / 3;
+    for (const g of this.#groups()) for (const m of g.materials.values()) t += m.indices.length / 3;
     return t;
   }
 }

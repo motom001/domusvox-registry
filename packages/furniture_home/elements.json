@@ -63,6 +63,28 @@
           3
         ]
       },
+      "moving": [
+        {
+          "node": "door",
+          "names": {
+            "en": "Glass door",
+            "de": "Glastür"
+          },
+          "motion": "swing",
+          "axis": "y",
+          "open": -100
+        },
+        {
+          "node": "ash_drawer",
+          "names": {
+            "en": "Ash drawer",
+            "de": "Aschekasten"
+          },
+          "motion": "slide",
+          "axis": "z",
+          "open": 0.25
+        }
+      ],
       "placement": {
         "rule": "at-wall"
       },
@@ -116,6 +138,28 @@
           2.6
         ]
       },
+      "moving": [
+        {
+          "node": "door_1",
+          "names": {
+            "en": "Left door",
+            "de": "Linke Tür"
+          },
+          "motion": "swing",
+          "axis": "y",
+          "open": -100
+        },
+        {
+          "node": "door_2",
+          "names": {
+            "en": "Right door",
+            "de": "Rechte Tür"
+          },
+          "motion": "swing",
+          "axis": "y",
+          "open": 100
+        }
+      ],
       "placement": {
         "rule": "at-wall"
       },
@@ -363,6 +407,28 @@
           2.6
         ]
       },
+      "moving": [
+        {
+          "node": "panel_right",
+          "names": {
+            "en": "Front panel",
+            "de": "Vordere Tür"
+          },
+          "motion": "slide",
+          "axis": "x",
+          "open": -0.7
+        },
+        {
+          "node": "panel_left",
+          "names": {
+            "en": "Back panel",
+            "de": "Hintere Tür"
+          },
+          "motion": "slide",
+          "axis": "x",
+          "open": 0.7
+        }
+      ],
       "placement": {
         "rule": "at-wall"
       },
@@ -590,6 +656,38 @@
           0.75
         ]
       },
+      "moving": [
+        {
+          "node": "drawer_1",
+          "names": {
+            "en": "Drawer 1 from the top",
+            "de": "Schublade 1 von oben"
+          },
+          "motion": "slide",
+          "axis": "z",
+          "open": 0.35
+        },
+        {
+          "node": "drawer_2",
+          "names": {
+            "en": "Drawer 2 from the top",
+            "de": "Schublade 2 von oben"
+          },
+          "motion": "slide",
+          "axis": "z",
+          "open": 0.35
+        },
+        {
+          "node": "drawer_3",
+          "names": {
+            "en": "Drawer 3 from the top",
+            "de": "Schublade 3 von oben"
+          },
+          "motion": "slide",
+          "axis": "z",
+          "open": 0.35
+        }
+      ],
       "placement": {
         "rule": "under",
         "categories": [
@@ -795,6 +893,28 @@
           2.2
         ]
       },
+      "moving": [
+        {
+          "node": "door_1",
+          "names": {
+            "en": "Left door",
+            "de": "Linke Tür"
+          },
+          "motion": "swing",
+          "axis": "y",
+          "open": -100
+        },
+        {
+          "node": "door_2",
+          "names": {
+            "en": "Right door",
+            "de": "Rechte Tür"
+          },
+          "motion": "swing",
+          "axis": "y",
+          "open": 100
+        }
+      ],
       "placement": {
         "rule": "at-wall"
       },
@@ -1000,6 +1120,48 @@
           1.1
         ]
       },
+      "moving": [
+        {
+          "node": "door_1",
+          "names": {
+            "en": "Door 1",
+            "de": "Tür 1"
+          },
+          "motion": "swing",
+          "axis": "y",
+          "open": -100
+        },
+        {
+          "node": "door_2",
+          "names": {
+            "en": "Door 2",
+            "de": "Tür 2"
+          },
+          "motion": "swing",
+          "axis": "y",
+          "open": 100
+        },
+        {
+          "node": "door_3",
+          "names": {
+            "en": "Door 3",
+            "de": "Tür 3"
+          },
+          "motion": "swing",
+          "axis": "y",
+          "open": -100
+        },
+        {
+          "node": "door_4",
+          "names": {
+            "en": "Door 4",
+            "de": "Tür 4"
+          },
+          "motion": "swing",
+          "axis": "y",
+          "open": 100
+        }
+      ],
       "placement": {
         "rule": "at-wall"
       },
@@ -1210,6 +1372,28 @@
           1.2
         ]
       },
+      "moving": [
+        {
+          "node": "door_1",
+          "names": {
+            "en": "Left door",
+            "de": "Linke Tür"
+          },
+          "motion": "swing",
+          "axis": "y",
+          "open": -100
+        },
+        {
+          "node": "door_2",
+          "names": {
+            "en": "Right door",
+            "de": "Rechte Tür"
+          },
+          "motion": "swing",
+          "axis": "y",
+          "open": 100
+        }
+      ],
       "placement": {
         "rule": "at-wall"
       },
@@ -1433,6 +1617,28 @@
           0.9
         ]
       },
+      "moving": [
+        {
+          "node": "door_1",
+          "names": {
+            "en": "Left door",
+            "de": "Linke Tür"
+          },
+          "motion": "swing",
+          "axis": "y",
+          "open": -100
+        },
+        {
+          "node": "door_2",
+          "names": {
+            "en": "Right door",
+            "de": "Rechte Tür"
+          },
+          "motion": "swing",
+          "axis": "y",
+          "open": 100
+        }
+      ],
       "placement": {
         "rule": "at-wall"
       },

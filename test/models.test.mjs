@@ -30,11 +30,15 @@ function bounds(buffer) {
   const json = JSON.parse(buffer.subarray(20, 20 + buffer.readUInt32LE(12)).toString("utf8"));
   const min = [Infinity, Infinity, Infinity];
   const max = [-Infinity, -Infinity, -Infinity];
-  for (const p of json.meshes.flatMap((m) => m.primitives)) {
-    const a = json.accessors[p.attributes.POSITION];
-    for (let i = 0; i < 3; i++) {
-      min[i] = Math.min(min[i], a.min[i]);
-      max[i] = Math.max(max[i], a.max[i]);
+  // Moving parts are child nodes moved to their hinge; they rest closed (no rotation).
+  for (const node of json.nodes) {
+    const t = node.translation ?? [0, 0, 0];
+    for (const p of node.mesh === undefined ? [] : json.meshes[node.mesh].primitives) {
+      const a = json.accessors[p.attributes.POSITION];
+      for (let i = 0; i < 3; i++) {
+        min[i] = Math.min(min[i], a.min[i] + t[i]);
+        max[i] = Math.max(max[i], a.max[i] + t[i]);
+      }
     }
   }
   return { min, max };

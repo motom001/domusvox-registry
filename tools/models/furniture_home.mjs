@@ -27,25 +27,49 @@ function doors(m, { w, h, z, y0, count, kind = "closed", handle = "vertical" }) 
   const dw = (w - 0.01) / count;
   for (let i = 0; i < count; i++) {
     const x = -w / 2 + 0.005 + dw * (i + 0.5);
-    const full = kind === "mirror" || kind === "glass";
-    const top = kind === "mirror_top" || kind === "glass_top";
-    const pane = kind.startsWith("mirror") ? "mirror" : "glass";
-    if (kind === "closed") m.box("front", { x, y: y0, z: z + 0.01, w: dw - gap, h: h - 0.004, d: 0.02 });
-    else {
-      const split = top ? h * 0.42 : 0.06; // height of the closed lower part
-      const f = 0.05; // frame width
-      m.box("front", { x, y: y0, z: z + 0.01, w: dw - gap, h: split, d: 0.02 });
-      m.box("front", { x, y: y0 + h - 0.004 - f, z: z + 0.01, w: dw - gap, h: f, d: 0.02 });
-      for (const s of [-1, 1]) m.box("front", { x: x + s * (dw / 2 - gap / 2 - f / 2), y: y0 + split, z: z + 0.01, w: f, h: h - split - f - 0.004, d: 0.02 });
-      m.box(pane, { x, y: y0 + split, z: z + (pane === "glass" ? 0.012 : 0.016), w: dw - gap - 2 * f + 0.004, h: h - split - f - 0.004, d: 0.006 });
-      if (!full && !top) throw new Error(`unknown front ${kind}`);
-    }
-    const right = i % 2 === 0; // handle on the side that meets the neighbour
-    const hx = x + (right ? 1 : -1) * (dw / 2 - 0.05);
-    if (handle === "vertical") m.box("metal", { x: hx, y: y0 + Math.min(h * 0.45, 0.9), z: z + 0.035, w: 0.015, h: 0.2, d: 0.02 });
-    else if (handle === "top") m.box("metal", { x, y: y0 + h - 0.06, z: z + 0.035, w: Math.min(0.16, dw * 0.5), h: 0.015, d: 0.02 });
-    else if (handle === "bottom") m.box("metal", { x, y: y0 + 0.04, z: z + 0.035, w: Math.min(0.16, dw * 0.5), h: 0.015, d: 0.02 });
+    // Each door is a moving part hinged at its outer edge (see hingedDoors).
+    const hingeX = i % 2 === 0 ? x - dw / 2 : x + dw / 2;
+    m.part(`door_${i + 1}`, [hingeX, y0, z], () => door(m, { x, dw, gap, h, z, y0, i, kind, handle }));
   }
+}
+
+function door(m, { x, dw, gap, h, z, y0, i, kind, handle }) {
+  const full = kind === "mirror" || kind === "glass";
+  const top = kind === "mirror_top" || kind === "glass_top";
+  const pane = kind.startsWith("mirror") ? "mirror" : "glass";
+  if (kind === "closed") m.box("front", { x, y: y0, z: z + 0.01, w: dw - gap, h: h - 0.004, d: 0.02 });
+  else {
+    const split = top ? h * 0.42 : 0.06; // height of the closed lower part
+    const f = 0.05; // frame width
+    m.box("front", { x, y: y0, z: z + 0.01, w: dw - gap, h: split, d: 0.02 });
+    m.box("front", { x, y: y0 + h - 0.004 - f, z: z + 0.01, w: dw - gap, h: f, d: 0.02 });
+    for (const s of [-1, 1]) m.box("front", { x: x + s * (dw / 2 - gap / 2 - f / 2), y: y0 + split, z: z + 0.01, w: f, h: h - split - f - 0.004, d: 0.02 });
+    m.box(pane, { x, y: y0 + split, z: z + (pane === "glass" ? 0.012 : 0.016), w: dw - gap - 2 * f + 0.004, h: h - split - f - 0.004, d: 0.006 });
+    if (!full && !top) throw new Error(`unknown front ${kind}`);
+  }
+  const right = i % 2 === 0; // handle on the side that meets the neighbour
+  const hx = x + (right ? 1 : -1) * (dw / 2 - 0.05);
+  if (handle === "vertical") m.box("metal", { x: hx, y: y0 + Math.min(h * 0.45, 0.9), z: z + 0.035, w: 0.015, h: 0.2, d: 0.02 });
+  else if (handle === "top") m.box("metal", { x, y: y0 + h - 0.06, z: z + 0.035, w: Math.min(0.16, dw * 0.5), h: 0.015, d: 0.02 });
+  else if (handle === "bottom") m.box("metal", { x, y: y0 + 0.04, z: z + 0.035, w: Math.min(0.16, dw * 0.5), h: 0.015, d: 0.02 });
+}
+
+/**
+ * How the doors built by `doors` move: odd doors are hinged on the left and
+ * swing out to the front (a turn about Y by a negative angle), even doors on the right.
+ */
+function hingedDoors(count) {
+  return Array.from({ length: count }, (_, i) => ({
+    node: `door_${i + 1}`,
+    names: count === 1
+      ? { en: "Door", de: "Tür" }
+      : count === 2
+        ? { en: i === 0 ? "Left door" : "Right door", de: i === 0 ? "Linke Tür" : "Rechte Tür" }
+        : { en: `Door ${i + 1}`, de: `Tür ${i + 1}` },
+    motion: "swing",
+    axis: "y",
+    open: i % 2 === 0 ? -100 : 100,
+  }));
 }
 
 /** Shelves behind glass, so a glass front shows something. */
@@ -81,8 +105,11 @@ function mirrorCabinet({ w, h, d }) {
   const dw = (w - 0.01) / n;
   for (let i = 0; i < n; i++) {
     const x = -w / 2 + 0.005 + dw * (i + 0.5);
-    m.box("front", { x, y: 0.002, z: d / 2 + 0.01, w: dw - 0.004, h: h - 0.004, d: 0.02 });
-    m.box("mirror", { x, y: 0.012, z: d / 2 + 0.021, w: dw - 0.024, h: h - 0.024, d: 0.003 });
+    const hingeX = i % 2 === 0 ? x - dw / 2 : x + dw / 2;
+    m.part(`door_${i + 1}`, [hingeX, 0.002, d / 2], () => {
+      m.box("front", { x, y: 0.002, z: d / 2 + 0.01, w: dw - 0.004, h: h - 0.004, d: 0.02 });
+      m.box("mirror", { x, y: 0.012, z: d / 2 + 0.021, w: dw - 0.024, h: h - 0.024, d: 0.003 });
+    });
   }
   m.box("lamp", { y: h, z: d / 2 - 0.03, w: w * 0.8, h: 0.03, d: 0.05 }); // light on top
   return m;
@@ -99,12 +126,17 @@ function slidingWardrobeModel({ w, h, d }, mirrors) {
   m.box("body", { y: h - 0.06, w, h: 0.06, d: 0.08, z: d / 2 - 0.04 }); // top rail
   const pw = w / 2 + 0.02;
   const z = d / 2 - 0.08;
-  m.box("front", { x: -w / 4 + 0.01, y: 0.09, z: z + 0.015, w: pw, h: h - 0.16, d: 0.02 });
-  m.box("front", { x: w / 4 - 0.01, y: 0.09, z: z + 0.045, w: pw, h: h - 0.16, d: 0.02 });
-  if (mirrors >= 1) m.box("mirror", { x: w / 4 - 0.01, y: 0.15, z: z + 0.056, w: pw - 0.08, h: h - 0.28, d: 0.004 });
-  if (mirrors >= 2) m.box("mirror", { x: -w / 4 + 0.01, y: 0.15, z: z + 0.026, w: pw - 0.08, h: h - 0.28, d: 0.004 });
-  m.box("metal", { x: -w / 2 + 0.05, y: 0.9, z: z + 0.027, w: 0.015, h: 0.3, d: 0.004 });
-  m.box("metal", { x: w / 2 - 0.05, y: 0.9, z: z + 0.059, w: 0.015, h: 0.3, d: 0.004 });
+  // The two panels slide past each other: the back one to the right, the front one to the left.
+  m.part("panel_left", [-w / 4 + 0.01, 0.09, z], () => {
+    m.box("front", { x: -w / 4 + 0.01, y: 0.09, z: z + 0.015, w: pw, h: h - 0.16, d: 0.02 });
+    if (mirrors >= 2) m.box("mirror", { x: -w / 4 + 0.01, y: 0.15, z: z + 0.026, w: pw - 0.08, h: h - 0.28, d: 0.004 });
+    m.box("metal", { x: -w / 2 + 0.05, y: 0.9, z: z + 0.027, w: 0.015, h: 0.3, d: 0.004 });
+  });
+  m.part("panel_right", [w / 4 - 0.01, 0.09, z], () => {
+    m.box("front", { x: w / 4 - 0.01, y: 0.09, z: z + 0.045, w: pw, h: h - 0.16, d: 0.02 });
+    if (mirrors >= 1) m.box("mirror", { x: w / 4 - 0.01, y: 0.15, z: z + 0.056, w: pw - 0.08, h: h - 0.28, d: 0.004 });
+    m.box("metal", { x: w / 2 - 0.05, y: 0.9, z: z + 0.059, w: 0.015, h: 0.3, d: 0.004 });
+  });
   return m;
 }
 
@@ -118,11 +150,13 @@ function pedestal({ w, h, d }) {
   }
   const fronts = [0.12, (h - castor - 0.12) / 2, (h - castor - 0.12) / 2];
   let y = castor;
-  for (const fh of fronts.reverse()) {
-    m.box("front", { y: y + 0.002, z: d / 2 + 0.01, w: w - 0.006, h: fh - 0.004, d: 0.02 });
-    m.box("metal", { y: y + fh - 0.05, z: d / 2 + 0.03, w: w * 0.45, h: 0.015, d: 0.02 });
+  fronts.reverse().forEach((fh, i) => {
+    m.part(`drawer_${3 - i}`, [0, y, d / 2], () => {
+      m.box("front", { y: y + 0.002, z: d / 2 + 0.01, w: w - 0.006, h: fh - 0.004, d: 0.02 });
+      m.box("metal", { y: y + fh - 0.05, z: d / 2 + 0.03, w: w * 0.45, h: 0.015, d: 0.02 });
+    });
     y += fh;
-  }
+  });
   return m;
 }
 
@@ -209,12 +243,17 @@ function woodStove({ w, h, d }) {
   for (const [y, z] of [[0.065, fz - 0.12], [0.065, fz - 0.22], [0.13, fz - 0.17]]) {
     m.cylinder("log", { x: -(inner - 0.08) / 2, y, z, r: 0.035, h: inner - 0.08, segments: 8, axis: "x" });
   }
-  m.box("dark", { y: 0.29, z: fz + 0.006, w: inner - 0.04, h: 0.13, d: 0.012 }); // ash drawer
-  m.box("metal", { y: 0.35, z: fz + 0.016, w: 0.08, h: 0.012, d: 0.012 });
-  m.box("dark", { y: 0.46, z: fz + 0.006, w: inner - 0.02, h: 0.52, d: 0.012 }); // door
-  m.box("pane", { y: 0.5, z: fz + 0.013, w: inner - 0.1, h: 0.42, d: 0.006 });
-  m.box("fire", { y: 0.52, z: fz + 0.017, w: inner - 0.2, h: 0.1, d: 0.004 });
-  m.box("metal", { x: inner / 2 - 0.035, y: 0.62, z: fz + 0.03, w: 0.015, h: 0.14, d: 0.02 }); // handle
+  m.part("ash_drawer", [0, 0.29, fz], () => {
+    m.box("dark", { y: 0.29, z: fz + 0.006, w: inner - 0.04, h: 0.13, d: 0.012 });
+    m.box("metal", { y: 0.35, z: fz + 0.016, w: 0.08, h: 0.012, d: 0.012 });
+  });
+  m.box("fire", { y: 0.52, z: fz + 0.002, w: inner - 0.2, h: 0.1, d: 0.004 }); // the fire stays when the door opens
+  // The glass door is hinged on the left and opens to the front.
+  m.part("door", [-(inner - 0.02) / 2, 0.46, fz], () => {
+    m.box("dark", { y: 0.46, z: fz + 0.006, w: inner - 0.02, h: 0.52, d: 0.012 });
+    m.box("pane", { y: 0.5, z: fz + 0.013, w: inner - 0.1, h: 0.42, d: 0.006 });
+    m.box("metal", { x: inner / 2 - 0.035, y: 0.62, z: fz + 0.03, w: 0.015, h: 0.14, d: 0.02 }); // handle
+  });
   m.box("metal", { y: 1.03, z: fz + 0.006, w: 0.06, h: 0.012, d: 0.012 }); // air slider
   // flue: straight up from the top, then back into the wall
   const r = 0.075;
@@ -259,7 +298,7 @@ export const manifest = {
   id: "furniture_home",
   publisher: "domusvox",
   kind: "furniture",
-  version: "2.1.0",
+  version: "2.2.0",
   name: { en: "Furniture for the home", de: "Möbel fürs Zuhause" },
   description: {
     en: "Rocking chair, wood stove, modular wardrobes and cabinets with closed, mirror or glass fronts in colours of your choice, a bathroom mirror cabinet, and office furniture.",
@@ -308,6 +347,10 @@ export const elements = [
     },
     size: { width: 0.55, depth: 0.6, height: 2.2 },
     resize: { width: [0.45, 1.0], height: [1.4, 3.0] },
+    moving: [
+      { node: "door", names: { en: "Glass door", de: "Glastür" }, motion: "swing", axis: "y", open: -100 },
+      { node: "ash_drawer", names: { en: "Ash drawer", de: "Aschekasten" }, motion: "slide", axis: "z", open: 0.25 },
+    ],
     placement: { rule: "at-wall" },
     clearance: [{ side: "front", depth: 0.8 }, { side: "left", depth: 0.2 }, { side: "right", depth: 0.2 }],
     scanCategories: ["fireplace"],
@@ -327,6 +370,7 @@ export const elements = [
     },
     size: { width: 1.0, depth: 0.58, height: 2.36 },
     resize: { width: [0.5, 3.0], depth: [0.35, 0.7], height: [1.0, 2.6] },
+    moving: hingedDoors(2),
     placement: { rule: "at-wall" },
     clearance: [{ side: "front", depth: 0.6 }],
     scanCategories: ["storage"],
@@ -344,6 +388,10 @@ export const elements = [
     },
     size: { width: 1.5, depth: 0.66, height: 2.36 },
     resize: { width: [1.0, 3.5], height: [1.8, 2.6] },
+    moving: [
+      { node: "panel_right", names: { en: "Front panel", de: "Vordere Tür" }, motion: "slide", axis: "x", open: -0.7 },
+      { node: "panel_left", names: { en: "Back panel", de: "Hintere Tür" }, motion: "slide", axis: "x", open: 0.7 },
+    ],
     placement: { rule: "at-wall" },
     clearance: [{ side: "front", depth: 0.4 }],
     scanCategories: ["storage"],
@@ -367,6 +415,13 @@ export const elements = [
     spoken: { en: "Drawer pedestal on castors with three drawers, fits under a desk", de: "Rollcontainer mit drei Schubladen, passt unter den Schreibtisch" },
     size: { width: 0.43, depth: 0.58, height: 0.6 },
     resize: { height: [0.5, 0.75] },
+    moving: [1, 2, 3].map((n) => ({
+      node: `drawer_${n}`,
+      names: { en: `Drawer ${n} from the top`, de: `Schublade ${n} von oben` },
+      motion: "slide",
+      axis: "z",
+      open: 0.35,
+    })),
     placement: { rule: "under", categories: ["table"] },
     clearance: [{ side: "front", depth: 0.5 }],
     colours: colours(),
@@ -383,6 +438,7 @@ export const elements = [
     },
     size: { width: 0.8, depth: 0.42, height: 1.5 },
     resize: { width: [0.4, 1.2], height: [0.75, 2.2] },
+    moving: hingedDoors(2),
     placement: { rule: "at-wall" },
     clearance: [{ side: "front", depth: 0.6 }],
     scanCategories: ["storage"],
@@ -397,6 +453,7 @@ export const elements = [
     spoken: { en: "Low sideboard with four doors, 1.6 metres wide", de: "Niedriges Sideboard mit vier Türen, 1,6 Meter breit" },
     size: { width: 1.6, depth: 0.45, height: 0.75 },
     resize: { width: [0.8, 2.4], height: [0.4, 1.1] },
+    moving: hingedDoors(4),
     placement: { rule: "at-wall" },
     clearance: [{ side: "front", depth: 0.5 }],
     scanCategories: ["storage"],
@@ -414,6 +471,7 @@ export const elements = [
     },
     size: { width: 0.8, depth: 0.35, height: 0.6, elevation: 1.4 },
     resize: { width: [0.3, 2.4], depth: [0.2, 0.6], height: [0.3, 1.2] },
+    moving: hingedDoors(2),
     placement: { rule: "at-wall" },
     variants: [
       { key: "closed", names: { en: "Closed doors", de: "Geschlossene Türen" }, build: wallCabinet("closed") },
@@ -433,6 +491,7 @@ export const elements = [
     },
     size: { width: 0.8, depth: 0.16, height: 0.7, elevation: 1.2 },
     resize: { width: [0.4, 1.6], height: [0.5, 0.9] },
+    moving: hingedDoors(2),
     placement: { rule: "at-wall" },
     colours: colours(),
     build: mirrorCabinet,

@@ -117,6 +117,22 @@ test("a detailed model needs a light one and lives under models/detailed/", asyn
   assert.match(text, /door\.glb is missing/);
 });
 
+test("moving parts must be nodes of the model (#213)", async () => {
+  const dir = join(mkdtempSync(join(tmpdir(), "dvreg-")), "furniture_home");
+  cpSync(join(root, "packages/furniture_home"), dir, { recursive: true });
+  const elements = JSON.parse(readFileSync(join(dir, "elements.json"), "utf8"));
+  const stove = elements.elements.find((e) => e.key === "wood_stove");
+  assert.ok((await checkPackage(dir)).errors.length === 0);
+  stove.moving[0].node = "lid";
+  stove.moving.push({ ...stove.moving[1] });
+  stove.moving.push({ node: "ash_drawer", names: { en: "x", de: "x" }, motion: "lift", axis: "y", open: 9 });
+  writeFileSync(join(dir, "elements.json"), JSON.stringify(elements));
+  const text = (await checkPackage(dir)).errors.join("\n");
+  assert.match(text, /moving part "lid" is not a node in models\/wood-stove\.glb/);
+  assert.match(text, /each motion once/);
+  assert.match(text, /slides 9 m; at most 5 m/);
+});
+
 test("archives are the same for the same files", () => {
   const a = packArchive(join(root, "packages/basis"), "basis");
   const b = packArchive(fixture(), "basis");
