@@ -1,5 +1,5 @@
 // The furniture_home package: pieces people miss in a plain home plan.
-// Models are built here (CC0) or taken from the Kenney Furniture Kit (CC0).
+// Models are built here from boxes and cylinders (CC0).
 import { Model } from "./glb.mjs";
 
 const svg = (title, body) =>
@@ -142,19 +142,6 @@ function sideboard({ w, h, d }) {
   return m;
 }
 
-function desk({ w, h, d }) {
-  const m = new Model();
-  const top = 0.025;
-  m.box("front", { y: h - top, w, h: top, d });
-  for (const x of [-1, 1]) {
-    m.box("grey", { x: x * (w / 2 - 0.08), y: 0, w: 0.06, h: 0.03, d: d - 0.1 }); // foot
-    m.box("grey", { x: x * (w / 2 - 0.08), y: 0.03, w: 0.06, h: h - top - 0.03, d: 0.06, z: 0 });
-    m.box("grey", { x: x * (w / 2 - 0.08), y: h - top - 0.04, w: 0.05, h: 0.04, d: d - 0.1 }); // bracket
-  }
-  m.box("grey", { y: h - top - 0.04, w: w - 0.2, h: 0.04, d: 0.03, z: -d / 2 + 0.1 }); // frame
-  return m;
-}
-
 // ---- seating ---------------------------------------------------------------
 
 function rockingChair({ w, h, d }) {
@@ -263,16 +250,15 @@ export const manifest = {
   id: "furniture_home",
   publisher: "domusvox",
   kind: "furniture",
-  version: "1.0.0",
+  version: "2.0.0",
   name: { en: "Furniture for the home", de: "Möbel fürs Zuhause" },
   description: {
-    en: "Corner sofa, rocking chair, bar stool, wood stove, modular wardrobes and cabinets with closed, mirror or glass fronts in colours of your choice, a bathroom mirror cabinet, and office furniture.",
-    de: "Ecksofa, Schaukelstuhl, Barhocker, Kaminofen, Systemschränke und Hängeschränke mit geschlossenen, Spiegel- oder Glasfronten in wählbaren Farben, Spiegelschrank fürs Bad und Büromöbel.",
+    en: "Rocking chair, wood stove, modular wardrobes and cabinets with closed, mirror or glass fronts in colours of your choice, a bathroom mirror cabinet, and office furniture.",
+    de: "Schaukelstuhl, Kaminofen, Systemschränke und Hängeschränke mit geschlossenen, Spiegel- oder Glasfronten in wählbaren Farben, Spiegelschrank fürs Bad und Büromöbel.",
   },
   licence: "CC0-1.0",
   authors: [
     { name: "DomusVox contributors", url: "https://github.com/motom001/domusvox" },
-    { name: "Kenney", url: "https://kenney.nl/assets/furniture-kit" },
   ],
   source: "https://github.com/motom001/domusvox-registry/tree/main/tools/models",
   domusvox: ">=0.4.0",
@@ -284,38 +270,8 @@ export const manifest = {
 };
 
 export const elements = [
-  {
-    key: "corner_sofa_left",
-    category: "seating",
-    names: { en: "Corner sofa, corner on the left", de: "Ecksofa, Ecke links" },
-    spoken: {
-      en: "L-shaped corner sofa, 2.6 by 1.8 metres, the short side on the left as you face it",
-      de: "Ecksofa in L-Form, 2,6 mal 1,8 Meter, die kurze Seite links, wenn man davor steht",
-    },
-    size: { width: 2.6, depth: 1.8, height: 0.85 },
-    resize: { width: [1.8, 3.6], depth: [1.4, 2.8] },
-    placement: { rule: "free" },
-    clearance: [{ side: "front", depth: 0.5 }],
-    scanCategories: ["sofa"],
-    kenney: { file: "loungeSofaCorner.glb", mirror: true },
-    symbol: svg("Corner sofa, corner on the left", `${rect(2, 2, 96, 96)}\n<path d="M2 30 H98 M30 30 V98"/>`),
-  },
-  {
-    key: "corner_sofa_right",
-    category: "seating",
-    names: { en: "Corner sofa, corner on the right", de: "Ecksofa, Ecke rechts" },
-    spoken: {
-      en: "L-shaped corner sofa, 2.6 by 1.8 metres, the short side on the right as you face it",
-      de: "Ecksofa in L-Form, 2,6 mal 1,8 Meter, die kurze Seite rechts, wenn man davor steht",
-    },
-    size: { width: 2.6, depth: 1.8, height: 0.85 },
-    resize: { width: [1.8, 3.6], depth: [1.4, 2.8] },
-    placement: { rule: "free" },
-    clearance: [{ side: "front", depth: 0.5 }],
-    scanCategories: ["sofa"],
-    kenney: { file: "loungeSofaCorner.glb" },
-    symbol: svg("Corner sofa, corner on the right", `${rect(2, 2, 96, 96)}\n<path d="M2 30 H98 M70 30 V98"/>`),
-  },
+
+
   {
     key: "rocking_chair",
     category: "seating",
@@ -332,18 +288,7 @@ export const elements = [
       `<path d="M10 2 Q10 50 10 98 M90 2 Q90 50 90 98" stroke-width="5"/>\n${rect(14, 22, 72, 50)}\n<line x1="14" y1="28" x2="86" y2="28"/>`,
     ),
   },
-  {
-    key: "bar_stool",
-    category: "seating",
-    names: { en: "Bar stool", de: "Barhocker" },
-    spoken: { en: "Bar stool, seat at 75 centimetres", de: "Barhocker, Sitz auf 75 Zentimetern" },
-    size: { width: 0.4, depth: 0.4, height: 0.75 },
-    resize: { height: [0.6, 0.85] },
-    placement: { rule: "under", categories: ["table", "kitchen"] },
-    scanCategories: ["chair"],
-    kenney: { file: "stoolBar.glb" },
-    symbol: svg("Bar stool", `<circle cx="50" cy="50" r="46"/>\n<circle cx="50" cy="50" r="30"/>`),
-  },
+
   {
     key: "wood_stove",
     category: "fireplace",
@@ -404,33 +349,8 @@ export const elements = [
       `${rect(2, 2, 96, 96)}\n<line x1="2" y1="80" x2="54" y2="80" stroke-width="2"/>\n<line x1="46" y1="90" x2="98" y2="90" stroke-width="2"/>`,
     ),
   },
-  {
-    key: "desk",
-    category: "table",
-    names: { en: "Desk", de: "Schreibtisch" },
-    spoken: { en: "Desk, 1.6 metres wide", de: "Schreibtisch, 1,6 Meter breit" },
-    size: { width: 1.6, depth: 0.8, height: 0.74 },
-    resize: { width: [0.8, 2.4], depth: [0.6, 1.0], height: [0.65, 1.25] },
-    placement: { rule: "free" },
-    clearance: [{ side: "front", depth: 0.8 }],
-    scanCategories: ["table"],
-    colours: [
-      { slot: "front", names: { en: "Top", de: "Platte" }, options: CABINET_COLOURS },
-    ],
-    build: desk,
-    symbol: svg("Desk", `${rect(2, 2, 96, 96)}\n<line x1="8" y1="8" x2="8" y2="92" stroke-width="2"/>\n<line x1="92" y1="8" x2="92" y2="92" stroke-width="2"/>`),
-  },
-  {
-    key: "office_chair",
-    category: "seating",
-    names: { en: "Office chair", de: "Bürostuhl" },
-    spoken: { en: "Swivel office chair with armrests", de: "Drehbarer Bürostuhl mit Armlehnen" },
-    size: { width: 0.65, depth: 0.65, height: 1.1 },
-    placement: { rule: "under", categories: ["table"] },
-    scanCategories: ["chair"],
-    kenney: { file: "chairDesk.glb" },
-    symbol: svg("Office chair", `<circle cx="50" cy="50" r="46" stroke-dasharray="6 6"/>\n${rect(22, 30, 56, 52)}\n<line x1="22" y1="26" x2="78" y2="26" stroke-width="6"/>`),
-  },
+
+
   {
     key: "drawer_pedestal",
     category: "storage",

@@ -25,35 +25,6 @@
       "symbol": "symbols/socket.svg"
     },
     {
-      "key": "double_socket",
-      "category": "electrical",
-      "names": {
-        "en": "Double socket",
-        "de": "Doppelsteckdose"
-      },
-      "spoken": {
-        "en": "Double socket, 30 centimetres above the floor",
-        "de": "Doppelsteckdose, 30 Zentimeter über dem Boden"
-      },
-      "size": {
-        "width": 0.15,
-        "depth": 0.02,
-        "height": 0.08,
-        "elevation": 0.3
-      },
-      "resize": {
-        "width": [
-          0.15,
-          0.37
-        ]
-      },
-      "placement": {
-        "rule": "at-wall"
-      },
-      "model": "models/double-socket.glb",
-      "symbol": "symbols/double-socket.svg"
-    },
-    {
       "key": "light_switch",
       "category": "electrical",
       "names": {
@@ -143,48 +114,15 @@
       "symbol": "symbols/pendant-light.svg"
     },
     {
-      "key": "ceiling_light_small",
+      "key": "chandelier",
       "category": "lighting",
       "names": {
-        "en": "Small round ceiling light",
-        "de": "Kleine runde Deckenleuchte"
+        "en": "Chandelier",
+        "de": "Kronleuchter"
       },
       "spoken": {
-        "en": "Small round ceiling light, 30 centimetres across",
-        "de": "Kleine runde Deckenleuchte, 30 Zentimeter Durchmesser"
-      },
-      "size": {
-        "width": 0.3,
-        "depth": 0.3,
-        "height": 0.08
-      },
-      "resize": {
-        "width": [
-          0.15,
-          0.8
-        ],
-        "depth": [
-          0.15,
-          0.8
-        ]
-      },
-      "placement": {
-        "rule": "ceiling"
-      },
-      "modelFit": "uniform",
-      "model": "models/ceiling-light-small.glb",
-      "symbol": "symbols/ceiling-light-small.svg"
-    },
-    {
-      "key": "chandelier_5",
-      "category": "lighting",
-      "names": {
-        "en": "Chandelier with five arms",
-        "de": "Kronleuchter mit fünf Armen"
-      },
-      "spoken": {
-        "en": "Chandelier with five arms, hangs 70 centimetres",
-        "de": "Kronleuchter mit fünf Armen, hängt 70 Zentimeter"
+        "en": "Chandelier with six arms, hangs 70 centimetres",
+        "de": "Kronleuchter mit sechs Armen, hängt 70 Zentimeter"
       },
       "size": {
         "width": 0.7,
@@ -194,47 +132,10 @@
       "resize": {
         "width": [
           0.4,
-          1.4
-        ],
-        "depth": [
-          0.4,
-          1.4
-        ],
-        "height": [
-          0.4,
-          1.5
-        ]
-      },
-      "placement": {
-        "rule": "ceiling"
-      },
-      "modelFit": "uniform",
-      "model": "models/chandelier-5.glb",
-      "symbol": "symbols/chandelier-5.svg"
-    },
-    {
-      "key": "chandelier_7",
-      "category": "lighting",
-      "names": {
-        "en": "Chandelier with seven arms",
-        "de": "Kronleuchter mit sieben Armen"
-      },
-      "spoken": {
-        "en": "Chandelier with seven arms, hangs 80 centimetres",
-        "de": "Kronleuchter mit sieben Armen, hängt 80 Zentimeter"
-      },
-      "size": {
-        "width": 0.85,
-        "depth": 0.85,
-        "height": 0.8
-      },
-      "resize": {
-        "width": [
-          0.5,
           1.6
         ],
         "depth": [
-          0.5,
+          0.4,
           1.6
         ],
         "height": [
@@ -246,8 +147,8 @@
         "rule": "ceiling"
       },
       "modelFit": "uniform",
-      "model": "models/chandelier-7.glb",
-      "symbol": "symbols/chandelier-7.svg"
+      "model": "models/chandelier.glb",
+      "symbol": "symbols/chandelier.svg"
     },
     {
       "key": "recessed_spot",
