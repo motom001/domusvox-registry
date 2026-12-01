@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4">
+  <title>Climate sensor</title>
+  <line x1="0" y1="2" x2="100" y2="2"/>
+  <rect x="20" y="2" width="60" height="50"/>
+  <path d="M38 40 V18 M38 40 A6 6 0 1 0 38.1 40 M54 18 Q48 30 54 36 Q60 30 54 18"/>
+</svg>

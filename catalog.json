@@ -1,8 +1,52 @@
 {
   "format": 1,
-  "created": "2026-12-01T17:28:21Z",
+  "created": "2026-12-01T21:57:12Z",
   "site": "https://motom001.github.io/domusvox-registry",
   "packages": [
+    {
+      "id": "appliances",
+      "publisher": "domusvox",
+      "kind": "furniture",
+      "name": {
+        "en": "Household appliances",
+        "de": "Haushaltsgeräte"
+      },
+      "description": {
+        "en": "Cooktop set into the worktop, oven in a tall cabinet, kettle, ice maker, robot vacuum, drying rack, fan heater, oil radiator, PC tower, printer, AV receiver and a small smart speaker.",
+        "de": "Kochfeld in der Arbeitsplatte, Backofen im Hochschrank, Wasserkocher, Eiswürfelmaschine, Saugroboter, Wäscheständer, Heizlüfter, Ölradiator, PC, Drucker, AV-Receiver und kleiner smarter Lautsprecher."
+      },
+      "licence": "CC0-1.0",
+      "authors": [
+        {
+          "name": "DomusVox contributors",
+          "url": "https://github.com/motom001/domusvox"
+        }
+      ],
+      "latest": "1.0.0",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "domusvox": ">=0.4.0",
+          "dependencies": {
+            "basis": ">=1.0.0"
+          },
+          "extends": null,
+          "replaces": {},
+          "network": [],
+          "regions": [
+            "*"
+          ],
+          "elements": 12,
+          "size": {
+            "download": 56911,
+            "unpacked": 283795
+          },
+          "sha256": "ad16770905c4b2c870742c1a09c4caf7bba48b555b25f46a1f84ffe29cefece8",
+          "url": "https://motom001.github.io/domusvox-registry/packages/appliances/appliances-1.0.0.zip",
+          "published": "2026-12-01T21:57:12Z"
+        }
+      ]
+    },
     {
       "id": "basis",
       "publisher": "domusvox",
@@ -46,16 +90,16 @@
       ]
     },
     {
-      "id": "electrical",
+      "id": "building_services",
       "publisher": "domusvox",
       "kind": "elements",
       "name": {
-        "en": "Electrical installation",
-        "de": "Elektroinstallation"
+        "en": "Building services",
+        "de": "Haustechnik"
       },
       "description": {
-        "en": "Sockets, switches and network sockets; a chandelier, pendants, spots, wall lights and LED strips; smoke alarms. Each at its usual height.",
-        "de": "Steckdosen, Schalter und Netzwerkdosen; Kronleuchter, Pendel, Strahler, Wandleuchten und LED-Leisten; Rauchmelder. Jeweils in der üblichen Höhe."
+        "en": "Panel radiator with a classic or smart thermostat, fuse box, electricity, water and gas meters, instant water heater, Wi-Fi access point, network switch, network storage (NAS), and shower heads: rain shower, head shower, hand shower, body jet.",
+        "de": "Flachheizkörper mit klassischem oder smartem Thermostat, Sicherungskasten, Strom-, Wasser- und Gaszähler, Durchlauferhitzer, WLAN-Accesspoint, Netzwerk-Switch, Netzwerkspeicher (NAS) und Duschköpfe: Regendusche, Kopfbrause, Handbrause, Seitendüse."
       },
       "licence": "CC0-1.0",
       "authors": [
@@ -64,8 +108,73 @@
           "url": "https://github.com/motom001/domusvox"
         }
       ],
-      "latest": "2.0.0",
+      "latest": "1.0.0",
       "versions": [
+        {
+          "version": "1.0.0",
+          "domusvox": ">=0.4.0",
+          "dependencies": {
+            "basis": ">=1.0.0"
+          },
+          "extends": null,
+          "replaces": {},
+          "network": [],
+          "regions": [
+            "*"
+          ],
+          "elements": 13,
+          "size": {
+            "download": 52092,
+            "unpacked": 223299
+          },
+          "sha256": "33bcc379828fae714c8a94a97bc4671010f20be442941df3281ed45b2b87d8b6",
+          "url": "https://motom001.github.io/domusvox-registry/packages/building_services/building_services-1.0.0.zip",
+          "published": "2026-12-01T21:57:12Z"
+        }
+      ]
+    },
+    {
+      "id": "electrical",
+      "publisher": "domusvox",
+      "kind": "elements",
+      "name": {
+        "en": "Electrical installation",
+        "de": "Elektroinstallation"
+      },
+      "description": {
+        "en": "Sockets, switches and network sockets; a chandelier, pendants, spots, wall lights, LED strips and a glowing glass figure; smoke and carbon monoxide alarms, a doorbell push, presence, motion, water leak and climate sensors. Each at its usual height.",
+        "de": "Steckdosen, Schalter und Netzwerkdosen; Kronleuchter, Pendel, Strahler, Wandleuchten, LED-Leisten und eine leuchtende Glasfigur; Rauch- und CO-Melder, Klingeltaster, Präsenz-, Bewegungs-, Wasser- und Klimasensoren. Jeweils in der üblichen Höhe."
+      },
+      "licence": "CC0-1.0",
+      "authors": [
+        {
+          "name": "DomusVox contributors",
+          "url": "https://github.com/motom001/domusvox"
+        }
+      ],
+      "latest": "2.1.0",
+      "versions": [
+        {
+          "version": "2.1.0",
+          "domusvox": ">=0.4.0",
+          "dependencies": {
+            "basis": ">=1.0.0"
+          },
+          "extends": null,
+          "replaces": {},
+          "network": [],
+          "regions": [
+            "*"
+          ],
+          "elements": 18,
+          "size": {
+            "download": 56838,
+            "unpacked": 223265
+          },
+          "sha256": "45700b5f92f9b93be1e0a2041796ba31e3eb7f394a98293db1038196ca3b1737",
+          "url": "https://motom001.github.io/domusvox-registry/packages/electrical/electrical-2.1.0.zip",
+          "published": "2026-12-01T21:57:12Z"
+        },
         {
           "version": "2.0.0",
           "domusvox": ">=0.4.0",
@@ -119,8 +228,8 @@
         "de": "Möbel fürs Zuhause"
       },
       "description": {
-        "en": "Rocking chair, wood stove, modular wardrobes and cabinets with closed, mirror or glass fronts in colours of your choice, a bathroom mirror cabinet, and office furniture.",
-        "de": "Schaukelstuhl, Kaminofen, Systemschränke und Hängeschränke mit geschlossenen, Spiegel- oder Glasfronten in wählbaren Farben, Spiegelschrank fürs Bad und Büromöbel."
+        "en": "Rocking chair, stool on castors with an optional backrest, wood stove, modular wardrobes and cabinets with closed, mirror or glass fronts in colours of your choice, a bathroom mirror cabinet, and office furniture.",
+        "de": "Schaukelstuhl, Rollhocker mit abnehmbarer Rückenlehne, Kaminofen, Systemschränke und Hängeschränke mit geschlossenen, Spiegel- oder Glasfronten in wählbaren Farben, Spiegelschrank fürs Bad und Büromöbel."
       },
       "licence": "CC0-1.0",
       "authors": [
@@ -129,8 +238,29 @@
           "url": "https://github.com/motom001/domusvox"
         }
       ],
-      "latest": "2.2.0",
+      "latest": "2.3.0",
       "versions": [
+        {
+          "version": "2.3.0",
+          "domusvox": ">=0.4.0",
+          "dependencies": {
+            "basis": ">=1.0.0"
+          },
+          "extends": null,
+          "replaces": {},
+          "network": [],
+          "regions": [
+            "*"
+          ],
+          "elements": 10,
+          "size": {
+            "download": 62955,
+            "unpacked": 334877
+          },
+          "sha256": "89b7987ef2fe995145f5045893745d0cd0b57b6657af74c49595465affc0ed71",
+          "url": "https://motom001.github.io/domusvox-registry/packages/furniture_home/furniture_home-2.3.0.zip",
+          "published": "2026-12-01T21:57:12Z"
+        },
         {
           "version": "2.2.0",
           "domusvox": ">=0.4.0",
@@ -214,6 +344,138 @@
           "sha256": "214b369f90beb3c36e2ba7ad1a35a09d51cf9bbff568393f50728cf4beb81c20",
           "url": "https://motom001.github.io/domusvox-registry/packages/furniture_home/furniture_home-1.0.0.zip",
           "published": "2026-12-01T15:05:48Z"
+        }
+      ]
+    },
+    {
+      "id": "garden",
+      "publisher": "domusvox",
+      "kind": "elements",
+      "name": {
+        "en": "Garden",
+        "de": "Garten"
+      },
+      "description": {
+        "en": "A carport with a flat roof, a well pump for garden watering and a watering controller at the garden tap.",
+        "de": "Ein Carport mit Flachdach, eine Brunnenpumpe für die Gartenbewässerung und eine Bewässerungssteuerung am Gartenwasserhahn."
+      },
+      "licence": "CC0-1.0",
+      "authors": [
+        {
+          "name": "DomusVox contributors",
+          "url": "https://github.com/motom001/domusvox"
+        }
+      ],
+      "latest": "1.0.0",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "domusvox": ">=0.4.0",
+          "dependencies": {
+            "basis": ">=1.0.0"
+          },
+          "extends": null,
+          "replaces": {},
+          "network": [],
+          "regions": [
+            "*"
+          ],
+          "elements": 3,
+          "size": {
+            "download": 13697,
+            "unpacked": 47049
+          },
+          "sha256": "0c71b05dce704e547ee4d1174aa60a3f6e8299a9f6f521bdf0d20ab4902ddb94",
+          "url": "https://motom001.github.io/domusvox-registry/packages/garden/garden-1.0.0.zip",
+          "published": "2026-12-01T21:57:12Z"
+        }
+      ]
+    },
+    {
+      "id": "seasonal",
+      "publisher": "domusvox",
+      "kind": "elements",
+      "name": {
+        "en": "Seasonal decoration",
+        "de": "Saisondeko"
+      },
+      "description": {
+        "en": "Christmas and Easter decoration that lights up: a candle arch, a window star, twigs with eggs, and a large hanging star with many points.",
+        "de": "Leuchtende Weihnachts- und Osterdeko: Schwibbogen, Fensterstern, Osterstrauch und ein großer hängender Stern mit vielen Zacken."
+      },
+      "licence": "CC0-1.0",
+      "authors": [
+        {
+          "name": "DomusVox contributors",
+          "url": "https://github.com/motom001/domusvox"
+        }
+      ],
+      "latest": "1.0.0",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "domusvox": ">=0.4.0",
+          "dependencies": {
+            "basis": ">=1.0.0"
+          },
+          "extends": null,
+          "replaces": {},
+          "network": [],
+          "regions": [
+            "*"
+          ],
+          "elements": 3,
+          "size": {
+            "download": 22887,
+            "unpacked": 95606
+          },
+          "sha256": "26e4d8b05f47da5c3db74d275c5e94c70749c99a4570bdd16b071b5c45c78765",
+          "url": "https://motom001.github.io/domusvox-registry/packages/seasonal/seasonal-1.0.0.zip",
+          "published": "2026-12-01T21:57:12Z"
+        }
+      ]
+    },
+    {
+      "id": "solar",
+      "publisher": "domusvox",
+      "kind": "elements",
+      "name": {
+        "en": "Solar power",
+        "de": "Solarstrom"
+      },
+      "description": {
+        "en": "Solar modules on a stand or on the balcony railing, micro inverters, a string inverter and a home battery.",
+        "de": "Solarmodule auf Ständer oder am Balkongeländer, Mikro-Wechselrichter, ein Wechselrichter und ein Batteriespeicher."
+      },
+      "licence": "CC0-1.0",
+      "authors": [
+        {
+          "name": "DomusVox contributors",
+          "url": "https://github.com/motom001/domusvox"
+        }
+      ],
+      "latest": "1.0.0",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "domusvox": ">=0.4.0",
+          "dependencies": {
+            "basis": ">=1.0.0"
+          },
+          "extends": null,
+          "replaces": {},
+          "network": [],
+          "regions": [
+            "*"
+          ],
+          "elements": 5,
+          "size": {
+            "download": 23341,
+            "unpacked": 98955
+          },
+          "sha256": "cc5b4587d8114c41ed595b1a5bf711b1f5cee49ce594326c36ceb35a0af68866",
+          "url": "https://motom001.github.io/domusvox-registry/packages/solar/solar-1.0.0.zip",
+          "published": "2026-12-01T21:57:12Z"
         }
       ]
     }

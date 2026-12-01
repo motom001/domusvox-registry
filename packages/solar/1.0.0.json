@@ -1,0 +1,39 @@
+{
+  "id": "solar",
+  "publisher": "domusvox",
+  "kind": "elements",
+  "version": "1.0.0",
+  "name": {
+    "en": "Solar power",
+    "de": "Solarstrom"
+  },
+  "description": {
+    "en": "Solar modules on a stand or on the balcony railing, micro inverters, a string inverter and a home battery.",
+    "de": "Solarmodule auf Ständer oder am Balkongeländer, Mikro-Wechselrichter, ein Wechselrichter und ein Batteriespeicher."
+  },
+  "licence": "CC0-1.0",
+  "authors": [
+    {
+      "name": "DomusVox contributors",
+      "url": "https://github.com/motom001/domusvox"
+    }
+  ],
+  "domusvox": ">=0.4.0",
+  "dependencies": {
+    "basis": ">=1.0.0"
+  },
+  "extends": null,
+  "replaces": {},
+  "network": [],
+  "regions": [
+    "*"
+  ],
+  "elements": 5,
+  "size": {
+    "download": 23341,
+    "unpacked": 98955
+  },
+  "sha256": "cc5b4587d8114c41ed595b1a5bf711b1f5cee49ce594326c36ceb35a0af68866",
+  "url": "https://motom001.github.io/domusvox-registry/packages/solar/solar-1.0.0.zip",
+  "published": "2026-12-01T21:57:12Z"
+}
