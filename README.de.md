@@ -1,11 +1,11 @@
 # domusvox-registry
 
-Der Paketkatalog von [DomusVox](https://github.com/motom001/domusvox): Möbel, Bauelemente wie Türen, Fenster und Kamine mit ihren Platzierungsregeln, Materialien und Stile. DomusVox installiert sie unter **Werkbank → Pakete**. Das Konzept steht in [DomusVox, Kapitel 12: Pakete und die Registry](https://motom001.github.io/domusvox/de/concept/12-packages/) (Entscheidung D50).
+Der Paketkatalog von [DomusVox](https://github.com/motom001/domusvox): Möbel, Bauelemente wie Türen, Fenster und Kamine mit ihren Platzierungsregeln, Materialien und Stile. DomusVox installiert sie unter **Werkbank → Pakete**. Das Konzept steht in [DomusVox, Kapitel 12: Pakete und die Registry](https://help.domusvox.de/de/concept/12-packages/) (Entscheidung D50).
 
 [English](README.md)
 
-- **Katalog:** <https://motom001.github.io/domusvox-registry/catalog.json>, eine Seite für Menschen unter <https://motom001.github.io/domusvox-registry/>
-- **Modellgalerie:** <https://motom001.github.io/domusvox-registry/gallery/>, jedes Modell mit Vorschau, einzeln oder alle als ZIP zum Herunterladen. Die Modelle stehen unter CC0: Jeder darf sie für alles nutzen, auch ohne DomusVox. Nach Änderungen an Modellen `npm run previews` ausführen (braucht Playwright mit Chromium) und die Bilder in `gallery/previews` mit committen.
+- **Katalog:** <https://registry.domusvox.de/catalog.json>, eine Seite für Menschen unter <https://registry.domusvox.de/>
+- **Modellgalerie:** <https://registry.domusvox.de/gallery/>, jedes Modell mit Vorschau, einzeln oder alle als ZIP zum Herunterladen. Die Modelle stehen unter CC0: Jeder darf sie für alles nutzen, auch ohne DomusVox. Nach Änderungen an Modellen `npm run previews` ausführen (braucht Playwright mit Chromium) und die Bilder in `gallery/previews` mit committen.
 - **Schemas:** [`schema/manifest.schema.json`](schema/manifest.schema.json), [`schema/elements.schema.json`](schema/elements.schema.json), veröffentlicht als `schema/manifest-1.json` und `schema/elements-1.json`
 - **Regeln:** [RULES.de.md](RULES.de.md): was ein Paket enthalten darf, welche Lizenzen angenommen werden, das Größenbudget für Tablets
 

@@ -1,11 +1,11 @@
 # domusvox-registry
 
-The package catalogue of [DomusVox](https://github.com/motom001/domusvox): furniture, building elements such as doors, windows and fireplaces with their placement rules, materials and looks. DomusVox installs them under **Workbench → Packages**. The concept is in [DomusVox, chapter 12: Packages and the registry](https://motom001.github.io/domusvox/concept/12-packages/) (decision D50).
+The package catalogue of [DomusVox](https://github.com/motom001/domusvox): furniture, building elements such as doors, windows and fireplaces with their placement rules, materials and looks. DomusVox installs them under **Workbench → Packages**. The concept is in [DomusVox, chapter 12: Packages and the registry](https://help.domusvox.de/concept/12-packages/) (decision D50).
 
 [Deutsch](README.de.md)
 
-- **Catalogue:** <https://motom001.github.io/domusvox-registry/catalog.json>, a page for people at <https://motom001.github.io/domusvox-registry/>
-- **Model gallery:** <https://motom001.github.io/domusvox-registry/gallery/>, every model with a preview, to download one by one or all as a ZIP. The models are CC0: anyone may use them for anything, also without DomusVox. After changing models, run `npm run previews` (needs Playwright with Chromium) and commit the images in `gallery/previews`.
+- **Catalogue:** <https://registry.domusvox.de/catalog.json>, a page for people at <https://registry.domusvox.de/>
+- **Model gallery:** <https://registry.domusvox.de/gallery/>, every model with a preview, to download one by one or all as a ZIP. The models are CC0: anyone may use them for anything, also without DomusVox. After changing models, run `npm run previews` (needs Playwright with Chromium) and commit the images in `gallery/previews`.
 - **Schemas:** [`schema/manifest.schema.json`](schema/manifest.schema.json), [`schema/elements.schema.json`](schema/elements.schema.json), published as `schema/manifest-1.json` and `schema/elements-1.json`
 - **Rules:** [RULES.md](RULES.md): what a package may contain, which licences are accepted, the size budget for tablets
 
