@@ -44,7 +44,7 @@ function door(m, { x, dw, gap, h, z, y0, i, kind, handle }) {
     m.box("front", { x, y: y0, z: z + 0.01, w: dw - gap, h: split, d: 0.02 });
     m.box("front", { x, y: y0 + h - 0.004 - f, z: z + 0.01, w: dw - gap, h: f, d: 0.02 });
     for (const s of [-1, 1]) m.box("front", { x: x + s * (dw / 2 - gap / 2 - f / 2), y: y0 + split, z: z + 0.01, w: f, h: h - split - f - 0.004, d: 0.02 });
-    m.box(pane, { x, y: y0 + split, z: z + (pane === "glass" ? 0.012 : 0.016), w: dw - gap - 2 * f + 0.004, h: h - split - f - 0.004, d: 0.006 });
+    m.box(pane, { x, y: y0 + split + 0.001, z: z + (pane === "glass" ? 0.012 : 0.016), w: dw - gap - 2 * f + 0.004, h: h - split - f - 0.006, d: 0.006 });
     if (!full && !top) throw new Error(`unknown front ${kind}`);
   }
   const right = i % 2 === 0; // handle on the side that meets the neighbour
@@ -143,17 +143,32 @@ function slidingWardrobeModel({ w, h, d }, mirrors) {
 function pedestal({ w, h, d }) {
   const m = new Model();
   const castor = 0.05;
-  m.box("body", { y: castor, w, h: h - castor, d, z: 0 });
+  const t = 0.018; // board thickness
+  // an open carcass, so a drawer pulled out leaves a hole and shows its box
+  for (const x of [-1, 1]) m.box("body", { x: x * (w / 2 - t / 2), y: castor, w: t, h: h - castor, d, z: 0 });
+  m.box("body", { y: castor, w: w - 2 * t, h: t, d, z: 0 }); // bottom
+  m.box("body", { y: h - t, w: w - 2 * t, h: t, d, z: 0 }); // top
+  m.box("body", { y: castor + t, z: -d / 2 + t / 2, w: w - 2 * t, h: h - castor - 2 * t, d: t }); // back
   for (const [x, z] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
     m.cylinder("dark", { x: x * (w / 2 - 0.05), y: 0.025, z: z * (d / 2 - 0.06) - 0.02, r: 0.025, h: 0.04, axis: "x", segments: 8 });
     m.box("dark", { x: x * (w / 2 - 0.05), y: 0.03, z: z * (d / 2 - 0.06), w: 0.03, h: castor - 0.03, d: 0.03 });
   }
   const fronts = [0.12, (h - castor - 0.12) / 2, (h - castor - 0.12) / 2];
   let y = castor;
+  const bw = w - 2 * t - 0.01; // drawer box between the runners
+  const bd = d - t - 0.03; // from the front to just before the back
+  const bz = d / 2 - bd / 2 - 0.001;
   fronts.reverse().forEach((fh, i) => {
+    const by = y + (i === 0 ? t : 0) + 0.012;
+    const bh = Math.min(fh - 0.04, fh * 0.75);
+    if (i > 0) m.box("body", { y: y - 0.008, z: 0.004, w: w - 2 * t, h: 0.016, d: d - t - 0.012 }); // rail between drawers
     m.part(`drawer_${3 - i}`, [0, y, d / 2], () => {
       m.box("front", { y: y + 0.002, z: d / 2 + 0.01, w: w - 0.006, h: fh - 0.004, d: 0.02 });
       m.box("metal", { y: y + fh - 0.05, z: d / 2 + 0.03, w: w * 0.45, h: 0.015, d: 0.02 });
+      // the box behind the front: two sides, a bottom and a back
+      for (const x of [-1, 1]) m.box("white", { x: x * (bw / 2 - 0.006), y: by, z: bz, w: 0.012, h: bh, d: bd });
+      m.box("white", { y: by, z: bz, w: bw - 0.024, h: 0.008, d: bd });
+      m.box("white", { y: by + 0.008, z: bz - bd / 2 + 0.006, w: bw - 0.024, h: bh - 0.008, d: 0.012 });
     });
     y += fh;
   });
@@ -219,7 +234,7 @@ function rockingChair({ w, h, d }) {
   // arms
   for (const x of [-1, 1]) {
     m.box(mat, { x: x * (w / 2 - 0.04), y: seatY + 0.22, z: sz - 0.02, w: 0.05, h: 0.025, d: sd + 0.04 });
-    m.box(mat, { x: x * (w / 2 - 0.04), y: seatY, z: sz + sd / 2 - 0.03, w: 0.03, h: 0.22, d: 0.03 });
+    m.box(mat, { x: x * (w / 2 - 0.04), y: seatY + 0.02, z: sz + sd / 2 - 0.03, w: 0.03, h: 0.2, d: 0.03 });
   }
   return m;
 }
@@ -246,8 +261,14 @@ function woodStove({ w, h, d }) {
   m.part("ash_drawer", [0, 0.29, fz], () => {
     m.box("dark", { y: 0.29, z: fz + 0.006, w: inner - 0.04, h: 0.13, d: 0.012 });
     m.box("metal", { y: 0.35, z: fz + 0.016, w: 0.08, h: 0.012, d: 0.012 });
+    // the ash pan behind the front, open at the top
+    const pd = 0.22;
+    const pw = inner - 0.08;
+    for (const x of [-1, 1]) m.box("metal", { x: x * (pw / 2 - 0.003), y: 0.3, z: fz - pd / 2 - 0.001, w: 0.006, h: 0.08, d: pd });
+    m.box("metal", { y: 0.3, z: fz - pd / 2 - 0.001, w: pw - 0.012, h: 0.004, d: pd });
+    m.box("metal", { y: 0.304, z: fz - pd + 0.002, w: pw - 0.012, h: 0.076, d: 0.004 });
   });
-  m.box("fire", { y: 0.52, z: fz + 0.002, w: inner - 0.2, h: 0.1, d: 0.004 }); // the fire stays when the door opens
+  m.box("fire", { y: 0.52, z: fz + 0.003, w: inner - 0.2, h: 0.1, d: 0.004 }); // the fire stays when the door opens
   // The glass door is hinged on the left and opens to the front.
   m.part("door", [-(inner - 0.02) / 2, 0.46, fz], () => {
     m.box("dark", { y: 0.46, z: fz + 0.006, w: inner - 0.02, h: 0.52, d: 0.012 });
@@ -300,7 +321,7 @@ function wheeledStool({ w, h }) {
     m.box("dark", { x: x / 2, y: 0.05, z: z / 2, w: r * 0.85, h: 0.025, d: 0.035, ry: t });
     m.cylinder("dark", { x, y: 0, z, r: 0.025, h: 0.05, segments: 10 });
   }
-  m.cylinder("metal", { y: 0.05, r: 0.025, h: seat - 0.1, segments: 12 }); // gas lift
+  m.cylinder("metal", { y: 0.06, r: 0.025, h: seat - 0.11, segments: 12 }); // gas lift
   m.cylinder("dark", { y: seat - 0.05, r: r * 0.85, h: 0.02, segments: 24 });
   m.cylinder("fabric", { y: seat - 0.03, r: r * 0.85, h: 0.07, segments: 24 }); // round seat
   m.part("backrest", [0, seat, -r * 0.6], () => {
@@ -319,7 +340,7 @@ export const manifest = {
   id: "furniture_home",
   publisher: "domusvox",
   kind: "furniture",
-  version: "2.3.0",
+  version: "2.3.1",
   name: { en: "Furniture for the home", de: "Möbel fürs Zuhause" },
   description: {
     en: "Rocking chair, stool on castors with an optional backrest, wood stove, modular wardrobes and cabinets with closed, mirror or glass fronts in colours of your choice, a bathroom mirror cabinet, and office furniture.",

@@ -152,11 +152,12 @@ export class Model {
    * A surface of revolution about the Y axis through (x, y, z): `profile` is a list of
    * [radius, height] from the bottom up. A radius of 0 closes that end. `from`/`to` (radians)
    * draw only a slice of the turn, so a shade can be built from panels of different materials;
-   * `scaleX` stretches it along X (an oval).
+   * `scaleX` stretches it along X (an oval). `caps: false` leaves the ends open (a ring that
+   * sits on another surface must not cover it with a disc of its own).
    */
-  lathe(mat, { x = 0, y = 0, z = 0, profile, segments = 32, from = 0, to = Math.PI * 2, scaleX = 1 }) {
+  lathe(mat, { x = 0, y = 0, z = 0, profile, segments = 32, from = 0, to = Math.PI * 2, scaleX = 1, caps = true }) {
     const turn = to - from;
-    const full = Math.abs(turn - Math.PI * 2) < 1e-9;
+    const full = caps && Math.abs(turn - Math.PI * 2) < 1e-9;
     const n = Math.max(1, Math.round((segments * turn) / (Math.PI * 2)));
     const at = ([r, h], i) => {
       const t = from + (turn * i) / n;

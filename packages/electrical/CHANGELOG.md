@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.2.3
+
+- Socket pin holes, presence sensor and water leak sensor no longer share a surface with another part, so they do not flicker.
+
 ## 2.2.2
 
 - Presence sensor with a domed lens, water leak sensor as a rounded puck on three probes.
