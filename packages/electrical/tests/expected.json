@@ -17,6 +17,7 @@
     "presence_sensor",
     "motion_sensor",
     "water_leak_sensor",
+    "wall_tablet",
     "climate_sensor",
     "glowing_figure",
     "bell_push",
