@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.5
+
+- Installs on the DomusVox builds of today again: needs DomusVox 0.3.0 or newer instead of 0.4.0, which is not released yet.
+
 ## 1.0.4
 
 - The smart speaker's light ring no longer flickers on its touch surface; same fix for the cooktop zones, printer glass and robot vacuum turret.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.1
+
+- Installs on the DomusVox builds of today again: needs DomusVox 0.3.0 or newer instead of 0.4.0, which is not released yet.
+
 ## 1.4.0
 
 - Wheelie bins of 240 and 120 litres with a lid that opens and a lid colour to choose (residual waste, paper, organic, recycling …).

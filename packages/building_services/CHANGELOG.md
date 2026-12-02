@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.3
+
+- Installs on the DomusVox builds of today again: needs DomusVox 0.3.0 or newer instead of 0.4.0, which is not released yet.
+
 ## 1.1.2
 
 - Fuse box rails, water meter dial, pipe rosettes and floor drain slots no longer share a surface with another part.
