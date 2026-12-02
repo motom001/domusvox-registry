@@ -149,6 +149,38 @@ export class Model {
   }
 
   /**
+   * A surface of revolution about the Y axis through (x, y, z): `profile` is a list of
+   * [radius, height] from the bottom up. A radius of 0 closes that end. `from`/`to` (radians)
+   * draw only a slice of the turn, so a shade can be built from panels of different materials;
+   * `scaleX` stretches it along X (an oval).
+   */
+  lathe(mat, { x = 0, y = 0, z = 0, profile, segments = 32, from = 0, to = Math.PI * 2, scaleX = 1 }) {
+    const turn = to - from;
+    const full = Math.abs(turn - Math.PI * 2) < 1e-9;
+    const n = Math.max(1, Math.round((segments * turn) / (Math.PI * 2)));
+    const at = ([r, h], i) => {
+      const t = from + (turn * i) / n;
+      return [Math.cos(t) * r * scaleX, h, -Math.sin(t) * r];
+    };
+    const faces = [];
+    for (let k = 0; k < profile.length - 1; k++) {
+      const [lo, hi] = [profile[k], profile[k + 1]];
+      for (let i = 0; i < n; i++) {
+        const quad = [at(lo, i), at(lo, i + 1), at(hi, i + 1), at(hi, i)];
+        // drop the corner that collapses where the radius is 0
+        const face = lo[0] === 0 ? [quad[0], quad[2], quad[3]] : hi[0] === 0 ? [quad[0], quad[1], quad[2]] : quad;
+        faces.push(face);
+      }
+    }
+    // close open ends with a flat cap when the whole turn is drawn
+    if (full && profile[0][0] > 0) faces.push(Array.from({ length: n }, (_, i) => at(profile[0], n - i)));
+    const top = profile[profile.length - 1];
+    if (full && top[0] > 0) faces.push(Array.from({ length: n }, (_, i) => at(top, i)));
+    this.#faces(mat, faces, place(x, y, z, 0, 0, 0));
+    return this;
+  }
+
+  /**
    * Scales and moves the model so it fills exactly `width × height × depth` metres,
    * centred on the floor, as the element's size says. Small overhangs (handles, plates)
    * are pulled in; the check in test/models.test.mjs relies on it.
