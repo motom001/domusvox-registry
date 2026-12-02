@@ -1,6 +1,6 @@
 # domusvox-registry
 
-The package catalogue of [DomusVox](https://github.com/motom001/domusvox): furniture, building elements such as doors, windows and fireplaces with their placement rules, materials and looks. DomusVox installs them under **Workbench → Packages**. The concept is in [DomusVox, chapter 12: Packages and the registry](https://help.domusvox.de/concept/12-packages/) (decision D50).
+The package catalogue of [DomusVox](https://github.com/motom001/domusvox): furniture, building elements such as doors, windows and fireplaces with their placement rules, materials and looks. DomusVox installs them under **Workbench → Packages**. The concept is in [DomusVox, chapter 12: Packages and the registry](https://app.domusvox.de/help/concept/12-packages/) (decision D50).
 
 [Deutsch](README.de.md)
 
