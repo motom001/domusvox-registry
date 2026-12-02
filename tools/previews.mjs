@@ -33,6 +33,11 @@ window.render = async (url, element, open, type = "image/png") => {
   sun.position.set(2, 4, 3);
   scene.add(sun);
   scene.add(gltf.scene);
+  // signals (doorbell ringing) and parts switched off by default are not shown
+  for (const p of [...(element.signals ?? []), ...(element.optional ?? []).filter((o) => !o.on)]) {
+    const node = gltf.scene.getObjectByName(p.node);
+    if (node) node.visible = false;
+  }
   if (open) for (const p of element.moving ?? []) {
     const node = gltf.scene.getObjectByName(p.node);
     if (!node || p.motion === "tilt") continue;

@@ -71,6 +71,8 @@ function frame(now) {
       pose(part);
     }
   }
+  // a signal that is on blinks once a second (steady with reduced motion)
+  for (const sig of current?.signals ?? []) sig.node.visible = sig.on && (reducedMotion || now % 1000 < 650);
   orbit.update();
   renderer.render(scene, camera);
   requestAnimationFrame(frame);
@@ -114,7 +116,14 @@ async function show(entry, modelIndex = 0) {
     const node = root.getObjectByName(o.node);
     if (node) node.visible = o.state ?? o.on;
   }
-  current = { root, parts };
+  const signals = [];
+  for (const g of entry.signals ?? []) {
+    const node = root.getObjectByName(g.node);
+    if (!node) continue;
+    node.visible = false;
+    signals.push({ ...g, node, on: false });
+  }
+  current = { root, parts, signals };
   if (modelIndex === 0 || !current.framed) frameModel(root);
   current.framed = true;
   buildControls(entry, modelIndex);
@@ -165,6 +174,17 @@ function buildControls(entry, modelIndex) {
       node.visible = !node.visible;
       o.state = node.visible;
       b.setAttribute("aria-pressed", String(node.visible));
+    });
+    controlsBox.append(b);
+  }
+  signalControls();
+}
+
+function signalControls() {
+  for (const sig of current.signals) {
+    const b = button(`${sig.signal === "ringing" ? "🔔" : "🗣"} ${name(sig.names)}`, false, () => {
+      sig.on = !sig.on;
+      b.setAttribute("aria-pressed", String(sig.on));
     });
     controlsBox.append(b);
   }

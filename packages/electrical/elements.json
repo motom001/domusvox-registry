@@ -592,6 +592,16 @@
       "placement": {
         "rule": "at-wall"
       },
+      "signals": [
+        {
+          "node": "bell_ring",
+          "signal": "ringing",
+          "names": {
+            "en": "Someone rang",
+            "de": "Es hat geklingelt"
+          }
+        }
+      ],
       "model": "models/bell-push.glb",
       "symbol": "symbols/bell-push.svg"
     },

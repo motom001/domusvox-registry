@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.4.0
+
+- Doorbell push: a ring around the button lights up while someone rings (`signals`), so with several doorbells you see where.
+
 ## 2.3.0
 
 - Wall tablet: a tablet in a landscape wall holder as the home's control panel, 1.4 m above the floor, with its dashboard lit while on.

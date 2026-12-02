@@ -315,6 +315,8 @@ function bellPush({ w, h, d }) {
   m.box("metal", { y: 0, w, h, d });
   m.cylinder("grey", { y: h * 0.3, z: d / 2, r: Math.min(w, h) * 0.2, h: 0.004, axis: "z", segments: 16 }); // button
   m.box("lamp", { y: h * 0.7, z: d / 2, w: w * 0.6, h: h * 0.1, d: 0.002 }); // name plate light
+  // lights up around the button while someone rings
+  m.part("bell_ring", [0, h * 0.3, d / 2], () => m.cylinder("lamp", { y: h * 0.3, z: d / 2 + 0.001, r: Math.min(w, h) * 0.28, h: 0.002, axis: "z", segments: 20 }));
   return m;
 }
 
@@ -323,7 +325,7 @@ export const manifest = {
   id: "electrical",
   publisher: "domusvox",
   kind: "elements",
-  version: "2.3.0",
+  version: "2.4.0",
   name: { en: "Electrical installation", de: "Elektroinstallation" },
   description: {
     en: "Sockets, switches, network and junction boxes; ceiling light and fan, chandelier, pendants, spots, wall lights, LED strips, a glowing glass figure; smoke and CO alarms, doorbell push, presence, motion, water leak and climate sensors; a wall tablet. Each at its usual height.",
@@ -579,6 +581,7 @@ export const elements = [
     spoken: { en: "Doorbell push beside the front door, 1.3 metres above the ground", de: "Klingeltaster neben der Haustür, 1,3 Meter über dem Boden" },
     size: { width: 0.08, depth: 0.025, height: 0.12, elevation: 1.3 },
     placement: wall(),
+    signals: [{ node: "bell_ring", signal: "ringing", names: { en: "Someone rang", de: "Es hat geklingelt" } }],
     build: bellPush,
     symbol: svg("Doorbell push", `<line x1="0" y1="2" x2="100" y2="2"/>\n<rect x="25" y="2" width="50" height="40"/>\n<circle cx="50" cy="22" r="10" fill="currentColor"/>`),
   },
