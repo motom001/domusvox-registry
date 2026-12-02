@@ -267,6 +267,27 @@ function leakSensor({ w, h }) {
   return m;
 }
 
+function wallTablet({ w, h, d }) {
+  const m = new Model();
+  // a slim wall holder with the tablet in landscape; the dashboard shows when the screen is on
+  m.box("white", { y: 0, z: -d / 2 + 0.006, w, h, d: 0.012 }); // holder on the wall
+  m.box("dark", { y: 0.01, z: -d / 2 + 0.012 + 0.004, w: w - 0.02, h: h - 0.02, d: 0.008 }); // tablet
+  const zs = -d / 2 + 0.02; // front of the tablet
+  const [sw, sh] = [w - 0.05, h - 0.05];
+  m.box("cell", { y: 0.025, z: zs + 0.0005, w: sw, h: sh, d: 0.001 }); // screen, off
+  m.cylinder("grey", { y: h - 0.018, z: zs, r: 0.002, h: 0.001, axis: "z", segments: 8 }); // camera
+  m.part("light", [0, h / 2, zs], () => {
+    // dashboard tiles: a floor plan on the left, room tiles on the right
+    m.box("glass", { x: -sw / 4, y: 0.035, z: zs + 0.0015, w: sw / 2 - 0.015, h: sh - 0.02, d: 0.001 });
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 2; c++) {
+      const tw = sw / 4 - 0.012;
+      const th = (sh - 0.02) / 3 - 0.008;
+      m.box((r + c) % 2 ? "lamp" : "white", { x: sw / 8 + c * (sw / 4), y: 0.035 + r * (th + 0.008), z: zs + 0.0015, w: tw, h: th, d: 0.001 });
+    }
+  });
+  return m;
+}
+
 function climateSensor({ w, h, d }) {
   const m = new Model();
   m.box("white", { y: 0, w, h, d });
@@ -302,11 +323,11 @@ export const manifest = {
   id: "electrical",
   publisher: "domusvox",
   kind: "elements",
-  version: "2.2.3",
+  version: "2.3.0",
   name: { en: "Electrical installation", de: "Elektroinstallation" },
   description: {
-    en: "Sockets, switches, network and junction boxes; ceiling light and fan, chandelier, pendants, spots, wall lights, LED strips, a glowing glass figure; smoke and CO alarms, doorbell push, presence, motion, water leak and climate sensors. Each at its usual height.",
-    de: "Steckdosen, Schalter, Netzwerk- und Abzweigdosen; Deckenventilator mit wahlweiser Leuchte, Kronleuchter, Pendel, Strahler, Wandleuchten, LED-Leisten und eine leuchtende Glasfigur; Rauch- und CO-Melder, Klingeltaster, Präsenz-, Bewegungs-, Wasser- und Klimasensoren. Jeweils in der üblichen Höhe.",
+    en: "Sockets, switches, network and junction boxes; ceiling light and fan, chandelier, pendants, spots, wall lights, LED strips, a glowing glass figure; smoke and CO alarms, doorbell push, presence, motion, water leak and climate sensors; a wall tablet. Each at its usual height.",
+    de: "Steckdosen, Schalter, Netzwerk- und Abzweigdosen; Deckenventilator mit Leuchte, Kronleuchter, Pendel, Strahler, Wandleuchten, LED-Leisten und eine leuchtende Glasfigur; Rauch- und CO-Melder, Klingeltaster, Präsenz-, Bewegungs-, Wasser- und Klimasensoren; Wand-Tablet. Jeweils in üblicher Höhe.",
   },
   licence: "CC0-1.0",
   authors: [{ name: "DomusVox contributors", url: "https://github.com/motom001/domusvox" }],
@@ -517,6 +538,17 @@ export const elements = [
     placement: { rule: "free" },
     build: leakSensor,
     symbol: svg("Water leak sensor", `<circle cx="50" cy="50" r="44"/>\n<path d="M50 22 Q30 50 36 62 A16 16 0 0 0 64 62 Q70 50 50 22 Z"/>`),
+  },
+  {
+    key: "wall_tablet",
+    category: "electrical",
+    names: { en: "Wall tablet", de: "Wand-Tablet" },
+    spoken: { en: "Tablet in a wall holder as the home's control panel, landscape, 1.4 metres above the floor", de: "Tablet in einer Wandhalterung als Zentrale des Hauses, quer, 1,4 Meter über dem Boden" },
+    size: { width: 0.28, depth: 0.025, height: 0.19, elevation: 1.4 },
+    resize: { width: [0.2, 0.4], height: [0.14, 0.3] },
+    placement: wall(),
+    build: wallTablet,
+    symbol: svg("Wall tablet", `<line x1="0" y1="2" x2="100" y2="2"/>\n<rect x="5" y="2" width="90" height="16"/>\n<rect x="15" y="18" width="70" height="4"/>`),
   },
   {
     key: "climate_sensor",

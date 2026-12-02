@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.3.0
+
+- Wall tablet: a tablet in a landscape wall holder as the home's control panel, 1.4 m above the floor, with its dashboard lit while on.
+
 ## 2.2.3
 
 - Socket pin holes, presence sensor and water leak sensor no longer share a surface with another part, so they do not flicker.

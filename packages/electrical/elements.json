@@ -479,6 +479,39 @@
       "symbol": "symbols/water-leak-sensor.svg"
     },
     {
+      "key": "wall_tablet",
+      "category": "electrical",
+      "names": {
+        "en": "Wall tablet",
+        "de": "Wand-Tablet"
+      },
+      "spoken": {
+        "en": "Tablet in a wall holder as the home's control panel, landscape, 1.4 metres above the floor",
+        "de": "Tablet in einer Wandhalterung als Zentrale des Hauses, quer, 1,4 Meter über dem Boden"
+      },
+      "size": {
+        "width": 0.28,
+        "depth": 0.025,
+        "height": 0.19,
+        "elevation": 1.4
+      },
+      "resize": {
+        "width": [
+          0.2,
+          0.4
+        ],
+        "height": [
+          0.14,
+          0.3
+        ]
+      },
+      "placement": {
+        "rule": "at-wall"
+      },
+      "model": "models/wall-tablet.glb",
+      "symbol": "symbols/wall-tablet.svg"
+    },
+    {
       "key": "climate_sensor",
       "category": "electrical",
       "names": {
