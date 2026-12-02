@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.0
+
+- Wheelie bins of 240 and 120 litres with a lid that opens and a lid colour to choose (residual waste, paper, organic, recycling …).
+- Bin store with a slatted wooden screen on three sides and an optional clear roof.
+- Patio heater with a flame that can be switched on.
+
 ## 1.3.0
 
 - Stone fountain: an upright natural stone with a brass tap and a hollowed stone basin with a drain; the tap handle turns and the water shows while it runs (`signals`).

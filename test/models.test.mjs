@@ -5,7 +5,7 @@ import { zFighting } from "../tools/models/zfight.mjs";
 
 const root = new URL("..", import.meta.url).pathname;
 
-for (const name of ["furniture_home", "electrical", "appliances", "building_services", "solar", "garden", "seasonal"]) {
+for (const name of ["furniture_home", "electrical", "appliances", "building_services", "solar", "garden", "seasonal", "workshop"]) {
   test(`${name}: own models match their source in tools/models`, async () => {
     const { manifest, elements } = await import(`../tools/models/${name}.mjs`);
     const built = JSON.parse(readFileSync(`${root}packages/${manifest.id}/elements.json`, "utf8"));
@@ -45,7 +45,7 @@ function bounds(buffer) {
   return { min, max };
 }
 
-for (const name of ["furniture_home", "electrical", "appliances", "building_services", "solar", "garden", "seasonal"]) {
+for (const name of ["furniture_home", "electrical", "appliances", "building_services", "solar", "garden", "seasonal", "workshop"]) {
   test(`${name}: every model fills its element's size, centred on the floor, within 5 mm`, () => {
     const { elements } = JSON.parse(readFileSync(`${root}packages/${name}/elements.json`, "utf8"));
     for (const e of elements) {
@@ -62,7 +62,7 @@ for (const name of ["furniture_home", "electrical", "appliances", "building_serv
 
 // Faces of different materials in one plane flicker in a viewer ("z-fighting"), as the
 // light ring on the smart speaker did. Optional parts that replace each other may overlap.
-for (const name of ["furniture_home", "electrical", "appliances", "building_services", "solar", "garden", "seasonal"]) {
+for (const name of ["furniture_home", "electrical", "appliances", "building_services", "solar", "garden", "seasonal", "workshop"]) {
   test(`${name}: no two materials share a surface`, async () => {
     const { elements } = await import(`../tools/models/${name}.mjs`);
     for (const element of elements) {

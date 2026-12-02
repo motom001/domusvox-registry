@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.5.0
+
+- Damp-proof batten light: the long tube light of workshops, garages and cellars, 0.6 to 1.6 m, switchable.
+
 ## 2.4.0
 
 - Doorbell push: a ring around the button lights up while someone rings (`signals`), so with several doorbells you see where.

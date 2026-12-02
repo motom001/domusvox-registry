@@ -284,6 +284,45 @@
       "symbol": "symbols/led-strip.svg"
     },
     {
+      "key": "batten_light",
+      "category": "lighting",
+      "names": {
+        "en": "Damp-proof batten light",
+        "de": "Feuchtraum-Wannenleuchte"
+      },
+      "spoken": {
+        "en": "Damp-proof light with a long tube, 1.2 metres, for workshop, garage or cellar, on the wall or the ceiling",
+        "de": "Feuchtraum-Leuchte mit langer Röhre, 1,2 Meter, für Werkstatt, Garage oder Keller, an Wand oder Decke"
+      },
+      "size": {
+        "width": 1.2,
+        "depth": 0.09,
+        "height": 0.08,
+        "elevation": 2.2
+      },
+      "resize": {
+        "width": [
+          0.6,
+          1.6
+        ]
+      },
+      "placement": {
+        "rule": "at-wall"
+      },
+      "optional": [
+        {
+          "node": "light",
+          "names": {
+            "en": "Light on",
+            "de": "Licht an"
+          },
+          "on": false
+        }
+      ],
+      "model": "models/batten-light.glb",
+      "symbol": "symbols/batten-light.svg"
+    },
+    {
       "key": "smoke_alarm",
       "category": "electrical",
       "names": {

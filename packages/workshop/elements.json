@@ -1,0 +1,528 @@
+{
+  "schema": 1,
+  "elements": [
+    {
+      "key": "heavy_duty_shelf",
+      "category": "storage",
+      "names": {
+        "en": "Heavy-duty shelf",
+        "de": "Schwerlastregal"
+      },
+      "spoken": {
+        "en": "Boltless heavy-duty shelf of steel angles with light boards; with a wooden top it also serves as a workbench",
+        "de": "Steckregal aus Stahlwinkeln mit hellen Böden; mit Holzplatte auch als Werkbank"
+      },
+      "size": {
+        "width": 0.9,
+        "depth": 0.45,
+        "height": 1.8
+      },
+      "resize": {
+        "width": [
+          0.6,
+          2.4
+        ],
+        "depth": [
+          0.3,
+          0.9
+        ],
+        "height": [
+          0.7,
+          2.4
+        ]
+      },
+      "placement": {
+        "rule": "at-wall"
+      },
+      "variants": [
+        {
+          "key": "boards_4",
+          "names": {
+            "en": "4 boards",
+            "de": "4 Böden"
+          },
+          "model": "models/heavy-duty-shelf-boards-4.glb"
+        },
+        {
+          "key": "boards_2",
+          "names": {
+            "en": "2 boards",
+            "de": "2 Böden"
+          },
+          "model": "models/heavy-duty-shelf-boards-2.glb"
+        },
+        {
+          "key": "boards_3",
+          "names": {
+            "en": "3 boards",
+            "de": "3 Böden"
+          },
+          "model": "models/heavy-duty-shelf-boards-3.glb"
+        }
+      ],
+      "optional": [
+        {
+          "node": "top",
+          "names": {
+            "en": "Wooden top (workbench)",
+            "de": "Holzplatte (Werkbank)"
+          },
+          "on": false
+        }
+      ],
+      "model": "models/heavy-duty-shelf-boards-4.glb",
+      "symbol": "symbols/heavy-duty-shelf.svg"
+    },
+    {
+      "key": "pegboard",
+      "category": "storage",
+      "names": {
+        "en": "Pegboard tool wall",
+        "de": "Lochwand für Werkzeug"
+      },
+      "spoken": {
+        "en": "Black pegboard on the wall above the workbench, with tools on hooks",
+        "de": "Schwarze Lochwand an der Wand über der Werkbank, mit Werkzeug an Haken"
+      },
+      "size": {
+        "width": 1.6,
+        "depth": 0.12,
+        "height": 0.6,
+        "elevation": 1.05
+      },
+      "resize": {
+        "width": [
+          0.4,
+          4
+        ],
+        "height": [
+          0.3,
+          1.5
+        ]
+      },
+      "placement": {
+        "rule": "at-wall"
+      },
+      "variants": [
+        {
+          "key": "panels_4",
+          "names": {
+            "en": "4 panels",
+            "de": "4 Felder"
+          },
+          "model": "models/pegboard-panels-4.glb"
+        },
+        {
+          "key": "panels_1",
+          "names": {
+            "en": "1 panel",
+            "de": "1 Feld"
+          },
+          "model": "models/pegboard-panels-1.glb"
+        },
+        {
+          "key": "panels_2",
+          "names": {
+            "en": "2 panels",
+            "de": "2 Felder"
+          },
+          "model": "models/pegboard-panels-2.glb"
+        },
+        {
+          "key": "panels_3",
+          "names": {
+            "en": "3 panels",
+            "de": "3 Felder"
+          },
+          "model": "models/pegboard-panels-3.glb"
+        },
+        {
+          "key": "panels_5",
+          "names": {
+            "en": "5 panels",
+            "de": "5 Felder"
+          },
+          "model": "models/pegboard-panels-5.glb"
+        },
+        {
+          "key": "panels_6",
+          "names": {
+            "en": "6 panels",
+            "de": "6 Felder"
+          },
+          "model": "models/pegboard-panels-6.glb"
+        }
+      ],
+      "optional": [
+        {
+          "node": "tools",
+          "names": {
+            "en": "Tools",
+            "de": "Werkzeug"
+          },
+          "on": true
+        }
+      ],
+      "model": "models/pegboard-panels-4.glb",
+      "symbol": "symbols/pegboard.svg"
+    },
+    {
+      "key": "bench_grinder",
+      "category": "appliance",
+      "names": {
+        "en": "Bench grinder on a stand",
+        "de": "Schleifbock mit Ständer"
+      },
+      "spoken": {
+        "en": "Bench grinder with two grinding wheels on a pedestal",
+        "de": "Doppelschleifer mit zwei Schleifscheiben auf einem Standfuß"
+      },
+      "size": {
+        "width": 0.45,
+        "depth": 0.3,
+        "height": 1.05
+      },
+      "resize": {
+        "width": [
+          0.35,
+          0.6
+        ],
+        "depth": [
+          0.25,
+          0.45
+        ],
+        "height": [
+          0.3,
+          1.2
+        ]
+      },
+      "placement": {
+        "rule": "free"
+      },
+      "clearance": [
+        {
+          "side": "front",
+          "depth": 0.8
+        }
+      ],
+      "model": "models/bench-grinder.glb",
+      "symbol": "symbols/bench-grinder.svg"
+    },
+    {
+      "key": "drill_press",
+      "category": "appliance",
+      "names": {
+        "en": "Drill press",
+        "de": "Standbohrmaschine"
+      },
+      "spoken": {
+        "en": "Floor-standing drill press, 1.6 metres high",
+        "de": "Standbohrmaschine, 1,6 Meter hoch"
+      },
+      "size": {
+        "width": 0.4,
+        "depth": 0.6,
+        "height": 1.6
+      },
+      "resize": {
+        "width": [
+          0.3,
+          0.6
+        ],
+        "depth": [
+          0.4,
+          0.8
+        ],
+        "height": [
+          0.8,
+          1.8
+        ]
+      },
+      "placement": {
+        "rule": "free"
+      },
+      "clearance": [
+        {
+          "side": "front",
+          "depth": 0.8
+        }
+      ],
+      "model": "models/drill-press.glb",
+      "symbol": "symbols/drill-press.svg"
+    },
+    {
+      "key": "welder",
+      "category": "appliance",
+      "names": {
+        "en": "Welder on a trolley",
+        "de": "Schweißgerät mit Wagen"
+      },
+      "spoken": {
+        "en": "Shielding-gas welder on a trolley with a gas cylinder at the back",
+        "de": "Schutzgas-Schweißgerät auf einem Wagen, hinten eine Gasflasche"
+      },
+      "size": {
+        "width": 0.5,
+        "depth": 0.9,
+        "height": 1.3
+      },
+      "resize": {
+        "width": [
+          0.35,
+          0.7
+        ],
+        "depth": [
+          0.5,
+          1.1
+        ],
+        "height": [
+          0.7,
+          1.6
+        ]
+      },
+      "placement": {
+        "rule": "free"
+      },
+      "optional": [
+        {
+          "node": "gas_cylinder",
+          "names": {
+            "en": "Gas cylinder",
+            "de": "Gasflasche"
+          },
+          "on": true
+        }
+      ],
+      "model": "models/welder.glb",
+      "symbol": "symbols/welder.svg"
+    },
+    {
+      "key": "air_compressor",
+      "category": "appliance",
+      "names": {
+        "en": "Air compressor",
+        "de": "Kompressor"
+      },
+      "spoken": {
+        "en": "Mobile air compressor with a horizontal tank on wheels",
+        "de": "Fahrbarer Kompressor mit liegendem Kessel"
+      },
+      "size": {
+        "width": 0.8,
+        "depth": 0.4,
+        "height": 0.75
+      },
+      "resize": {
+        "width": [
+          0.5,
+          1.5
+        ],
+        "depth": [
+          0.3,
+          0.6
+        ],
+        "height": [
+          0.5,
+          1.1
+        ]
+      },
+      "placement": {
+        "rule": "free"
+      },
+      "model": "models/air-compressor.glb",
+      "symbol": "symbols/air-compressor.svg"
+    },
+    {
+      "key": "air_outlet",
+      "category": "other",
+      "names": {
+        "en": "Compressed-air outlet",
+        "de": "Druckluft-Entnahmestelle"
+      },
+      "spoken": {
+        "en": "Compressed-air outlet on the wall with a valve and a quick coupling, fed by a fixed pipe",
+        "de": "Druckluft-Entnahmestelle an der Wand mit Ventil und Schnellkupplung, gespeist über eine feste Leitung"
+      },
+      "size": {
+        "width": 0.1,
+        "depth": 0.07,
+        "height": 0.3,
+        "elevation": 1.2
+      },
+      "resize": {
+        "height": [
+          0.2,
+          0.6
+        ]
+      },
+      "placement": {
+        "rule": "at-wall"
+      },
+      "moving": [
+        {
+          "node": "valve_lever",
+          "names": {
+            "en": "Valve",
+            "de": "Ventil"
+          },
+          "motion": "swing",
+          "axis": "z",
+          "open": 90
+        }
+      ],
+      "model": "models/air-outlet.glb",
+      "symbol": "symbols/air-outlet.svg"
+    },
+    {
+      "key": "gas_cylinder",
+      "category": "other",
+      "names": {
+        "en": "Gas cylinder",
+        "de": "Gasflasche"
+      },
+      "spoken": {
+        "en": "Tall gas cylinder, its shoulder coloured by the gas it holds",
+        "de": "Hohe Gasflasche, die Schulter in der Farbe des Gases"
+      },
+      "size": {
+        "width": 0.23,
+        "depth": 0.23,
+        "height": 1.55
+      },
+      "resize": {
+        "width": [
+          0.14,
+          0.3
+        ],
+        "depth": [
+          0.14,
+          0.3
+        ],
+        "height": [
+          0.6,
+          1.8
+        ]
+      },
+      "placement": {
+        "rule": "free"
+      },
+      "modelFit": "uniform",
+      "variants": [
+        {
+          "key": "mixed",
+          "names": {
+            "en": "Shielding gas (argon/CO₂)",
+            "de": "Schutzgas (Argon/CO₂)"
+          },
+          "model": "models/gas-cylinder-mixed.glb"
+        },
+        {
+          "key": "argon",
+          "names": {
+            "en": "Argon",
+            "de": "Argon"
+          },
+          "model": "models/gas-cylinder-argon.glb"
+        },
+        {
+          "key": "co2",
+          "names": {
+            "en": "Carbon dioxide (CO₂)",
+            "de": "Kohlendioxid (CO₂)"
+          },
+          "model": "models/gas-cylinder-co2.glb"
+        },
+        {
+          "key": "oxygen",
+          "names": {
+            "en": "Oxygen",
+            "de": "Sauerstoff"
+          },
+          "model": "models/gas-cylinder-oxygen.glb"
+        },
+        {
+          "key": "acetylene",
+          "names": {
+            "en": "Acetylene",
+            "de": "Acetylen"
+          },
+          "model": "models/gas-cylinder-acetylene.glb"
+        },
+        {
+          "key": "nitrogen",
+          "names": {
+            "en": "Nitrogen",
+            "de": "Stickstoff"
+          },
+          "model": "models/gas-cylinder-nitrogen.glb"
+        }
+      ],
+      "model": "models/gas-cylinder-mixed.glb",
+      "symbol": "symbols/gas-cylinder.svg"
+    },
+    {
+      "key": "propane_bottle",
+      "category": "other",
+      "names": {
+        "en": "Propane bottle",
+        "de": "Propangasflasche"
+      },
+      "spoken": {
+        "en": "Propane bottle of 11 kilograms with a collar around the valve",
+        "de": "Propangasflasche mit 11 Kilogramm und Schutzkragen um das Ventil"
+      },
+      "size": {
+        "width": 0.3,
+        "depth": 0.3,
+        "height": 0.59
+      },
+      "resize": {
+        "width": [
+          0.2,
+          0.35
+        ],
+        "depth": [
+          0.2,
+          0.35
+        ],
+        "height": [
+          0.4,
+          0.9
+        ]
+      },
+      "placement": {
+        "rule": "free"
+      },
+      "modelFit": "uniform",
+      "colours": [
+        {
+          "slot": "bottle",
+          "names": {
+            "en": "Bottle",
+            "de": "Flasche"
+          },
+          "options": [
+            {
+              "key": "grey",
+              "names": {
+                "en": "Grey",
+                "de": "Grau"
+              },
+              "value": "#8c9096"
+            },
+            {
+              "key": "red",
+              "names": {
+                "en": "Red",
+                "de": "Rot"
+              },
+              "value": "#b3261e"
+            }
+          ]
+        }
+      ],
+      "model": "models/propane-bottle.glb",
+      "symbol": "symbols/propane-bottle.svg"
+    }
+  ]
+}

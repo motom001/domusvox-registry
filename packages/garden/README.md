@@ -1,12 +1,19 @@
 # Garden
 
-A carport to drag out like any object, a well pump for garden watering, and a watering controller at the garden tap that later shows how much water went through.
+A carport to drag out like any object, a mailbox column, lamp post, stone fountain, wheelie bins and a bin store, a patio heater, a well pump and a watering controller at the garden tap that later shows how much water went through.
 
 | Element | Category | Size (width × depth × height) | Placement |
 | --- | --- | --- | --- |
+| Stone fountain with tap | decor | 0.7 × 0.75 × 1 m | free |
+| Garden lamp post with lanterns | lighting | 0.75 × 0.5 × 2.2 m | free |
+| Mailbox column | other | 0.4 × 0.32 × 1.6 m | free |
 | Carport | other | 3 × 5 × 2.4 m | free |
 | Well pump | appliance | 0.45 × 0.25 × 0.35 m | free |
 | Watering controller at the tap | appliance | 0.09 × 0.12 × 0.2 m, at 0.5 m | at-wall |
+| Wheelie bin 240 l | other | 0.58 × 0.73 × 1.07 m | free |
+| Wheelie bin 120 l | other | 0.48 × 0.55 × 0.93 m | free |
+| Bin store with slatted screen | other | 3 × 1.2 × 1.6 m | free |
+| Patio heater | heating | 0.8 × 0.8 × 2.2 m | free |
 
 Generic shapes without brands. Sizes can be changed where the element allows it.
 

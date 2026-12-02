@@ -1,5 +1,5 @@
 // Writes elements.json, models and symbols of a package built in this folder.
-// Usage: node tools/models/build.mjs <furniture_home|electrical|appliances|building_services|solar|garden|seasonal>
+// Usage: node tools/models/build.mjs <furniture_home|electrical|appliances|building_services|solar|garden|seasonal|workshop>
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";

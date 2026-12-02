@@ -15,6 +15,7 @@ Where sockets, switches, lights and sensors are, so the plan shows where to plug
 | Wall light, wall uplight for indirect light | lighting | at the wall, 1.8 m above the floor |
 | Wall light with stained-glass shade | lighting | at the wall, 1.6 m above the floor |
 | LED strip, 10 cm to 10 m | lighting | at the wall, 2.3 m above the floor (e.g. in a cove) |
+| Damp-proof batten light | lighting | wall or ceiling, 2.2 m above the floor |
 | Junction box | electrical | wall, at 2 m |
 | Smoke alarm | electrical | ceiling |
 | Carbon monoxide alarm | electrical | ceiling |
