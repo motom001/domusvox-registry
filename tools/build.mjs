@@ -78,12 +78,24 @@ export function catalogFrom(versions, created) {
         elements: v.elements,
         size: v.size,
         sha256: v.sha256,
-        url: v.url,
+        url: currentUrl(v.url),
         published: v.published,
       })),
     };
   });
   return { format: 1, created, site: SITE, packages };
+}
+
+/** Where the catalogue was published before registry.domusvox.de; the files kept their paths below it. */
+const OLD_SITES = ["https://motom001.github.io/domusvox-registry"];
+
+/**
+ * Archives published earlier keep their path, but the catalogue now lives at
+ * SITE, and DomusVox only accepts archives below the catalogue's site.
+ */
+export function currentUrl(url) {
+  for (const old of OLD_SITES) if (url.startsWith(`${old}/`)) return SITE + url.slice(old.length);
+  return url;
 }
 
 function escapeHtml(text) {
