@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "created": "2026-12-02T08:39:02Z",
+  "created": "2026-12-02T08:53:08Z",
   "site": "https://motom001.github.io/domusvox-registry",
   "packages": [
     {
@@ -289,8 +289,8 @@
         "de": "Elektroinstallation"
       },
       "description": {
-        "en": "Sockets, switches, network and junction boxes; ceiling light and fan, chandelier, pendants, spots, wall lights, LED strips, a glowing glass figure; smoke and CO alarms, doorbell push, presence, motion, water leak and climate sensors. Each at its usual height.",
-        "de": "Steckdosen, Schalter, Netzwerk- und Abzweigdosen; Deckenventilator mit wahlweiser Leuchte, Kronleuchter, Pendel, Strahler, Wandleuchten, LED-Leisten und eine leuchtende Glasfigur; Rauch- und CO-Melder, Klingeltaster, Präsenz-, Bewegungs-, Wasser- und Klimasensoren. Jeweils in der üblichen Höhe."
+        "en": "Sockets, switches, network and junction boxes; ceiling light and fan, chandelier, pendants, spots, wall lights, LED strips, a glowing glass figure; smoke and CO alarms, doorbell push, presence, motion, water leak and climate sensors; a wall tablet. Each at its usual height.",
+        "de": "Steckdosen, Schalter, Netzwerk- und Abzweigdosen; Deckenventilator mit Leuchte, Kronleuchter, Pendel, Strahler, Wandleuchten, LED-Leisten und eine leuchtende Glasfigur; Rauch- und CO-Melder, Klingeltaster, Präsenz-, Bewegungs-, Wasser- und Klimasensoren; Wand-Tablet. Jeweils in üblicher Höhe."
       },
       "licence": "CC0-1.0",
       "authors": [
@@ -299,8 +299,29 @@
           "url": "https://github.com/motom001/domusvox"
         }
       ],
-      "latest": "2.2.3",
+      "latest": "2.3.0",
       "versions": [
+        {
+          "version": "2.3.0",
+          "domusvox": ">=0.4.0",
+          "dependencies": {
+            "basis": ">=1.0.0"
+          },
+          "extends": null,
+          "replaces": {},
+          "network": [],
+          "regions": [
+            "*"
+          ],
+          "elements": 22,
+          "size": {
+            "download": 144243,
+            "unpacked": 621237
+          },
+          "sha256": "0b62f3ea1fc4ac82d6ae49a315abc5e082af622322798b1aec86a2e1f14c5e55",
+          "url": "https://motom001.github.io/domusvox-registry/packages/electrical/electrical-2.3.0.zip",
+          "published": "2026-12-02T08:53:08Z"
+        },
         {
           "version": "2.2.3",
           "domusvox": ">=0.4.0",
