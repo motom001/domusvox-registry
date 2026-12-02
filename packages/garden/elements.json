@@ -886,6 +886,42 @@
       ],
       "model": "models/patio-heater.glb",
       "symbol": "symbols/patio-heater.svg"
+    },
+    {
+      "key": "potting_table",
+      "category": "table",
+      "names": {
+        "en": "Potting table",
+        "de": "Pflanztisch"
+      },
+      "spoken": {
+        "en": "Wooden potting table with a zinc top and two shelves below, 90 centimetres wide",
+        "de": "Pflanztisch aus Holz mit Zinkauflage und zwei Ablagen darunter, 90 Zentimeter breit"
+      },
+      "size": {
+        "width": 0.9,
+        "depth": 0.45,
+        "height": 0.95
+      },
+      "resize": {
+        "width": [
+          0.6,
+          1.6
+        ],
+        "depth": [
+          0.35,
+          0.7
+        ],
+        "height": [
+          0.8,
+          1.2
+        ]
+      },
+      "placement": {
+        "rule": "free"
+      },
+      "model": "models/potting-table.glb",
+      "symbol": "symbols/potting-table.svg"
     }
   ]
 }

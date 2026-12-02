@@ -286,13 +286,36 @@ function patioHeater({ w, h }) {
   return m;
 }
 
+/** A potting table: wooden frame, a zinc-covered top with a raised rim at the back and sides, two slatted shelves below. Front is +Z. */
+function pottingTable({ w, h, d }) {
+  const m = new Model();
+  const leg = 0.045;
+  const top = h - 0.1; // the worktop; the rim rises above it
+  for (const sx of [-1, 1]) {
+    for (const sz of [-1, 1]) {
+      const [x, z] = [sx * (w / 2 - leg / 2), sz * (d / 2 - leg / 2)];
+      m.box("metal", { x, y: 0, z, w: leg + 0.006, h: 0.04, d: leg + 0.006 }); // metal shoe
+      m.box("wood", { x, y: 0.03, z, w: leg, h: (sz < 0 ? h - 0.01 : top) - 0.03, d: leg });
+    }
+  }
+  m.box("wood", { y: top - 0.03, w: w - 2 * leg - 0.002, h: 0.03, d: d - 0.002 }); // top board
+  m.box("metal", { y: top, w: w + 0.01, h: 0.004, d: d + 0.01 }); // zinc sheet
+  m.box("metal", { y: top + 0.004, z: -d / 2 + 0.005 - 0.004, w: w + 0.01, h: h - top - 0.004, d: 0.012 }); // rim at the back
+  for (const sx of [-1, 1]) m.box("metal", { x: sx * (w / 2 + 0.005 - 0.006), y: top + 0.004, z: 0.003, w: 0.012, h: 0.05, d: d - 0.016 }); // rims at the sides
+  for (const y of [0.12, top * 0.5]) {
+    for (let i = 0; i < 5; i++) m.box("wood", { y, z: -d / 2 + leg + 0.002 + (i + 0.5) * ((d - 2 * leg - 0.004) / 5), w: w - 2 * leg - 0.002, h: 0.02, d: (d - 2 * leg) / 5 - 0.012 }); // slats
+    for (const sz of [-1, 1]) m.box("wood", { y: y - 0.04, z: sz * (d / 2 - leg - 0.01), w: w - 2 * leg - 0.002, h: 0.04, d: 0.02 }); // rails
+  }
+  return m;
+}
+
 export const manifest = packageManifest({
   id: "garden",
-  version: "1.4.1",
+  version: "1.5.0",
   name: { en: "Garden", de: "Garten" },
   description: {
-    en: "Carport, mailbox column with doorbell and intercom, lamp post with lanterns, stone fountain with tap, wheelie bins and a screened bin store, patio heater, well pump and a watering controller at the garden tap.",
-    de: "Carport, Briefkastensäule mit Klingel und Sprechanlage, Gartenlaterne, Steinbrunnen mit Wasserhahn, Mülltonnen und Müllplatz mit Sichtschutz, Heizpilz, Brunnenpumpe und Bewässerungssteuerung am Gartenwasserhahn.",
+    en: "Carport, mailbox column with doorbell and intercom, lamp post with lanterns, stone fountain with tap, wheelie bins and a screened bin store, potting table, patio heater, well pump and a watering controller at the garden tap.",
+    de: "Carport, Briefkastensäule mit Klingel und Sprechanlage, Gartenlaterne, Steinbrunnen mit Wasserhahn, Mülltonnen und Müllplatz mit Sichtschutz, Pflanztisch, Heizpilz, Brunnenpumpe und Bewässerungssteuerung am Gartenwasserhahn.",
   },
 });
 
@@ -452,4 +475,16 @@ export const elements = [
     build: patioHeater,
     symbol: svg("Patio heater", `${circle(50, 50, 46)}\n${circle(50, 50, 14, ' fill="currentColor"')}`),
   },
+  {
+    key: "potting_table",
+    category: "table",
+    names: { en: "Potting table", de: "Pflanztisch" },
+    spoken: { en: "Wooden potting table with a zinc top and two shelves below, 90 centimetres wide", de: "Pflanztisch aus Holz mit Zinkauflage und zwei Ablagen darunter, 90 Zentimeter breit" },
+    size: { width: 0.9, depth: 0.45, height: 0.95 },
+    resize: { width: [0.6, 1.6], depth: [0.35, 0.7], height: [0.8, 1.2] },
+    placement: { rule: "free" },
+    build: pottingTable,
+    symbol: svg("Potting table", `${rect(2, 2, 96, 96)}\n<path d="M2 8 H98" stroke-width="6"/>\n<path d="M10 30 H90 M10 50 H90 M10 70 H90" stroke-width="1"/>`),
+  },
+
 ];
