@@ -124,7 +124,17 @@ function rainShower({ w, h, d }) {
   const m = new Model();
   m.box("metal", { y: 0, w, h: h * 0.4, d });
   m.box("grey", { y: -0.001, w: w - 0.02, h: 0.002, d: d - 0.02 }); // nozzle plate
-  m.box("metal", { y: h * 0.4, w: w * 0.25, h: h * 0.6, d: d * 0.25 }); // ceiling mount
+  // rows of silicone nozzles
+  const n = Math.max(4, Math.round(w / 0.045));
+  const k = Math.max(4, Math.round(d / 0.045));
+  for (let i = 0; i < n; i++) {
+    for (let j = 0; j < k; j++) {
+      const x = -w / 2 + 0.025 + ((w - 0.05) * i) / (n - 1);
+      const z = -d / 2 + 0.025 + ((d - 0.05) * j) / (k - 1);
+      m.cylinder("dark", { x, y: -0.004, z, r: 0.003, h: 0.003, segments: 4 });
+    }
+  }
+  m.cylinder("metal", { y: h * 0.4, r: Math.min(w, d) * 0.12, h: h * 0.6, segments: 20 }); // ceiling mount
   return m;
 }
 
@@ -218,7 +228,7 @@ function hotWaterTank({ w, h, d }) {
 
 export const manifest = packageManifest({
   id: "building_services",
-  version: "1.1.0",
+  version: "1.1.1",
   name: { en: "Building services", de: "Haustechnik" },
   description: {
     en: "Radiator with a classic or smart thermostat, fuse box, meters, instant water heater and hot water tank, water, washing machine and gas connections, floor drain, Wi-Fi access point, network switch, NAS and shower heads.",

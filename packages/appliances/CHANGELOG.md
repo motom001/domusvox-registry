@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.3
+
+- Robot vacuum with a bevelled body, front bumper, laser turret and side brush.
+
 ## 1.0.2
 
 - Rounder shapes for the kettle and the smart speaker.
