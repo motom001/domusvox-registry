@@ -1,0 +1,39 @@
+{
+  "id": "garden",
+  "publisher": "domusvox",
+  "kind": "elements",
+  "version": "1.4.0",
+  "name": {
+    "en": "Garden",
+    "de": "Garten"
+  },
+  "description": {
+    "en": "Carport, mailbox column with doorbell and intercom, lamp post with lanterns, stone fountain with tap, wheelie bins and a screened bin store, patio heater, well pump and a watering controller at the garden tap.",
+    "de": "Carport, Briefkastensäule mit Klingel und Sprechanlage, Gartenlaterne, Steinbrunnen mit Wasserhahn, Mülltonnen und Müllplatz mit Sichtschutz, Heizpilz, Brunnenpumpe und Bewässerungssteuerung am Gartenwasserhahn."
+  },
+  "licence": "CC0-1.0",
+  "authors": [
+    {
+      "name": "DomusVox contributors",
+      "url": "https://github.com/motom001/domusvox"
+    }
+  ],
+  "domusvox": ">=0.4.0",
+  "dependencies": {
+    "basis": ">=1.0.0"
+  },
+  "extends": null,
+  "replaces": {},
+  "network": [],
+  "regions": [
+    "*"
+  ],
+  "elements": 10,
+  "size": {
+    "download": 133080,
+    "unpacked": 748602
+  },
+  "sha256": "6ecf42f26f66fff2c1ea71ad88183268b4ee1b774f11d46cbcc4326235109e0c",
+  "url": "https://motom001.github.io/domusvox-registry/packages/garden/garden-1.4.0.zip",
+  "published": "2026-12-02T10:04:34Z"
+}
