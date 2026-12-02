@@ -125,13 +125,13 @@ function rainShower({ w, h, d }) {
   m.box("metal", { y: 0, w, h: h * 0.4, d });
   m.box("grey", { y: -0.001, w: w - 0.02, h: 0.002, d: d - 0.02 }); // nozzle plate
   // rows of silicone nozzles
-  const n = Math.max(4, Math.round(w / 0.03));
-  const k = Math.max(4, Math.round(d / 0.03));
+  const n = Math.max(4, Math.round(w / 0.045));
+  const k = Math.max(4, Math.round(d / 0.045));
   for (let i = 0; i < n; i++) {
     for (let j = 0; j < k; j++) {
       const x = -w / 2 + 0.025 + ((w - 0.05) * i) / (n - 1);
       const z = -d / 2 + 0.025 + ((d - 0.05) * j) / (k - 1);
-      m.cylinder("dark", { x, y: -0.004, z, r: 0.003, h: 0.003, segments: 6 });
+      m.cylinder("dark", { x, y: -0.004, z, r: 0.003, h: 0.003, segments: 4 });
     }
   }
   m.cylinder("metal", { y: h * 0.4, r: Math.min(w, d) * 0.12, h: h * 0.6, segments: 20 }); // ceiling mount
