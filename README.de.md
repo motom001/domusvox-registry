@@ -1,6 +1,6 @@
 # domusvox-registry
 
-Der Paketkatalog von [DomusVox](https://github.com/motom001/domusvox): Möbel, Bauelemente wie Türen, Fenster und Kamine mit ihren Platzierungsregeln, Materialien und Stile. DomusVox installiert sie unter **Werkbank → Pakete**. Das Konzept steht in [DomusVox, Kapitel 12: Pakete und die Registry](https://help.domusvox.de/de/concept/12-packages/) (Entscheidung D50).
+Der Paketkatalog von [DomusVox](https://github.com/motom001/domusvox): Möbel, Bauelemente wie Türen, Fenster und Kamine mit ihren Platzierungsregeln, Materialien und Stile. DomusVox installiert sie unter **Werkbank → Pakete**. Das Konzept steht in [DomusVox, Kapitel 12: Pakete und die Registry](https://app.domusvox.de/help/de/concept/12-packages/) (Entscheidung D50).
 
 [English](README.md)
 

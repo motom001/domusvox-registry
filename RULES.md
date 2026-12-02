@@ -35,7 +35,7 @@ Only licences that can be passed on together with an Apache-2.0 project and with
 
 - Name the original source in `source` and the authors in `authors`.
 - Every model from a third party must have its licence stated on the source's own page. Collections whose licence differs per model (Sketchfab, Objaverse, 3D Warehouse) are not taken over in bulk.
-- Recommended sources: Kenney, KayKit, Quaternius, Poly Haven, ambientCG (CC0); Zsky interior props (CC BY 4.0). Details in the [concept](https://help.domusvox.de/concept/12-packages/#reusable-catalogues).
+- Recommended sources: Kenney, KayKit, Quaternius, Poly Haven, ambientCG (CC0); Zsky interior props (CC BY 4.0). Details in the [concept](https://app.domusvox.de/help/concept/12-packages/#reusable-catalogues).
 
 ## What a package may contain
 
