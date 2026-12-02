@@ -563,6 +563,329 @@
       },
       "model": "models/watering-controller.glb",
       "symbol": "symbols/watering-controller.svg"
+    },
+    {
+      "key": "wheelie_bin_240",
+      "category": "other",
+      "names": {
+        "en": "Wheelie bin 240 l",
+        "de": "Mülltonne 240 l"
+      },
+      "spoken": {
+        "en": "Wheelie bin for 240 litres with a hinged lid in the colour of its waste",
+        "de": "Mülltonne für 240 Liter mit Klappdeckel in der Farbe ihrer Abfallart"
+      },
+      "size": {
+        "width": 0.58,
+        "depth": 0.73,
+        "height": 1.07
+      },
+      "resize": {
+        "width": [
+          0.45,
+          0.7
+        ],
+        "depth": [
+          0.5,
+          0.9
+        ],
+        "height": [
+          0.8,
+          1.2
+        ]
+      },
+      "placement": {
+        "rule": "free"
+      },
+      "colours": [
+        {
+          "slot": "lid",
+          "names": {
+            "en": "Lid",
+            "de": "Deckel"
+          },
+          "options": [
+            {
+              "key": "grey",
+              "names": {
+                "en": "Grey (residual waste)",
+                "de": "Grau (Restmüll)"
+              },
+              "value": "#55595e"
+            },
+            {
+              "key": "black",
+              "names": {
+                "en": "Black (residual waste)",
+                "de": "Schwarz (Restmüll)"
+              },
+              "value": "#1d1e20"
+            },
+            {
+              "key": "blue",
+              "names": {
+                "en": "Blue (paper)",
+                "de": "Blau (Papier)"
+              },
+              "value": "#1f5fae"
+            },
+            {
+              "key": "brown",
+              "names": {
+                "en": "Brown (organic)",
+                "de": "Braun (Bio)"
+              },
+              "value": "#6b4426"
+            },
+            {
+              "key": "yellow",
+              "names": {
+                "en": "Yellow (recycling)",
+                "de": "Gelb (Wertstoffe)"
+              },
+              "value": "#f2c200"
+            },
+            {
+              "key": "green",
+              "names": {
+                "en": "Green",
+                "de": "Grün"
+              },
+              "value": "#2f7a3a"
+            },
+            {
+              "key": "red",
+              "names": {
+                "en": "Red",
+                "de": "Rot"
+              },
+              "value": "#b3261e"
+            }
+          ]
+        }
+      ],
+      "moving": [
+        {
+          "node": "lid",
+          "names": {
+            "en": "Lid",
+            "de": "Deckel"
+          },
+          "motion": "swing",
+          "axis": "x",
+          "open": -100
+        }
+      ],
+      "model": "models/wheelie-bin-240.glb",
+      "symbol": "symbols/wheelie-bin-240.svg"
+    },
+    {
+      "key": "wheelie_bin_120",
+      "category": "other",
+      "names": {
+        "en": "Wheelie bin 120 l",
+        "de": "Mülltonne 120 l"
+      },
+      "spoken": {
+        "en": "Small wheelie bin for 120 litres with a hinged lid in the colour of its waste",
+        "de": "Kleine Mülltonne für 120 Liter mit Klappdeckel in der Farbe ihrer Abfallart"
+      },
+      "size": {
+        "width": 0.48,
+        "depth": 0.55,
+        "height": 0.93
+      },
+      "resize": {
+        "width": [
+          0.4,
+          0.6
+        ],
+        "depth": [
+          0.45,
+          0.7
+        ],
+        "height": [
+          0.75,
+          1.05
+        ]
+      },
+      "placement": {
+        "rule": "free"
+      },
+      "colours": [
+        {
+          "slot": "lid",
+          "names": {
+            "en": "Lid",
+            "de": "Deckel"
+          },
+          "options": [
+            {
+              "key": "grey",
+              "names": {
+                "en": "Grey (residual waste)",
+                "de": "Grau (Restmüll)"
+              },
+              "value": "#55595e"
+            },
+            {
+              "key": "black",
+              "names": {
+                "en": "Black (residual waste)",
+                "de": "Schwarz (Restmüll)"
+              },
+              "value": "#1d1e20"
+            },
+            {
+              "key": "blue",
+              "names": {
+                "en": "Blue (paper)",
+                "de": "Blau (Papier)"
+              },
+              "value": "#1f5fae"
+            },
+            {
+              "key": "brown",
+              "names": {
+                "en": "Brown (organic)",
+                "de": "Braun (Bio)"
+              },
+              "value": "#6b4426"
+            },
+            {
+              "key": "yellow",
+              "names": {
+                "en": "Yellow (recycling)",
+                "de": "Gelb (Wertstoffe)"
+              },
+              "value": "#f2c200"
+            },
+            {
+              "key": "green",
+              "names": {
+                "en": "Green",
+                "de": "Grün"
+              },
+              "value": "#2f7a3a"
+            },
+            {
+              "key": "red",
+              "names": {
+                "en": "Red",
+                "de": "Rot"
+              },
+              "value": "#b3261e"
+            }
+          ]
+        }
+      ],
+      "moving": [
+        {
+          "node": "lid",
+          "names": {
+            "en": "Lid",
+            "de": "Deckel"
+          },
+          "motion": "swing",
+          "axis": "x",
+          "open": -100
+        }
+      ],
+      "model": "models/wheelie-bin-120.glb",
+      "symbol": "symbols/wheelie-bin-120.svg"
+    },
+    {
+      "key": "bin_shelter",
+      "category": "other",
+      "names": {
+        "en": "Bin store with slatted screen",
+        "de": "Müllplatz mit Sichtschutz"
+      },
+      "spoken": {
+        "en": "Bin store, 3 metres wide, screened by wooden slats on three sides and open at the front",
+        "de": "Müllplatz, 3 Meter breit, an drei Seiten mit Holzlamellen verkleidet und vorne offen"
+      },
+      "size": {
+        "width": 3,
+        "depth": 1.2,
+        "height": 1.6
+      },
+      "resize": {
+        "width": [
+          1,
+          6
+        ],
+        "depth": [
+          0.8,
+          2
+        ],
+        "height": [
+          1.2,
+          2.2
+        ]
+      },
+      "placement": {
+        "rule": "free"
+      },
+      "optional": [
+        {
+          "node": "roof",
+          "names": {
+            "en": "Roof",
+            "de": "Dach"
+          },
+          "on": true
+        }
+      ],
+      "model": "models/bin-shelter.glb",
+      "symbol": "symbols/bin-shelter.svg"
+    },
+    {
+      "key": "patio_heater",
+      "category": "heating",
+      "names": {
+        "en": "Patio heater",
+        "de": "Heizpilz"
+      },
+      "spoken": {
+        "en": "Gas patio heater, 2.2 metres high, with a wide hood over the flame",
+        "de": "Gas-Heizpilz, 2,2 Meter hoch, mit breitem Schirm über der Flamme"
+      },
+      "size": {
+        "width": 0.8,
+        "depth": 0.8,
+        "height": 2.2
+      },
+      "resize": {
+        "width": [
+          0.5,
+          1
+        ],
+        "depth": [
+          0.5,
+          1
+        ],
+        "height": [
+          1.8,
+          2.5
+        ]
+      },
+      "placement": {
+        "rule": "free"
+      },
+      "modelFit": "uniform",
+      "optional": [
+        {
+          "node": "flame",
+          "names": {
+            "en": "Heating",
+            "de": "Heizt"
+          },
+          "on": false
+        }
+      ],
+      "model": "models/patio-heater.glb",
+      "symbol": "symbols/patio-heater.svg"
     }
   ]
 }

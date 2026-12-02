@@ -210,13 +210,89 @@ function mailboxColumnModel({ w, h, d }, boxes) {
   return m;
 }
 
+/** A wheelie bin: tapering body, rim, hinged lid (colour slot "lid"), wheels and handle at the back. Front is +Z. */
+function wheelieBin({ w, h, d }) {
+  const m = new Model();
+  const r = Math.min(0.1, h * 0.1); // wheel radius
+  const top = h - 0.045; // top of the rim
+  const bz = 0.02; // the body sits a little forward of the wheels
+  m.box("dark", { y: 0.03, z: bz, w: w * 0.84, h: top * 0.55, d: d * 0.8 }); // lower body, reaches into the upper one
+  m.box("dark", { y: top * 0.5, z: bz, w: w * 0.9, h: top * 0.5 - 0.04, d: d * 0.88 });
+  const rimD = d - 0.05;
+  const rimZ = 0.025;
+  m.box("dark", { y: top - 0.04, z: rimZ, w: w - 0.01, h: 0.04, d: rimD }); // rim
+  const back = rimZ - rimD / 2;
+  m.part("lid", [0, top, back], () => {
+    m.box("lid", { y: top + 0.001, z: back + (d - 0.03) / 2 - 0.005, w, h: 0.035, d: d - 0.03 });
+    m.box("lid", { y: top + 0.036, z: back + (d - 0.03) / 2, w: w * 0.8, h: 0.008, d: d * 0.75 }); // raised panel
+    m.box("lid", { y: top - 0.03, z: back + d - 0.03 - 0.005 + 0.008, w: w * 0.35, h: 0.05, d: 0.016 }); // grip at the front
+  });
+  // handle bar at the back, on two brackets
+  for (const s of [-1, 1]) m.box("dark", { x: s * w * 0.32, y: top - 0.13, z: back - 0.02, w: 0.04, h: 0.1, d: 0.05 });
+  m.cylinder("dark", { x: -w * 0.4, y: top - 0.1, z: back - 0.05, r: 0.016, h: w * 0.8, axis: "x", segments: 10 });
+  // wheels and axle
+  const wz = -d / 2 + r;
+  m.cylinder("grey", { x: -w / 2 + 0.03, y: r, z: wz, r: 0.014, h: w - 0.06, axis: "x", segments: 8 });
+  for (const x of [-w / 2, w / 2 - 0.055]) m.cylinder("dark", { x, y: r, z: wz, r, h: 0.055, axis: "x", segments: 18 });
+  m.box("dark", { y: 0, z: bz + d * 0.4 - 0.04, w: w * 0.6, h: 0.03, d: 0.05 }); // front foot
+  return m;
+}
+
+/** A screened bin store: posts and horizontal slats on three sides, open at the front, an optional roof. */
+function binShelter({ w, h, d }) {
+  const m = new Model();
+  const post = 0.09;
+  const slat = 0.07;
+  const gap = 0.025;
+  const beam = 0.1;
+  const px = w / 2 - 0.02 - post / 2; // posts stand inside the slats
+  const pz = d / 2 - post / 2;
+  const backZ = -d / 2 + 0.02 + post / 2;
+  for (const x of [-px, 0, px]) m.box("woodDark", { x, y: 0, z: backZ, w: post, h: h - beam, d: post });
+  for (const x of [-px, px]) m.box("woodDark", { x, y: 0, z: pz, w: post, h: h - beam, d: post });
+  // slats: back wall between the side walls, side walls over the whole depth
+  for (let y = 0.06; y + slat < h - beam - 0.02; y += slat + gap) {
+    m.box("woodDark", { y, z: -d / 2 + 0.01, w: w - 0.046, h: slat, d: 0.02 });
+    for (const s of [-1, 1]) m.box("woodDark", { x: s * (w / 2 - 0.01), y, z: 0.005, w: 0.02, h: slat, d: d - 0.01 });
+  }
+  // beams around the top
+  m.box("woodDark", { y: h - beam, z: backZ, w: w - 0.04, h: beam - 0.02, d: post });
+  m.box("woodDark", { y: h - beam, z: pz, w: w - 0.04, h: beam - 0.02, d: post });
+  for (const x of [-px, px]) m.box("woodDark", { x, y: h - beam, z: (backZ + pz) / 2, w: post, h: beam - 0.021, d: pz - backZ - post - 0.002 });
+  m.part("roof", [0, h - 0.02, 0], () => {
+    m.box("glass", { y: h - 0.02 + 0.001, w: w + 0.06, h: 0.012, d: d + 0.08, z: 0.02 }); // clear corrugated sheet
+    for (const x of [-w / 4, w / 4]) m.box("woodDark", { x, y: h - beam, z: (backZ + pz) / 2, w: 0.06, h: beam - 0.021, d: pz - backZ - post - 0.002 }); // rafters
+  });
+  return m;
+}
+
+/** A patio heater: round foot with the gas bottle housing, pole, burner head and a wide reflector hood. */
+function patioHeater({ w, h }) {
+  const m = new Model();
+  const r = w / 2;
+  m.cylinder("metal", { y: 0, r: r * 0.6, h: 0.04, segments: 24 }); // foot plate
+  m.cylinder("metal", { y: 0.04, r: r * 0.5, h: 0.75, segments: 24 }); // housing for the bottle
+  m.cylinder("dark", { y: 0.79, r: r * 0.52, h: 0.02, segments: 24 }); // lid of the housing
+  m.cylinder("metal", { y: 0.81, r: 0.035, h: h - 0.81 - 0.3, segments: 12 }); // pole
+  const head = h - 0.3;
+  m.cylinder("dark", { y: head, r: 0.1, h: 0.05, segments: 16 }); // burner
+  m.cylinder("metal", { y: head + 0.05, r: 0.085, h: 0.15, segments: 16 }); // emitter screen
+  m.lathe("metal", { y: h - 0.12, profile: [[0.06, 0], [r, 0.08], [r, 0.095], [0.06, 0.12], [0, 0.12]], segments: 32 }); // reflector
+  m.part("flame", [0, head + 0.05, 0], () => m.cylinder("fire", { y: head + 0.051, r: 0.09, h: 0.147, segments: 16 }));
+  for (let k = 0; k < 3; k++) { // three struts from the burner to the reflector
+    const t = (k / 3) * Math.PI * 2;
+    m.cylinder("metal", { x: Math.cos(t) * 0.1, y: head + 0.05, z: Math.sin(t) * 0.1, r: 0.006, h: h - 0.12 - head - 0.04, segments: 6 });
+  }
+  return m;
+}
+
 export const manifest = packageManifest({
   id: "garden",
-  version: "1.3.0",
+  version: "1.4.0",
   name: { en: "Garden", de: "Garten" },
   description: {
-    en: "A carport with a flat roof, a mailbox column with doorbell and intercom, a garden lamp post with lanterns, a stone fountain with tap, a well pump for garden watering and a watering controller at the garden tap.",
-    de: "Ein Carport mit Flachdach, eine Briefkastensäule mit Klingel und Sprechanlage, eine Gartenlaterne, ein Steinbrunnen, eine Brunnenpumpe für die Gartenbewässerung und eine Bewässerungssteuerung am Gartenwasserhahn.",
+    en: "Carport, mailbox column with doorbell and intercom, lamp post with lanterns, stone fountain with tap, wheelie bins and a screened bin store, patio heater, well pump and a watering controller at the garden tap.",
+    de: "Carport, Briefkastensäule mit Klingel und Sprechanlage, Gartenlaterne, Steinbrunnen mit Wasserhahn, Mülltonnen und Müllplatz mit Sichtschutz, Heizpilz, Brunnenpumpe und Bewässerungssteuerung am Gartenwasserhahn.",
   },
 });
 
@@ -228,6 +304,16 @@ const COLUMN_COLOURS = [
   c("black", "Black", "Schwarz", "#1d1e20"),
   c("corten", "Rust brown", "Rostbraun", "#8a4b2a"),
 ];
+const LID_COLOURS = [
+  c("grey", "Grey (residual waste)", "Grau (Restmüll)", "#55595e"),
+  c("black", "Black (residual waste)", "Schwarz (Restmüll)", "#1d1e20"),
+  c("blue", "Blue (paper)", "Blau (Papier)", "#1f5fae"),
+  c("brown", "Brown (organic)", "Braun (Bio)", "#6b4426"),
+  c("yellow", "Yellow (recycling)", "Gelb (Wertstoffe)", "#f2c200"),
+  c("green", "Green", "Grün", "#2f7a3a"),
+  c("red", "Red", "Rot", "#b3261e"),
+];
+const BIN_SYMBOL = (title) => svg(title, `${rect(10, 14, 80, 80)}\n<path d="M6 14 H94" stroke-width="6"/>\n${circle(22, 6, 5)}\n${circle(78, 6, 5)}`);
 
 export const elements = [
   {
@@ -314,5 +400,56 @@ export const elements = [
     placement: atWall(),
     build: tapController,
     symbol: svg("Watering controller", `<line x1="0" y1="2" x2="100" y2="2"/>\n${rect(30, 20, 40, 50)}\n<path d="M50 2 V20 M50 70 V98" />\n<path d="M40 40 Q50 30 60 40"/>`),
+  },
+  {
+    key: "wheelie_bin_240",
+    category: "other",
+    names: { en: "Wheelie bin 240 l", de: "Mülltonne 240 l" },
+    spoken: { en: "Wheelie bin for 240 litres with a hinged lid in the colour of its waste", de: "Mülltonne für 240 Liter mit Klappdeckel in der Farbe ihrer Abfallart" },
+    size: { width: 0.58, depth: 0.73, height: 1.07 },
+    resize: { width: [0.45, 0.7], depth: [0.5, 0.9], height: [0.8, 1.2] },
+    placement: { rule: "free" },
+    colours: [{ slot: "lid", names: { en: "Lid", de: "Deckel" }, options: LID_COLOURS }],
+    moving: [{ node: "lid", names: { en: "Lid", de: "Deckel" }, motion: "swing", axis: "x", open: -100 }],
+    build: wheelieBin,
+    symbol: BIN_SYMBOL("Wheelie bin 240 l"),
+  },
+  {
+    key: "wheelie_bin_120",
+    category: "other",
+    names: { en: "Wheelie bin 120 l", de: "Mülltonne 120 l" },
+    spoken: { en: "Small wheelie bin for 120 litres with a hinged lid in the colour of its waste", de: "Kleine Mülltonne für 120 Liter mit Klappdeckel in der Farbe ihrer Abfallart" },
+    size: { width: 0.48, depth: 0.55, height: 0.93 },
+    resize: { width: [0.4, 0.6], depth: [0.45, 0.7], height: [0.75, 1.05] },
+    placement: { rule: "free" },
+    colours: [{ slot: "lid", names: { en: "Lid", de: "Deckel" }, options: LID_COLOURS }],
+    moving: [{ node: "lid", names: { en: "Lid", de: "Deckel" }, motion: "swing", axis: "x", open: -100 }],
+    build: wheelieBin,
+    symbol: BIN_SYMBOL("Wheelie bin 120 l"),
+  },
+  {
+    key: "bin_shelter",
+    category: "other",
+    names: { en: "Bin store with slatted screen", de: "Müllplatz mit Sichtschutz" },
+    spoken: { en: "Bin store, 3 metres wide, screened by wooden slats on three sides and open at the front", de: "Müllplatz, 3 Meter breit, an drei Seiten mit Holzlamellen verkleidet und vorne offen" },
+    size: { width: 3.0, depth: 1.2, height: 1.6 },
+    resize: { width: [1.0, 6.0], depth: [0.8, 2.0], height: [1.2, 2.2] },
+    placement: { rule: "free" },
+    optional: [{ node: "roof", names: { en: "Roof", de: "Dach" }, on: true }],
+    build: binShelter,
+    symbol: svg("Bin store", `<path d="M4 96 V4 H96 V96" stroke-width="5"/>\n${rect(14, 14, 18, 22)}\n${rect(38, 14, 18, 22)}\n${rect(62, 14, 18, 22)}`),
+  },
+  {
+    key: "patio_heater",
+    category: "heating",
+    names: { en: "Patio heater", de: "Heizpilz" },
+    spoken: { en: "Gas patio heater, 2.2 metres high, with a wide hood over the flame", de: "Gas-Heizpilz, 2,2 Meter hoch, mit breitem Schirm über der Flamme" },
+    size: { width: 0.8, depth: 0.8, height: 2.2 },
+    resize: { width: [0.5, 1.0], depth: [0.5, 1.0], height: [1.8, 2.5] },
+    placement: { rule: "free" },
+    modelFit: "uniform",
+    optional: [{ node: "flame", names: { en: "Heating", de: "Heizt" }, on: false }],
+    build: patioHeater,
+    symbol: svg("Patio heater", `${circle(50, 50, 46)}\n${circle(50, 50, 14, ' fill="currentColor"')}`),
   },
 ];

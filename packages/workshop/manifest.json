@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "id": "workshop",
+  "publisher": "domusvox",
+  "kind": "elements",
+  "version": "1.0.0",
+  "name": {
+    "en": "Workshop",
+    "de": "Werkstatt"
+  },
+  "description": {
+    "en": "A heavy-duty shelf that also makes a workbench, a pegboard with tools, bench grinder, drill press, welder, compressor with a compressed-air outlet, gas cylinders and a propane bottle.",
+    "de": "Schwerlastregal, auch als Werkbank, Lochwand mit Werkzeug, Schleifbock, Standbohrmaschine, Schweißgerät, Kompressor mit Druckluftanschluss, Gasflaschen und Propanflasche."
+  },
+  "licence": "CC0-1.0",
+  "authors": [
+    {
+      "name": "DomusVox contributors",
+      "url": "https://github.com/motom001/domusvox"
+    }
+  ],
+  "source": "https://github.com/motom001/domusvox-registry/tree/main/tools/models",
+  "domusvox": ">=0.4.0",
+  "dependencies": {
+    "basis": ">=1.0.0"
+  },
+  "extends": null,
+  "content": {
+    "elements": "elements.json"
+  },
+  "network": [],
+  "regions": [
+    "*"
+  ]
+}

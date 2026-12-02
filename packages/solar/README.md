@@ -1,6 +1,6 @@
 # Solar power
 
-Solar modules, inverters and a home battery, so the plan shows your own power plant.
+Solar modules, inverters, a home battery and a wallbox, so the plan shows your own power plant.
 
 | Element | Category | Size (width × depth × height) | Placement |
 | --- | --- | --- | --- |
@@ -8,6 +8,7 @@ Solar modules, inverters and a home battery, so the plan shows your own power pl
 | Balcony solar module | electrical | 1.13 × 0.25 × 1 m | at-wall |
 | Micro inverter | electrical | 0.27 × 0.04 × 0.18 m, at 0.3 m | at-wall |
 | Inverter | electrical | 0.45 × 0.18 × 0.5 m, at 1.2 m | at-wall |
+| Wallbox | electrical | 0.3 × 0.16 × 0.4 m, at 1 m | free |
 | Home battery | electrical | 0.6 × 0.25 × 1 m | at-wall |
 
 Generic shapes without brands. Sizes can be changed where the element allows it.

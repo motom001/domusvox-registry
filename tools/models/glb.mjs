@@ -27,6 +27,19 @@ export const COLOURS = {
   green: [0.12, 0.38, 0.18],
   red: [0.5, 0.07, 0.05],
   blue: [0.15, 0.45, 0.95],
+  // colour slot "lid" of a wheelie bin; residual waste grey by default
+  lid: [0.09, 0.095, 0.1],
+  steel: [0.035, 0.04, 0.045],
+  // colour slot "bottle" of a propane bottle; grey by default
+  bottle: [0.26, 0.28, 0.31],
+  signalBlue: [0.02, 0.12, 0.45],
+  signalRed: [0.55, 0.04, 0.03],
+  signalYellow: [0.9, 0.62, 0.02],
+  // shoulder colours of gas cylinders (EN 1089-3)
+  gasGreen: [0.1, 0.6, 0.12],
+  gasDarkGreen: [0.02, 0.14, 0.05],
+  gasMaroon: [0.22, 0.04, 0.03],
+  gasGrey: [0.3, 0.31, 0.32],
   cell: [0.012, 0.025, 0.07],
   ceramic: [0.02, 0.02, 0.022],
 };

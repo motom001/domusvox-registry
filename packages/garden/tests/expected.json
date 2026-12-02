@@ -5,6 +5,10 @@
     "mailbox_column",
     "carport",
     "well_pump",
-    "watering_controller"
+    "watering_controller",
+    "wheelie_bin_240",
+    "wheelie_bin_120",
+    "bin_shelter",
+    "patio_heater"
   ]
 }

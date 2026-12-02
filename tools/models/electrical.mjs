@@ -320,16 +320,27 @@ function bellPush({ w, h, d }) {
   return m;
 }
 
+/** A damp-proof batten light: grey tray, clear ribbed cover, the tube lit while on. Back is on the wall or ceiling (-Z). */
+function battenLight({ w, h, d }) {
+  const m = new Model();
+  m.box("grey", { y: 0, z: -d / 2 + d * 0.3, w: w - 0.04, h, d: d * 0.6 }); // tray
+  for (const s of [-1, 1]) m.box("grey", { x: s * (w / 2 - 0.02), y: h * 0.1, z: -d / 2 + d * 0.45, w: 0.04, h: h * 0.8, d: d * 0.9 }); // end caps
+  m.box("glass", { y: h * 0.12, z: -d / 2 + d * 0.6 + 0.0005, w: w - 0.081, h: h * 0.76, d: d * 0.4 - 0.001 }); // clear cover
+  m.cylinder("white", { x: -w / 2 + 0.041, y: h / 2, z: -d / 2 + d * 0.65, r: Math.min(h, d) * 0.18, h: w - 0.082, axis: "x", segments: 12 }); // the tube
+  m.part("light", [0, h / 2, 0], () => m.cylinder("lamp", { x: -w / 2 + 0.042, y: h / 2, z: -d / 2 + d * 0.65, r: Math.min(h, d) * 0.2, h: w - 0.084, axis: "x", segments: 12 }));
+  return m;
+}
+
 export const manifest = {
   schema: 1,
   id: "electrical",
   publisher: "domusvox",
   kind: "elements",
-  version: "2.4.0",
+  version: "2.5.0",
   name: { en: "Electrical installation", de: "Elektroinstallation" },
   description: {
-    en: "Sockets, switches, network and junction boxes; ceiling light and fan, chandelier, pendants, spots, wall lights, LED strips, a glowing glass figure; smoke and CO alarms, doorbell push, presence, motion, water leak and climate sensors; a wall tablet. Each at its usual height.",
-    de: "Steckdosen, Schalter, Netzwerk- und Abzweigdosen; Deckenventilator mit Leuchte, Kronleuchter, Pendel, Strahler, Wandleuchten, LED-Leisten und eine leuchtende Glasfigur; Rauch- und CO-Melder, Klingeltaster, Präsenz-, Bewegungs-, Wasser- und Klimasensoren; Wand-Tablet. Jeweils in üblicher Höhe.",
+    en: "Sockets, switches, network and junction boxes; ceiling light and fan, chandelier, pendants, spots, wall lights, LED strips, a batten light, a glowing glass figure; smoke and CO alarms, doorbell push, presence, motion, water leak and climate sensors; a wall tablet. Each at its usual height.",
+    de: "Steckdosen, Schalter, Netzwerk- und Abzweigdosen; Deckenventilator mit Leuchte, Kronleuchter, Pendel, Strahler, Wandleuchten, LED-Leisten, Wannenleuchte, Glasfigur; Rauch- und CO-Melder, Klingeltaster, Präsenz-, Bewegungs-, Wasser- und Klimasensoren; Wand-Tablet. Jeweils in üblicher Höhe.",
   },
   licence: "CC0-1.0",
   authors: [{ name: "DomusVox contributors", url: "https://github.com/motom001/domusvox" }],
@@ -466,6 +477,18 @@ export const elements = [
     placement: wall(),
     build: ledStrip,
     symbol: svg("LED strip", `<line x1="0" y1="2" x2="100" y2="2"/>\n<path d="M4 30 H96" stroke-dasharray="8 6" stroke-width="8"/>`),
+  },
+  {
+    key: "batten_light",
+    category: "lighting",
+    names: { en: "Damp-proof batten light", de: "Feuchtraum-Wannenleuchte" },
+    spoken: { en: "Damp-proof light with a long tube, 1.2 metres, for workshop, garage or cellar, on the wall or the ceiling", de: "Feuchtraum-Leuchte mit langer Röhre, 1,2 Meter, für Werkstatt, Garage oder Keller, an Wand oder Decke" },
+    size: { width: 1.2, depth: 0.09, height: 0.08, elevation: 2.2 },
+    resize: { width: [0.6, 1.6] },
+    placement: wall(),
+    optional: [{ node: "light", names: { en: "Light on", de: "Licht an" }, on: false }],
+    build: battenLight,
+    symbol: svg("Batten light", `<line x1="0" y1="2" x2="100" y2="2"/>\n<rect x="2" y="10" width="96" height="16"/>\n<path d="M8 18 H92" stroke-width="5"/>`),
   },
   {
     key: "smoke_alarm",
