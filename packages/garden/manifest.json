@@ -3,14 +3,14 @@
   "id": "garden",
   "publisher": "domusvox",
   "kind": "elements",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "name": {
     "en": "Garden",
     "de": "Garten"
   },
   "description": {
-    "en": "A carport with a flat roof, a mailbox column with doorbell and intercom, a well pump for garden watering and a watering controller at the garden tap.",
-    "de": "Ein Carport mit Flachdach, eine Briefkastensäule mit Klingel und Sprechanlage, eine Brunnenpumpe für die Gartenbewässerung und eine Bewässerungssteuerung am Gartenwasserhahn."
+    "en": "A carport with a flat roof, a mailbox column with doorbell and intercom, a garden lamp post with lanterns, a stone fountain with tap, a well pump for garden watering and a watering controller at the garden tap.",
+    "de": "Ein Carport mit Flachdach, eine Briefkastensäule mit Klingel und Sprechanlage, eine Gartenlaterne, ein Steinbrunnen, eine Brunnenpumpe für die Gartenbewässerung und eine Bewässerungssteuerung am Gartenwasserhahn."
   },
   "licence": "CC0-1.0",
   "authors": [

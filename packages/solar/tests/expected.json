@@ -4,6 +4,7 @@
     "balcony_solar_module",
     "micro_inverter",
     "inverter",
+    "wallbox",
     "home_battery"
   ]
 }

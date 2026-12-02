@@ -170,7 +170,7 @@
             "additionalProperties": false,
             "properties": {
               "node": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,39}$" },
-              "signal": { "enum": ["ringing", "talking"] },
+              "signal": { "enum": ["ringing", "talking", "charging", "fault", "running"] },
               "names": { "$ref": "#/$defs/texts" }
             }
           }

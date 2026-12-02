@@ -2,6 +2,136 @@
   "schema": 1,
   "elements": [
     {
+      "key": "stone_fountain",
+      "category": "decor",
+      "names": {
+        "en": "Stone fountain with tap",
+        "de": "Steinbrunnen mit Wasserhahn"
+      },
+      "spoken": {
+        "en": "Upright natural stone with a brass tap and a hollowed stone basin in front, about 1 metre high",
+        "de": "Aufrechter Naturstein mit Messing-Wasserhahn und davor ein ausgehöhltes Steinbecken, etwa 1 Meter hoch"
+      },
+      "size": {
+        "width": 0.7,
+        "depth": 0.75,
+        "height": 1
+      },
+      "resize": {
+        "width": [
+          0.4,
+          1.4
+        ],
+        "depth": [
+          0.4,
+          1.4
+        ],
+        "height": [
+          0.6,
+          1.6
+        ]
+      },
+      "placement": {
+        "rule": "free"
+      },
+      "moving": [
+        {
+          "node": "tap_handle",
+          "names": {
+            "en": "Tap",
+            "de": "Wasserhahn"
+          },
+          "motion": "swing",
+          "axis": "y",
+          "open": 90
+        }
+      ],
+      "signals": [
+        {
+          "node": "water",
+          "signal": "running",
+          "names": {
+            "en": "Water running",
+            "de": "Wasser läuft"
+          }
+        }
+      ],
+      "model": "models/stone-fountain.glb",
+      "symbol": "symbols/stone-fountain.svg"
+    },
+    {
+      "key": "lantern_post",
+      "category": "lighting",
+      "names": {
+        "en": "Garden lamp post with lanterns",
+        "de": "Gartenlaterne"
+      },
+      "spoken": {
+        "en": "Nostalgic garden lamp post, 2.2 metres high, with lanterns of leaded glass on curved arms",
+        "de": "Nostalgische Gartenlaterne, 2,2 Meter hoch, mit Bleiglas-Laternen an geschwungenen Armen"
+      },
+      "size": {
+        "width": 0.75,
+        "depth": 0.5,
+        "height": 2.2
+      },
+      "resize": {
+        "width": [
+          0.4,
+          1.2
+        ],
+        "depth": [
+          0.3,
+          0.9
+        ],
+        "height": [
+          1.6,
+          3
+        ]
+      },
+      "placement": {
+        "rule": "free"
+      },
+      "variants": [
+        {
+          "key": "lanterns_3",
+          "names": {
+            "en": "3 lanterns",
+            "de": "3 Laternen"
+          },
+          "model": "models/lantern-post-lanterns-3.glb"
+        },
+        {
+          "key": "lanterns_1",
+          "names": {
+            "en": "1 lantern",
+            "de": "1 Laterne"
+          },
+          "model": "models/lantern-post-lanterns-1.glb"
+        },
+        {
+          "key": "lanterns_2",
+          "names": {
+            "en": "2 lanterns",
+            "de": "2 Laternen"
+          },
+          "model": "models/lantern-post-lanterns-2.glb"
+        }
+      ],
+      "optional": [
+        {
+          "node": "light",
+          "names": {
+            "en": "Light on",
+            "de": "Licht an"
+          },
+          "on": false
+        }
+      ],
+      "model": "models/lantern-post-lanterns-3.glb",
+      "symbol": "symbols/lantern-post.svg"
+    },
+    {
       "key": "mailbox_column",
       "category": "other",
       "names": {

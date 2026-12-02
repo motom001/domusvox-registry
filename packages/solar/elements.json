@@ -126,6 +126,63 @@
       "symbol": "symbols/inverter.svg"
     },
     {
+      "key": "wallbox",
+      "category": "electrical",
+      "names": {
+        "en": "Wallbox",
+        "de": "Wallbox"
+      },
+      "spoken": {
+        "en": "Wallbox for charging the car, on a wall or a carport post, 1.2 metres above the ground",
+        "de": "Wallbox zum Laden des Autos, an der Wand oder am Carport-Pfosten, 1,2 Meter über dem Boden"
+      },
+      "size": {
+        "width": 0.3,
+        "depth": 0.16,
+        "height": 0.4,
+        "elevation": 1
+      },
+      "resize": {
+        "width": [
+          0.2,
+          0.45
+        ],
+        "height": [
+          0.25,
+          0.6
+        ]
+      },
+      "placement": {
+        "rule": "free"
+      },
+      "clearance": [
+        {
+          "side": "front",
+          "depth": 0.6
+        }
+      ],
+      "signals": [
+        {
+          "node": "charging",
+          "signal": "charging",
+          "names": {
+            "en": "Charging",
+            "de": "Lädt"
+          }
+        },
+        {
+          "node": "fault",
+          "signal": "fault",
+          "names": {
+            "en": "Fault",
+            "de": "Störung"
+          }
+        }
+      ],
+      "model": "models/wallbox.glb",
+      "symbol": "symbols/wallbox.svg"
+    },
+    {
       "key": "home_battery",
       "category": "electrical",
       "names": {
