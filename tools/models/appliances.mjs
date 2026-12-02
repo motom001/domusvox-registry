@@ -16,7 +16,7 @@ function cooktop({ w, h, d }) {
   zones.forEach(([x, z, r], i) => {
     m.part(`zone_${i + 1}`, [x, h, z], () => {
       m.cylinder("grey", { x, y: h, z, r: Math.min(r, w / 5), h: 0.001, segments: 24 });
-      m.cylinder("ceramic", { x, y: h + 0.0005, z, r: Math.min(r, w / 5) - 0.006, h: 0.001, segments: 24 });
+      m.cylinder("ceramic", { x, y: h + 0.001, z, r: Math.min(r, w / 5) - 0.006, h: 0.001, segments: 24 });
     });
   });
   m.box("grey", { y: h, z: d / 2 - 0.03, w: w * 0.4, h: 0.001, d: 0.03 }); // touch controls
@@ -91,7 +91,7 @@ function robotVacuum({ w, h }) {
   m.cylinder("grey", { y: 0, r: r * 0.88, h: 0.008, segments: 40 });
   m.cylinder("metal", { y: top, r: r * 0.93, h: 0.003, segments: 48 });
   // the turret of the laser distance sensor
-  m.lathe("dark", { z: -r * 0.25, y: top, profile: [[r * 0.22, 0], [r * 0.22, h * 0.18], [r * 0.19, h * 0.25], [0, h * 0.25]], segments: 24 });
+  m.lathe("dark", { z: -r * 0.25, y: top + 0.003, profile: [[r * 0.22, 0], [r * 0.22, h * 0.18], [r * 0.19, h * 0.25], [0, h * 0.25]], segments: 24 });
   m.lathe("dark", { z: r * 0.02, y: 0.008, profile: [[r * 1.003, 0], [r * 1.003, top * 0.7], [r * 0.95, top * 0.7], [r * 0.95, 0]], from: Math.PI * 1.15, to: Math.PI * 1.85, segments: 48 }); // front bumper
   // side brush with three bristles
   for (const t of [0, 2.1, 4.2]) m.box("grey", { x: r * 0.6 + Math.cos(t) * 0.03, y: 0.001, z: r * 0.55 - Math.sin(t) * 0.03, w: 0.06, h: 0.002, d: 0.004, ry: t });
@@ -178,7 +178,7 @@ function printer({ w, h, d }) {
   m.box("dark", { x: w * 0.3, y: h * 0.55, z: d / 2 + 0.002, w: w * 0.25, h: h * 0.12, d: 0.004 }); // display
   m.part("lid", [0, h * 0.75, -d / 2], () => {
     m.box("white", { y: h * 0.75, w, h: h * 0.25, d, z: 0 });
-    m.box("glass", { y: h - 0.002, w: w * 0.8, h: 0.002, d: d * 0.7 });
+    m.box("glass", { y: h, w: w * 0.8, h: 0.001, d: d * 0.7 }); // on the lid, not in it
   });
   return m;
 }
@@ -207,14 +207,15 @@ function smartSpeaker({ w, h }) {
   profile.push([r * 0.5, h - 0.004], [0, h - 0.004]);
   m.lathe("grey", { profile, segments: 40 });
   m.cylinder("dark", { y: h - 0.005, r: r * 0.46, h: 0.004, segments: 32 }); // touch surface
-  m.part("light", [0, h, 0], () => m.lathe("lamp", { y: h - 0.001, profile: [[r * 0.36, 0], [r * 0.42, 0], [r * 0.42, 0.0015], [r * 0.36, 0.0015], [r * 0.36, 0]], segments: 32 }));
+  // the light ring sits on the touch surface; open at the bottom so it does not cover the surface
+  m.part("light", [0, h, 0], () => m.lathe("lamp", { y: h - 0.001, profile: [[r * 0.42, 0], [r * 0.42, 0.002], [r * 0.36, 0.002], [r * 0.36, 0]], segments: 32, caps: false }));
   return m;
 }
 
 export const manifest = packageManifest({
   id: "appliances",
   kind: "furniture",
-  version: "1.0.3",
+  version: "1.0.4",
   name: { en: "Household appliances", de: "Haushaltsgeräte" },
   description: {
     en: "Cooktop set into the worktop, oven in a tall cabinet, kettle, ice maker, robot vacuum, drying rack, fan heater, oil radiator, PC tower, printer, AV receiver and a small smart speaker.",

@@ -70,7 +70,7 @@ function easterTwigs({ w, h, d }) {
       const along = h * (0.45 + k * 0.17);
       const x = -Math.sin(tz * 0.6) * (along - h * 0.2) + (k % 2 ? 0.02 : -0.02);
       const z = Math.sin(tx * 0.6) * (along - h * 0.2);
-      m.cylinder(colours[(i + k) % colours.length], { x, y: h * 0.2 + Math.cos(tz * 0.6) * (along - h * 0.2) - 0.03, z, r: 0.014, h: 0.035, segments: 10 });
+      m.cylinder(colours[(i + k) % colours.length], { x, y: h * 0.2 + Math.cos(tz * 0.6) * (along - h * 0.2) - 0.03 + i * 0.003, z, r: 0.014, h: 0.035, segments: 10 });
     }
   });
   return m;
@@ -78,7 +78,7 @@ function easterTwigs({ w, h, d }) {
 
 export const manifest = packageManifest({
   id: "seasonal",
-  version: "1.0.0",
+  version: "1.0.1",
   name: { en: "Seasonal decoration", de: "Saisondeko" },
   description: {
     en: "Christmas and Easter decoration that lights up: a candle arch, a window star, twigs with eggs, and a large hanging star with many points.",

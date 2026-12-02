@@ -13,13 +13,13 @@ function carport({ w, h, d }) {
     for (let i = 0; i < posts; i++) {
       const z = -d / 2 + post + ((d - 2 * post) * i) / (posts - 1);
       const top = h - roof - slope * ((d / 2 - z) / d);
-      m.box("wood", { x, y: 0, z, w: post, h: top, d: post });
+      m.box("wood", { x, y: 0.03, z, w: post, h: top - 0.03, d: post });
       m.box("grey", { x, y: 0, z, w: post + 0.06, h: 0.03, d: post + 0.06 }); // post base
     }
     m.box("wood", { x, y: h - roof - slope, z: 0, w: post, h: roof * 0.8, d: d + 0.2, rx: -Math.atan2(slope, d) }); // beam
   }
   m.box("grey", { y: h - roof * 0.3 - slope, z: 0, w: w + 0.3, h: roof * 0.3, d: d + 0.4, rx: -Math.atan2(slope, d) }); // roof sheet
-  m.box("woodDark", { y: h - roof * 0.45 - slope / 2, z: d / 2 + 0.2, w: w + 0.3, h: roof * 0.45, d: 0.04 }); // fascia
+  m.box("woodDark", { y: h - roof * 0.45 - slope / 2, z: d / 2 + 0.2, w: w + 0.32, h: roof * 0.45, d: 0.04 }); // fascia
   return m;
 }
 
@@ -48,7 +48,7 @@ function tapController({ w, h, d }) {
 
 export const manifest = packageManifest({
   id: "garden",
-  version: "1.0.0",
+  version: "1.0.1",
   name: { en: "Garden", de: "Garten" },
   description: {
     en: "A carport with a flat roof, a well pump for garden watering and a watering controller at the garden tap.",

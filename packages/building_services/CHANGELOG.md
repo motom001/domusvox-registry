@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.2
+
+- Fuse box rails, water meter dial, pipe rosettes and floor drain slots no longer share a surface with another part.
+
 ## 1.1.1
 
 - Rain shower with rows of nozzles and a round ceiling mount.

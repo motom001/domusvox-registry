@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { zFighting } from "../tools/models/zfight.mjs";
 
 const root = new URL("..", import.meta.url).pathname;
 
@@ -54,6 +55,23 @@ for (const name of ["furniture_home", "electrical", "appliances", "building_serv
         const want = [e.size.width, e.size.height, e.size.depth];
         for (let i = 0; i < 3; i++) assert.ok(Math.abs(size[i] - want[i]) < 0.005, `${model}: axis ${i} is ${size[i]}, not ${want[i]}`);
         assert.ok(Math.abs(min[1]) < 0.003 && Math.abs(min[0] + max[0]) < 0.01 && Math.abs(min[2] + max[2]) < 0.01, `${model}: not centred on the floor`);
+      }
+    }
+  });
+}
+
+// Faces of different materials in one plane flicker in a viewer ("z-fighting"), as the
+// light ring on the smart speaker did. Optional parts that replace each other may overlap.
+for (const name of ["furniture_home", "electrical", "appliances", "building_services", "solar", "garden", "seasonal"]) {
+  test(`${name}: no two materials share a surface`, async () => {
+    const { elements } = await import(`../tools/models/${name}.mjs`);
+    for (const element of elements) {
+      const optional = new Set((element.optional ?? []).map((o) => o.node));
+      const { width: w, height: h, depth: d } = element.size;
+      const builds = element.variants ? element.variants.map((v) => [`${element.key}.${v.key}`, v.build]) : element.build ? [[element.key, element.build]] : [];
+      for (const [what, build] of builds) {
+        const clash = zFighting(build({ w, h, d }).fit(element.size)).filter(([a, b]) => !(optional.has(a.part) && optional.has(b.part) && a.part !== b.part));
+        assert.equal(clash.length, 0, `${what}: ${clash.slice(0, 3).map(([a, b]) => `${a.mat}${a.part ? "@" + a.part : ""} / ${b.mat}${b.part ? "@" + b.part : ""}`).join(", ")}`);
       }
     }
   });

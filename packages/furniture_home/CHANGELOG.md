@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.3.1
+
+- The drawer pedestal is an open carcass and its drawers pull out with their box (sides, bottom, back), not only the front; the stove's ash drawer pulls out an ash pan.
+- Glass and mirror panes, the rocking chair arms, the stool's gas lift and the stove fire no longer share a surface with another part.
+
 ## 2.3.0
 
 - Stool on castors, as in a practice, with a backrest you switch on or off (first optional part).

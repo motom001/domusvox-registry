@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.4
+
+- The smart speaker's light ring no longer flickers on its touch surface; same fix for the cooktop zones, printer glass and robot vacuum turret.
+
 ## 1.0.3
 
 - Robot vacuum with a bevelled body, front bumper, laser turret and side brush.

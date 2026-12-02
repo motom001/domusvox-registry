@@ -23,7 +23,7 @@ function socket({ w, h, d }) {
   for (let i = 0; i < n; i++) {
     const x = -w / 2 + cw * (i + 0.5);
     m.cylinder("front", { x, y: h / 2, z: z - 0.004, r: Math.min(cw, h) * 0.32, h: 0.006, axis: "z", segments: 16 });
-    for (const dx of [-1, 1]) m.cylinder("dark", { x: x + dx * 0.0095, y: h / 2, z: z + 0.0015, r: 0.0025, h: 0.001, axis: "z", segments: 6 });
+    for (const dx of [-1, 1]) m.cylinder("dark", { x: x + dx * 0.0095, y: h / 2, z: z + 0.002, r: 0.0025, h: 0.001, axis: "z", segments: 6 });
   }
   return m;
 }
@@ -242,9 +242,9 @@ function presenceSensor({ w, h }) {
   const r = w / 2;
   // a flat round body on the ceiling with a domed lens below
   m.lathe("white", { y: h * 0.4, profile: [[0, 0], [r * 0.7, 0], [r * 0.95, h * 0.15], [r, h * 0.45], [r, h * 0.6], [0, h * 0.6]], segments: 40 });
-  m.lathe("glass", { profile: [[0, 0], [r * 0.25, h * 0.04], [r * 0.42, h * 0.18], [r * 0.5, h * 0.4], [0, h * 0.4]], segments: 32 });
+  m.lathe("glass", { profile: [[0, 0], [r * 0.25, h * 0.04], [r * 0.42, h * 0.18], [r * 0.5, h * 0.4], [r * 0.5, h * 0.42], [0, h * 0.42]], segments: 32 }); // reaches into the body
   m.lathe("white", { y: h * 0.06, profile: [[0, 0], [r * 0.22, h * 0.02], [r * 0.3, h * 0.12], [r * 0.32, h * 0.34], [0, h * 0.34]], segments: 24 }); // sensor inside the lens
-  m.cylinder("fire", { x: r * 0.62, y: h * 0.399, r: 0.0025, h: 0.001, segments: 8 }); // status light
+  m.cylinder("fire", { x: r * 0.62, y: h * 0.4 - 0.001, r: 0.0025, h: 0.002, segments: 8 }); // status light
   return m;
 }
 
@@ -262,8 +262,8 @@ function leakSensor({ w, h }) {
   // a round puck on three metal feet that sense the water
   m.lathe("white", { y: 0.003, profile: [[0, 0], [r * 0.85, 0], [r, (h - 0.003) * 0.35], [r * 0.95, (h - 0.003) * 0.85], [r * 0.75, h - 0.003], [0, h - 0.003]], segments: 40 });
   for (const t of [0, 2.1, 4.2]) m.cylinder("metal", { x: Math.cos(t) * r * 0.7, z: Math.sin(t) * r * 0.7, y: 0, r: 0.004, h: 0.004, segments: 8 }); // probes
-  m.cylinder("grey", { y: h - 0.001, r: r * 0.35, h: 0.001, segments: 20 }); // button
-  m.cylinder("lamp", { y: h, r: 0.004, h: 0.001, segments: 8 });
+  m.cylinder("grey", { y: h, r: r * 0.35, h: 0.001, segments: 20 }); // button
+  m.cylinder("lamp", { y: h + 0.001, r: 0.004, h: 0.001, segments: 8 });
   return m;
 }
 
@@ -302,7 +302,7 @@ export const manifest = {
   id: "electrical",
   publisher: "domusvox",
   kind: "elements",
-  version: "2.2.2",
+  version: "2.2.3",
   name: { en: "Electrical installation", de: "Elektroinstallation" },
   description: {
     en: "Sockets, switches, network and junction boxes; ceiling light and fan, chandelier, pendants, spots, wall lights, LED strips, a glowing glass figure; smoke and CO alarms, doorbell push, presence, motion, water leak and climate sensors. Each at its usual height.",

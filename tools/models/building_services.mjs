@@ -13,7 +13,7 @@ function fuseBox({ w, h, d }) {
   // three rows of breakers behind the door, seen when it is open
   for (let r = 0; r < 3; r++) {
     const y = h * (0.18 + r * 0.27);
-    m.box("grey", { y: y - 0.01, z: z - 0.01, w: w - 0.08, h: 0.02, d: 0.01 });
+    m.box("grey", { y: y - 0.01, z: z - 0.012, w: w - 0.08, h: 0.02, d: 0.01 });
     const n = Math.floor((w - 0.1) / 0.018);
     for (let i = 0; i < n; i++) m.box("white", { x: -w / 2 + 0.05 + 0.018 * (i + 0.5), y, z: z - 0.03, w: 0.016, h: 0.09, d: 0.05 });
   }
@@ -40,7 +40,7 @@ function waterMeter({ w, h, d }) {
   m.cylinder("brass", { x: -w / 2, y: h * 0.3, r: h * 0.18, h: w, axis: "x", segments: 12 }); // pipe body
   m.cylinder("brass", { y: h * 0.3, z: 0, r: Math.min(w, d) * 0.32, h: h * 0.5, segments: 16 });
   m.cylinder("glass", { y: h * 0.8, r: Math.min(w, d) * 0.3, h: h * 0.08, segments: 16 });
-  m.cylinder("white", { y: h * 0.8, r: Math.min(w, d) * 0.26, h: 0.002, segments: 16 });
+  m.cylinder("white", { y: h * 0.8 + 0.001, r: Math.min(w, d) * 0.26, h: 0.002, segments: 16 });
   m.cylinder("dark", { y: h * 0.88, r: Math.min(w, d) * 0.32, h: h * 0.12, segments: 16 }); // lid
   return m;
 }
@@ -167,7 +167,7 @@ function bodyJet({ w, h, d }) {
 
 /** A short pipe out of the wall (the wall is at -d/2), returns the z of its end. */
 function stub(m, { y, d, r = 0.011, length = 0.05, mat = "metal" }) {
-  m.cylinder(mat, { y, z: -d / 2, r, h: length, axis: "z", segments: 12 });
+  m.cylinder(mat, { y, z: -d / 2 + 0.002, r, h: length - 0.002, axis: "z", segments: 12 }); // starts inside the rosette
   m.cylinder("white", { y, z: -d / 2, r: r * 2.6, h: 0.004, axis: "z", segments: 16 }); // rosette
   return -d / 2 + length;
 }
@@ -185,7 +185,7 @@ function floorDrain({ w, h, d }) {
   const m = new Model();
   m.box("metal", { y: 0, w, h, d });
   const slots = 6;
-  for (let i = 0; i < slots; i++) m.box("dark", { x: -w * 0.35 + (w * 0.7 * i) / (slots - 1), y: h - 0.0005, w: 0.006, h: 0.001, d: d * 0.7 });
+  for (let i = 0; i < slots; i++) m.box("dark", { x: -w * 0.35 + (w * 0.7 * i) / (slots - 1), y: h, w: 0.006, h: 0.001, d: d * 0.7 });
   return m;
 }
 
@@ -228,7 +228,7 @@ function hotWaterTank({ w, h, d }) {
 
 export const manifest = packageManifest({
   id: "building_services",
-  version: "1.1.1",
+  version: "1.1.2",
   name: { en: "Building services", de: "Haustechnik" },
   description: {
     en: "Radiator with a classic or smart thermostat, fuse box, meters, instant water heater and hot water tank, water, washing machine and gas connections, floor drain, Wi-Fi access point, network switch, NAS and shower heads.",
