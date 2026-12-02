@@ -94,6 +94,7 @@ const OLD_SITES = ["https://motom001.github.io/domusvox-registry"];
  * SITE, and DomusVox only accepts archives below the catalogue's site.
  */
 export function currentUrl(url) {
+  if (typeof url !== "string") return url;
   for (const old of OLD_SITES) if (url.startsWith(`${old}/`)) return SITE + url.slice(old.length);
   return url;
 }
