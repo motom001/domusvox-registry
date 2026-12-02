@@ -60,14 +60,16 @@ function tallOven({ w, h, d }) {
 function kettle({ w, h, d }) {
   const m = new Model();
   const r = Math.min(w * 0.7, d) / 2;
-  m.cylinder("dark", { y: 0, r: r + 0.005, h: 0.025, segments: 20 }); // base
-  m.cylinder("metal", { y: 0.025, r, h: h * 0.72, segments: 20 });
-  m.cylinder("metal", { y: 0.025 + h * 0.72, r: r * 0.85, h: h * 0.1, segments: 20 });
-  m.cylinder("dark", { y: 0.025 + h * 0.82, r: r * 0.55, h: 0.015, segments: 16 }); // lid
-  m.box("dark", { x: -r - w * 0.12, y: h * 0.25, w: 0.025, h: h * 0.6, d: 0.03 }); // handle
-  m.box("dark", { x: -r - w * 0.06, y: h * 0.82, w: w * 0.14, h: 0.025, d: 0.03 });
-  m.box("metal", { x: r + w * 0.06, y: h * 0.62, w: w * 0.14, h: 0.03, d: 0.03, rz: 0.5 }); // spout
-  m.part("light", [0, 0.012, 0], () => m.box("lamp", { y: 0.006, z: r, w: 0.02, h: 0.01, d: 0.004 }));
+  m.cylinder("dark", { y: 0, r: r + 0.008, h: 0.022, segments: 28 }); // base
+  // the jug: wide at the bottom, narrowing to the lid
+  m.lathe("metal", { y: 0.022, profile: [[r * 0.92, 0], [r, h * 0.05], [r * 0.98, h * 0.4], [r * 0.86, h * 0.68], [r * 0.7, h * 0.78], [r * 0.6, h * 0.8], [0, h * 0.8]], segments: 32 });
+  m.lathe("dark", { y: 0.022 + h * 0.8, profile: [[r * 0.6, 0], [r * 0.55, 0.012], [r * 0.2, 0.02], [0.012, 0.03], [0, 0.03]], segments: 28 }); // lid
+  m.box("dark", { x: -r - w * 0.1, y: h * 0.2, w: 0.022, h: h * 0.6, d: 0.028 }); // handle
+  m.box("dark", { x: -r - w * 0.05, y: h * 0.78, w: w * 0.12, h: 0.022, d: 0.028 });
+  m.box("dark", { x: -r - w * 0.05, y: h * 0.2, w: w * 0.12, h: 0.022, d: 0.028 });
+  m.pyramid("metal", { x: r * 0.82, y: h * 0.7, w: 0.03, h: w * 0.16, d: 0.035, rz: -1.1 }); // spout
+  m.box("pane", { x: r * 0.15, y: h * 0.2, z: r * 0.95, w: 0.012, h: h * 0.4, d: 0.006 }); // water window
+  m.part("light", [0, 0.012, 0], () => m.box("lamp", { y: 0.006, z: r + 0.006, w: 0.02, h: 0.01, d: 0.004 }));
   return m;
 }
 
@@ -190,22 +192,24 @@ function avReceiver({ w, h, d }) {
 function smartSpeaker({ w, h }) {
   const m = new Model();
   const r = w / 2;
-  // a round speaker from stacked rings, fabric all around
-  const n = 12;
-  const step = (h - 0.006) / n;
-  for (let i = 0; i < n; i++) {
-    const t = ((i + 0.5) / n) * 2 - 1; // -1 … 1 from bottom to top
-    m.cylinder("grey", { y: 0.006 + i * step, r: r * Math.sqrt(1 - t * t * 0.75), h: step, segments: 28 });
+  // a round speaker in fabric, flattened at the top and bottom
+  const steps = 16;
+  const profile = [[r * 0.5, 0]];
+  for (let i = 1; i < steps; i++) {
+    const t = (i / steps) * 2 - 1;
+    profile.push([r * Math.sqrt(1 - t * t * 0.78), (h * i) / steps]);
   }
-  m.cylinder("dark", { y: 0, r: r * 0.5, h: 0.006, segments: 16 });
-  m.part("light", [0, h, 0], () => m.cylinder("lamp", { y: h - 0.001, r: r * 0.35, h: 0.002, segments: 16 }));
+  profile.push([r * 0.5, h - 0.004], [0, h - 0.004]);
+  m.lathe("grey", { profile, segments: 40 });
+  m.cylinder("dark", { y: h - 0.005, r: r * 0.46, h: 0.004, segments: 32 }); // touch surface
+  m.part("light", [0, h, 0], () => m.lathe("lamp", { y: h - 0.001, profile: [[r * 0.36, 0], [r * 0.42, 0], [r * 0.42, 0.0015], [r * 0.36, 0.0015], [r * 0.36, 0]], segments: 32 }));
   return m;
 }
 
 export const manifest = packageManifest({
   id: "appliances",
   kind: "furniture",
-  version: "1.0.1",
+  version: "1.0.2",
   name: { en: "Household appliances", de: "Haushaltsgeräte" },
   description: {
     en: "Cooktop set into the worktop, oven in a tall cabinet, kettle, ice maker, robot vacuum, drying rack, fan heater, oil radiator, PC tower, printer, AV receiver and a small smart speaker.",

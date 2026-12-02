@@ -45,14 +45,14 @@ function lightSwitch({ w, h, d }) {
 function pendant({ w, h, d }) {
   const m = new Model();
   const shade = Math.min(0.3, h * 0.4);
-  m.cylinder("white", { y: h - 0.02, r: 0.05, h: 0.02, segments: 12 }); // canopy
-  m.cylinder("dark", { y: shade, r: 0.004, h: h - shade - 0.02, segments: 6 }); // cord
-  // a cone-like shade from three rings
   const r = Math.min(w, d) / 2;
-  m.cylinder("white", { y: 0, r, h: shade * 0.35, segments: 20 });
-  m.cylinder("white", { y: shade * 0.35, r: r * 0.75, h: shade * 0.35, segments: 20 });
-  m.cylinder("white", { y: shade * 0.7, r: r * 0.4, h: shade * 0.3, segments: 16 });
-  m.cylinder("lamp", { y: -0.001, r: r * 0.85, h: 0.002, segments: 20 });
+  m.cylinder("white", { y: h - 0.02, r: 0.05, h: 0.02, segments: 16 }); // canopy
+  m.cylinder("dark", { y: shade, r: 0.004, h: h - shade - 0.02, segments: 6 }); // cord
+  // a bell-shaped shade, open at the bottom, with its inside seen from below
+  const outer = [[r, 0], [r * 0.93, shade * 0.12], [r * 0.7, shade * 0.4], [r * 0.38, shade * 0.75], [r * 0.16, shade * 0.95], [0.012, shade], [0, shade]];
+  m.lathe("white", { profile: outer, segments: 40 });
+  m.lathe("lamp", { profile: outer.map(([rr, y]) => [rr * 0.96, y * 0.97]).reverse(), segments: 40 });
+  m.lathe("lamp", { y: shade * 0.35, profile: [[0, 0], [0.03, 0.01], [0.035, 0.035], [0.025, 0.06], [0, 0.065]], segments: 16 }); // bulb
   return m;
 }
 
@@ -126,10 +126,17 @@ function chandelier(arms) {
 
 function wallUplight({ w, h, d }) {
   const m = new Model();
-  const z = -d / 2;
-  m.box("white", { y: 0, z: z + d / 2, w: w * 0.6, h: h * 0.5, d: d * 0.5, rx: 0 });
-  m.box("white", { y: h * 0.4, z: z + d / 2, w, h: h * 0.6, d });
-  m.box("lamp", { y: h, z: z + d / 2, w: w - 0.02, h: 0.003, d: d - 0.02 }); // light from the top
+  const back = -d / 2;
+  // a half bowl against the wall that throws its light up the wall
+  const r = Math.min(w / 2, d);
+  const sx = w / 2 / r; // stretched along the wall for wide lights
+  const bowl = [[0.002, 0], [r * 0.45, h * 0.12], [r * 0.8, h * 0.45], [r * 0.95, h * 0.8], [r, h]];
+  m.box("white", { y: h * 0.25, z: back + 0.005, w: 0.08, h: h * 0.5, d: 0.01 }); // wall plate
+  for (const [mat, k] of [["white", 1], ["lamp", 0.94]]) {
+    const prof = bowl.map(([rr, y]) => [rr * k, y + (k < 1 ? h * 0.05 : 0)]);
+    m.lathe(mat, { z: back, profile: k < 1 ? prof.reverse() : prof, segments: 32, from: Math.PI, to: Math.PI * 2, scaleX: sx });
+  }
+  m.lathe("lamp", { y: h * 0.9, z: back, profile: [[0, 0], [r * 0.9, 0]].reverse(), segments: 32, from: Math.PI, to: Math.PI * 2, scaleX: sx }); // light in the opening
   return m;
 }
 
@@ -137,20 +144,29 @@ function stainedGlassWallLight({ w, h, d }) {
   const m = new Model();
   const r = Math.min(w, d * 1.6) / 2;
   const cz = d / 2 - r;
+  const top = h * 0.95;
   m.box("brass", { y: h * 0.55, z: -d / 2 + 0.008, w: 0.07, h: 0.12, d: 0.016 }); // wall plate
-  m.box("brass", { y: h * 0.75, z: (-d / 2 + cz) / 2, w: 0.012, h: 0.012, d: cz + d / 2 }); // arm
-  const rings = [
-    ["amber", r, 0.04],
-    ["green", r * 0.85, 0.035],
-    ["red", r * 0.6, 0.03],
-    ["amber", r * 0.3, 0.025],
-  ];
-  let y = h * 0.4;
-  for (const [mat, rr, hh] of rings) {
-    m.cylinder(mat, { y, z: cz, r: rr, h: hh, segments: 12 });
-    y += hh;
+  m.box("brass", { y: top - 0.012, z: (-d / 2 + cz) / 2, w: 0.012, h: 0.012, d: cz + d / 2 }); // arm
+  m.cylinder("brass", { y: top - 0.03, z: cz, r: 0.012, h: 0.03, segments: 10 }); // finial
+  // a dome of glass panels in two colours, a red band at the rim, brass lead lines between the panels
+  const dome = [[r, 0], [r * 0.97, 0.03], [r * 0.86, 0.075], [r * 0.66, 0.115], [r * 0.4, 0.14], [0.012, 0.15]];
+  const base = top - 0.03 - 0.15;
+  const panels = 10;
+  for (let i = 0; i < panels; i++) {
+    const [a, b] = [(i / panels) * Math.PI * 2, ((i + 1) / panels) * Math.PI * 2];
+    m.lathe(i % 2 ? "green" : "amber", { y: base, z: cz, profile: dome.slice(1), from: a, to: b, segments: 40 });
+    m.lathe("red", { y: base, z: cz, profile: dome.slice(0, 2), from: a, to: b, segments: 40 });
   }
-  m.cylinder("lamp", { y: h * 0.4 - 0.002, z: cz, r: r * 0.85, h: 0.002, segments: 12 });
+  for (let i = 0; i < panels; i++) {
+    const t = (i / panels) * Math.PI * 2;
+    for (let k = 0; k < dome.length - 1; k++) {
+      const [[r0, y0], [r1, y1]] = [dome[k], dome[k + 1]];
+      const a = [Math.cos(t) * r0 * 1.01, base + y0, cz - Math.sin(t) * r0 * 1.01];
+      const b = [Math.cos(t) * r1 * 1.01, base + y1, cz - Math.sin(t) * r1 * 1.01];
+      rod(m, "brass", a, b, 0.004);
+    }
+  }
+  m.lathe("lamp", { y: base, z: cz, profile: dome.map(([rr, y]) => [rr * 0.96, y * 0.95]).reverse(), segments: 40 }); // the glow inside
   return m;
 }
 
@@ -163,20 +179,24 @@ function ledStrip({ w, h, d }) {
 
 function smokeAlarm({ w, h }) {
   const m = new Model();
-  m.cylinder("white", { y: 0.006, r: w / 2, h: h - 0.006, segments: 20 });
-  m.cylinder("front", { y: 0, r: w / 2 - 0.02, h: 0.006, segments: 16 });
-  m.cylinder("fire", { x: w / 2 - 0.03, y: -0.001, r: 0.003, h: 0.002, segments: 6 });
+  const r = w / 2;
+  m.lathe("white", { profile: [[0, 0], [r * 0.6, 0.004], [r * 0.92, h * 0.35], [r, h * 0.7], [r, h], [0, h]], segments: 40 });
+  // the slots around the smoke chamber and the test button with its light
+  for (let i = 0; i < 16; i++) {
+    const t = (i / 16) * Math.PI * 2;
+    m.box("grey", { x: Math.cos(t) * r * 0.88, y: h * 0.45, z: -Math.sin(t) * r * 0.88, w: 0.002, h: h * 0.25, d: 0.012, ry: t });
+  }
+  m.cylinder("front", { y: -0.001, r: r * 0.3, h: 0.003, segments: 20 });
+  m.cylinder("fire", { x: r * 0.5, y: 0.001, r: 0.003, h: 0.002, segments: 8 });
   return m;
 }
 
 function ceilingLight({ w, h }) {
   const m = new Model();
   const r = w / 2;
-  m.cylinder("white", { y: h - 0.015, r: r * 0.92, h: 0.015, segments: 28 }); // base on the ceiling
-  // a flat dome from three rings of glass
-  m.cylinder("lamp", { y: h * 0.45, r: r, h: h * 0.4, segments: 28 });
-  m.cylinder("lamp", { y: h * 0.15, r: r * 0.85, h: h * 0.3, segments: 28 });
-  m.cylinder("lamp", { y: 0, r: r * 0.55, h: h * 0.15, segments: 28 });
+  m.cylinder("white", { y: h - 0.015, r: r * 0.92, h: 0.015, segments: 40 }); // base on the ceiling
+  // a flat opal dome
+  m.lathe("lamp", { profile: [[0, 0], [r * 0.5, h * 0.06], [r * 0.85, h * 0.25], [r, h * 0.6], [r * 0.97, h - 0.015], [0, h - 0.015]], segments: 48 });
   return m;
 }
 
@@ -250,12 +270,16 @@ function climateSensor({ w, h, d }) {
 
 function glowingFigure({ w, h, d }) {
   const m = new Model();
-  m.cylinder("dark", { y: 0, r: Math.min(w, d) * 0.45, h: h * 0.08, segments: 20 }); // base with the light
-  const rings = [0.75, 0.95, 1.0, 0.95, 0.85, 0.75, 0.8, 0.85, 0.75, 0.5];
   const r = Math.min(w, d) / 2;
-  const step = (h * 0.92) / rings.length;
-  rings.forEach((k, i) => m.cylinder("glass", { y: h * 0.08 + i * step, r: r * k, h: step, segments: 20 }));
-  m.cylinder("lamp", { y: h * 0.1, r: r * 0.35, h: h * 0.5, segments: 12 }); // the glow inside
+  m.cylinder("dark", { y: 0, r: r * 0.9, h: h * 0.08, segments: 24 }); // base with the light
+  // an owl from glass: round belly, slim neck, round head
+  const body = [[r * 0.7, 0], [r * 0.95, 0.15], [r, 0.3], [r * 0.9, 0.48], [r * 0.7, 0.6], [r * 0.78, 0.7], [r * 0.82, 0.8], [r * 0.7, 0.9], [r * 0.4, 0.97], [0, 1]];
+  m.lathe("glass", { y: h * 0.08, profile: body.map(([rr, k]) => [rr, k * h * 0.86]), segments: 28 });
+  for (const s of [-1, 1]) {
+    m.pyramid("glass", { x: s * r * 0.45, y: h * 0.86, w: r * 0.35, h: h * 0.12, d: r * 0.35, rz: -s * 0.35 }); // ear tufts
+    m.cylinder("lamp", { x: s * r * 0.3, y: h * 0.72, z: r * 0.6, r: r * 0.18, h: r * 0.12, axis: "z", segments: 14 }); // eyes
+  }
+  m.lathe("lamp", { y: h * 0.1, profile: [[0, 0], [r * 0.4, h * 0.05], [r * 0.45, h * 0.3], [r * 0.3, h * 0.45], [0, h * 0.5]], segments: 16 }); // the glow inside
   return m;
 }
 
@@ -272,7 +296,7 @@ export const manifest = {
   id: "electrical",
   publisher: "domusvox",
   kind: "elements",
-  version: "2.2.0",
+  version: "2.2.1",
   name: { en: "Electrical installation", de: "Elektroinstallation" },
   description: {
     en: "Sockets, switches, network and junction boxes; ceiling light and fan, chandelier, pendants, spots, wall lights, LED strips, a glowing glass figure; smoke and CO alarms, doorbell push, presence, motion, water leak and climate sensors. Each at its usual height.",
