@@ -90,4 +90,4 @@ export const LIMITS = {
 };
 
 /** Where the catalogue is published. */
-export const SITE = "https://motom001.github.io/domusvox-registry";
+export const SITE = "https://registry.domusvox.de";
