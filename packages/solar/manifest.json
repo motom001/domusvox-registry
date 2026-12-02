@@ -3,14 +3,14 @@
   "id": "solar",
   "publisher": "domusvox",
   "kind": "elements",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "name": {
     "en": "Solar power",
     "de": "Solarstrom"
   },
   "description": {
-    "en": "Solar modules on a stand or on the balcony railing, micro inverters, a string inverter and a home battery.",
-    "de": "Solarmodule auf Ständer oder am Balkongeländer, Mikro-Wechselrichter, ein Wechselrichter und ein Batteriespeicher."
+    "en": "Solar modules on a stand or on the balcony railing, micro inverters, a string inverter, a home battery and a wallbox for the car.",
+    "de": "Solarmodule auf Ständer oder am Balkongeländer, Mikro-Wechselrichter, ein Wechselrichter, ein Batteriespeicher und eine Wallbox fürs Auto."
   },
   "licence": "CC0-1.0",
   "authors": [

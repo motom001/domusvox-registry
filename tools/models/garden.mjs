@@ -48,6 +48,107 @@ function tapController({ w, h, d }) {
   return m;
 }
 
+/** A box from a to b (a rod) of thickness t. */
+function rod(m, mat, a, b, t = 0.012) {
+  const [dx, dy, dz] = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+  const len = Math.hypot(dx, dy, dz);
+  const flat = Math.hypot(dx, dz);
+  m.box(mat, { x: a[0], y: a[1], z: a[2], w: t, h: len, d: t, rz: Math.atan2(flat, dy), ry: flat ? Math.atan2(dz, -dx) : 0 });
+}
+
+/** One square lantern with leaded glass, standing on (x, y, z). Its lamp goes into the "light" part. */
+function lantern(m, { x, y, z, s }) {
+  m.box("metal", { x, y, z, w: s * 0.55, h: s * 0.08, d: s * 0.55 }); // base
+  const gy = y + s * 0.08;
+  const gh = s * 0.62;
+  const k = s * 0.24; // half width of the glass at the bottom
+  // four panes of clear glass with an amber diamond, framed by corner posts
+  for (const [px, pz, ry] of [[0, k, 0], [k, 0, Math.PI / 2], [0, -k, Math.PI], [-k, 0, -Math.PI / 2]]) {
+    m.box("glass", { x: x + px, y: gy, z: z + pz, w: 2 * k, h: gh, d: 0.004, ry });
+    const out = 0.004;
+    const [ox, oz] = [Math.sin(ry) * out, Math.cos(ry) * out];
+    m.pyramid("amber", { x: x + px + ox, y: gy + gh * 0.32, z: z + pz + oz, w: s * 0.14, h: gh * 0.18, d: 0.002, ry });
+    m.pyramid("amber", { x: x + px + ox, y: gy + gh * 0.32, z: z + pz + oz, w: s * 0.14, h: gh * 0.18, d: 0.002, ry, rx: Math.PI });
+  }
+  for (const cx of [-1, 1]) for (const cz of [-1, 1]) m.box("metal", { x: x + cx * k, y: gy + 0.0015, z: z + cz * k, w: 0.012, h: gh - 0.003, d: 0.012 });
+  m.box("metal", { x, y: gy + gh, z, w: 2 * k + 0.04, h: s * 0.05, d: 2 * k + 0.04 }); // eave
+  m.pyramid("metal", { x, y: gy + gh + s * 0.05, z, w: 2 * k + 0.02, h: s * 0.26, d: 2 * k + 0.02 }); // roof
+  m.cylinder("metal", { x, y: gy + gh + s * 0.28, z, r: 0.012, h: s * 0.12, segments: 8 }); // finial
+  m.pyramid("metal", { x, y: gy + gh + s * 0.4, z, w: 0.03, h: s * 0.1, d: 0.03 });
+}
+
+/** A garden lamp post: a fluted column on a foot, `heads` lanterns on curved arms (1 to 3). */
+const lanternPost = (heads) => (size) => lanternPostModel(size, heads);
+
+function lanternPostModel({ w, h, d }, heads) {
+  const m = new Model();
+  const s = 0.36; // lantern height
+  const armY = h - s - 0.1;
+  m.lathe("metal", { profile: [[0.1, 0], [0.1, 0.03], [0.085, 0.05], [0.07, 0.2], [0.05, 0.32], [0.045, 0.36], [0.05, 0.38], [0.04, 0.4], [0, 0.4]], segments: 8 }); // foot
+  m.lathe("metal", { y: 0.4, profile: [[0.04, 0], [0.035, 0.6], [0.042, 0.62], [0.042, 0.66], [0.032, 0.68], [0.03, armY - 0.4 + 0.15], [0, armY - 0.4 + 0.15]], segments: 12 }); // column
+  const reach = w / 2 - s * 0.3;
+  const spots = heads === 1 ? [] : heads === 2 ? [[-reach, 0], [reach, 0]] : [[-reach, 0], [reach, 0], [0, -(d / 2 - s * 0.3)]];
+  for (const [ax, az] of spots) {
+    const len = Math.hypot(ax, az);
+    const [ux, uz] = [ax / len, az / len];
+    rod(m, "metal", [ux * 0.03, armY, uz * 0.03], [ax, armY, az], 0.022); // arm
+    // a curl below the arm: a quarter circle of short rods
+    let prev = [ux * 0.03, armY - 0.14, uz * 0.03];
+    for (let i = 1; i <= 6; i++) {
+      const a = (i / 6) * (Math.PI / 2);
+      const r = len * 0.55;
+      const pt = [ux * (0.03 + r * Math.sin(a)), armY - 0.14 + 0.14 * (1 - Math.cos(a)), uz * (0.03 + r * Math.sin(a))];
+      rod(m, "metal", prev, pt, 0.012);
+      prev = pt;
+    }
+    lantern(m, { x: ax, y: armY + 0.011, z: az, s });
+  }
+  if (heads === 1) lantern(m, { x: 0, y: armY + 0.15, z: 0, s });
+  else m.pyramid("metal", { y: armY + 0.15, w: 0.05, h: 0.12, d: 0.05 }); // top of the column between the lanterns
+  m.part("light", [0, armY, 0], () => {
+    const at = heads === 1 ? [[0, armY + 0.15, 0]] : spots.map(([x, z]) => [x, armY + 0.011, z]);
+    for (const [x, y, z] of at) m.cylinder("lamp", { x, y: y + s * 0.15, z, r: s * 0.12, h: s * 0.4, segments: 10 }); // glowing bulb inside
+  });
+  return m;
+}
+
+/**
+ * A stone fountain: an upright boulder with a brass tap and a hollowed stone
+ * basin in front with a drain. Front is +Z. "water" shows while the tap runs.
+ */
+function stoneFountain({ w, h, d }) {
+  const m = new Model();
+  // the boulder: a lumpy column, a little narrower than deep, standing at the back
+  const bz = -d / 2 + 0.17;
+  const bh = h;
+  const lumps = [[0.13, 0], [0.16, 0.08], [0.15, 0.25], [0.17, 0.42], [0.15, 0.6], [0.16, 0.72], [0.13, 0.86], [0.08, 0.96], [0, 1]];
+  m.lathe("stone", { x: -w * 0.12, z: bz, profile: lumps.map(([r, t]) => [r, t * bh]), segments: 9, scaleX: 1.25 });
+  // the basin: a low oval stone, hollowed out from the top
+  const bw = w / 2;
+  const bd = d * 0.42;
+  const by = 0.36;
+  const cz = d / 2 - bd;
+  const sx = bw / bd;
+  const outer = [[bd * 0.75, 0], [bd * 0.95, by * 0.3], [bd, by * 0.7], [bd * 0.92, by]];
+  const inner = [[bd * 0.7, by], [bd * 0.6, by * 0.75], [bd * 0.35, by * 0.55], [0, by * 0.5]];
+  m.lathe("stone", { x: w * 0.06, z: cz, profile: [...outer, ...inner], segments: 16, scaleX: sx });
+  m.cylinder("metal", { x: w * 0.06, y: by * 0.5, z: cz, r: 0.03, h: 0.004, segments: 12 }); // drain
+  // the brass tap on the front of the boulder
+  const ty = h * 0.62;
+  const tz = bz + 0.17;
+  const tx = -w * 0.12;
+  m.cylinder("brass", { x: tx, y: ty, z: tz - 0.03, r: 0.035, h: 0.035, axis: "z", segments: 12 }); // rosette
+  m.cylinder("brass", { x: tx, y: ty, z: tz, r: 0.012, h: 0.1, axis: "z", segments: 8 }); // pipe
+  m.cylinder("brass", { x: tx, y: ty - 0.07, z: tz + 0.09, r: 0.013, h: 0.07, segments: 8 }); // spout, pointing down
+  m.part("tap_handle", [tx, ty + 0.012, tz + 0.05], () => {
+    m.cylinder("brass", { x: tx, y: ty + 0.012, z: tz + 0.05, r: 0.006, h: 0.05, segments: 6 });
+    m.cylinder("brass", { x: tx, y: ty + 0.062, z: tz + 0.05, r: 0.028, h: 0.012, segments: 8 }); // wheel
+  });
+  // running water from the spout into the basin
+  m.part("water", [tx, ty - 0.07, tz + 0.09], () => m.cylinder("glass", { x: tx, y: by * 0.5 + 0.005, z: tz + 0.09, r: 0.006, h: ty - 0.07 - by * 0.5 - 0.005, segments: 8 }));
+  return m;
+}
+
 /**
  * A mailbox column for the front gate: `boxes` letterboxes (1 to 6) with flaps,
  * a parcel box below, and a top with doorbell, intercom and house number.
@@ -111,11 +212,11 @@ function mailboxColumnModel({ w, h, d }, boxes) {
 
 export const manifest = packageManifest({
   id: "garden",
-  version: "1.2.0",
+  version: "1.3.0",
   name: { en: "Garden", de: "Garten" },
   description: {
-    en: "A carport with a flat roof, a mailbox column with doorbell and intercom, a well pump for garden watering and a watering controller at the garden tap.",
-    de: "Ein Carport mit Flachdach, eine Briefkastensäule mit Klingel und Sprechanlage, eine Brunnenpumpe für die Gartenbewässerung und eine Bewässerungssteuerung am Gartenwasserhahn.",
+    en: "A carport with a flat roof, a mailbox column with doorbell and intercom, a garden lamp post with lanterns, a stone fountain with tap, a well pump for garden watering and a watering controller at the garden tap.",
+    de: "Ein Carport mit Flachdach, eine Briefkastensäule mit Klingel und Sprechanlage, eine Gartenlaterne, ein Steinbrunnen, eine Brunnenpumpe für die Gartenbewässerung und eine Bewässerungssteuerung am Gartenwasserhahn.",
   },
 });
 
@@ -129,6 +230,31 @@ const COLUMN_COLOURS = [
 ];
 
 export const elements = [
+  {
+    key: "stone_fountain",
+    category: "decor",
+    names: { en: "Stone fountain with tap", de: "Steinbrunnen mit Wasserhahn" },
+    spoken: { en: "Upright natural stone with a brass tap and a hollowed stone basin in front, about 1 metre high", de: "Aufrechter Naturstein mit Messing-Wasserhahn und davor ein ausgehöhltes Steinbecken, etwa 1 Meter hoch" },
+    size: { width: 0.7, depth: 0.75, height: 1.0 },
+    resize: { width: [0.4, 1.4], depth: [0.4, 1.4], height: [0.6, 1.6] },
+    placement: { rule: "free" },
+    moving: [{ node: "tap_handle", names: { en: "Tap", de: "Wasserhahn" }, motion: "swing", axis: "y", open: 90 }],
+    signals: [{ node: "water", signal: "running", names: { en: "Water running", de: "Wasser läuft" } }],
+    build: stoneFountain,
+    symbol: svg("Stone fountain", `<ellipse cx="38" cy="25" rx="30" ry="20"/>\n<ellipse cx="55" cy="68" rx="40" ry="28"/>\n<circle cx="55" cy="68" r="4" fill="currentColor"/>`),
+  },
+  {
+    key: "lantern_post",
+    category: "lighting",
+    names: { en: "Garden lamp post with lanterns", de: "Gartenlaterne" },
+    spoken: { en: "Nostalgic garden lamp post, 2.2 metres high, with lanterns of leaded glass on curved arms", de: "Nostalgische Gartenlaterne, 2,2 Meter hoch, mit Bleiglas-Laternen an geschwungenen Armen" },
+    size: { width: 0.75, depth: 0.5, height: 2.2 },
+    resize: { width: [0.4, 1.2], depth: [0.3, 0.9], height: [1.6, 3.0] },
+    placement: { rule: "free" },
+    variants: [3, 1, 2].map((n) => ({ key: `lanterns_${n}`, names: { en: n === 1 ? "1 lantern" : `${n} lanterns`, de: n === 1 ? "1 Laterne" : `${n} Laternen` }, build: lanternPost(n) })),
+    optional: [{ node: "light", names: { en: "Light on", de: "Licht an" }, on: false }],
+    symbol: svg("Garden lamp post", `<circle cx="50" cy="50" r="10" fill="currentColor"/>\n<path d="M50 50 H10 M50 50 H90 M50 50 V10"/>\n${rect(2, 42, 16, 16)}\n${rect(82, 42, 16, 16)}\n${rect(42, 2, 16, 16)}`),
+  },
   {
     key: "mailbox_column",
     category: "other",

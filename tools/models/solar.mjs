@@ -80,13 +80,36 @@ function battery({ w, h, d }) {
   return m;
 }
 
+/** A wallbox: rounded housing, status light bar, a holster with the coiled charging cable. Front is +Z. */
+function wallbox({ w, h, d }) {
+  const m = new Model();
+  const z = -d / 2;
+  m.box("dark", { y: 0.02, z: z + 0.005, w: w * 0.7, h: h * 0.6, d: 0.01 }); // wall plate
+  m.box("white", { y: 0, z: z + 0.01 + (d * 0.55) / 2, w, h, d: d * 0.55 }); // housing
+  const zf = z + 0.01 + d * 0.55; // front of the housing
+  m.box("grey", { y: h * 0.1, z: zf + 0.001, w: w * 0.8, h: h * 0.8, d: 0.002 }); // front cover
+  // the status bar shows "ready" by default; charging and fault light up over it
+  m.box("green", { y: h * 0.62, z: zf + 0.0025, w: w * 0.5, h: 0.012, d: 0.001 });
+  m.part("charging", [0, h * 0.62, zf], () => m.box("blue", { y: h * 0.62, z: zf + 0.0035, w: w * 0.5, h: 0.012, d: 0.001 }));
+  m.part("fault", [0, h * 0.62, zf], () => m.box("red", { y: h * 0.62, z: zf + 0.0045, w: w * 0.5, h: 0.012, d: 0.001 }));
+  // holster with the plug, and the charging cable hanging in a loop from the gland up to it
+  const hx = w * 0.25, gx = -w * 0.05, zc = zf + 0.022, low = -0.22, c = 0.016;
+  m.box("dark", { x: hx, y: h * 0.2, z: zc, w: 0.06, h: 0.09, d: 0.04 });
+  m.cylinder("dark", { x: gx, y: -0.002, z: zf - 0.02, r: 0.012, h: 0.02, segments: 8 }); // cable gland
+  m.box("dark", { x: gx, y: low, z: zf - 0.02, w: c, h: -low - 0.002, d: c }); // down from the gland
+  m.box("dark", { x: gx, y: low - c, z: (zf - 0.02 + zc) / 2, w: c, h: c, d: zc - zf + 0.02 + c }); // forward
+  m.box("dark", { x: (gx + hx) / 2, y: low - c, z: zc, w: hx - gx - c, h: c, d: c }); // across
+  m.box("dark", { x: hx, y: low - c, z: zc, w: c, h: h * 0.2 - low + c, d: c }); // up to the holster
+  return m;
+}
+
 export const manifest = packageManifest({
   id: "solar",
-  version: "1.0.0",
+  version: "1.1.0",
   name: { en: "Solar power", de: "Solarstrom" },
   description: {
-    en: "Solar modules on a stand or on the balcony railing, micro inverters, a string inverter and a home battery.",
-    de: "Solarmodule auf Ständer oder am Balkongeländer, Mikro-Wechselrichter, ein Wechselrichter und ein Batteriespeicher.",
+    en: "Solar modules on a stand or on the balcony railing, micro inverters, a string inverter, a home battery and a wallbox for the car.",
+    de: "Solarmodule auf Ständer oder am Balkongeländer, Mikro-Wechselrichter, ein Wechselrichter, ein Batteriespeicher und eine Wallbox fürs Auto.",
   },
 });
 
@@ -135,6 +158,22 @@ export const elements = [
     placement: atWall(),
     build: inverter,
     symbol: svg("Inverter", `${rect(10, 2, 80, 60)}\n<path d="M22 50 L78 14"/>\n<path d="M24 22 H40 M56 46 Q62 38 68 46 T80 46"/>`),
+  },
+  {
+    key: "wallbox",
+    category: "electrical",
+    names: { en: "Wallbox", de: "Wallbox" },
+    spoken: { en: "Wallbox for charging the car, on a wall or a carport post, 1.2 metres above the ground", de: "Wallbox zum Laden des Autos, an der Wand oder am Carport-Pfosten, 1,2 Meter über dem Boden" },
+    size: { width: 0.3, depth: 0.16, height: 0.4, elevation: 1.0 },
+    resize: { width: [0.2, 0.45], height: [0.25, 0.6] },
+    placement: { rule: "free" },
+    clearance: [{ side: "front", depth: 0.6 }],
+    signals: [
+      { node: "charging", signal: "charging", names: { en: "Charging", de: "Lädt" } },
+      { node: "fault", signal: "fault", names: { en: "Fault", de: "Störung" } },
+    ],
+    build: wallbox,
+    symbol: svg("Wallbox", `<line x1="0" y1="2" x2="100" y2="2"/>\n${rect(15, 2, 70, 40)}\n<path d="M52 10 L40 24 H52 L46 36" fill="none"/>`),
   },
   {
     key: "home_battery",

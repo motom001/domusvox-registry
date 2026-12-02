@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.0
+
+- Stone fountain: an upright natural stone with a brass tap and a hollowed stone basin with a drain; the tap handle turns and the water shows while it runs (`signals`).
+- Garden lamp post: a fluted column with 1, 2 or 3 lanterns of leaded glass on curved arms (3 by default); the light can be switched on.
+
 ## 1.2.0
 
 - Mailbox column: 1 to 6 letterboxes with flaps that open, a parcel box, doorbell, intercom with camera and a lit house number, each switchable; column and flap colours. The doorbell lights up while someone rings and the intercom while someone talks (`signals`).

@@ -182,7 +182,7 @@ function buildControls(entry, modelIndex) {
 
 function signalControls() {
   for (const sig of current.signals) {
-    const b = button(`${sig.signal === "ringing" ? "🔔" : "🗣"} ${name(sig.names)}`, false, () => {
+    const b = button(`${{ ringing: "🔔", talking: "🗣", charging: "⚡", fault: "⚠", running: "💧" }[sig.signal] ?? "●"} ${name(sig.names)}`, false, () => {
       sig.on = !sig.on;
       b.setAttribute("aria-pressed", String(sig.on));
     });

@@ -1,5 +1,7 @@
 {
   "elements": [
+    "stone_fountain",
+    "lantern_post",
     "mailbox_column",
     "carport",
     "well_pump",
