@@ -42,7 +42,7 @@
             "unpacked": 369622
           },
           "sha256": "f5ab7d44929edf81521de254ebbda27beed045e8aa8dc3a8aa385aac7cd80557",
-          "url": "https://motom001.github.io/domusvox-registry/packages/appliances/appliances-1.0.5.zip",
+          "url": "https://registry.domusvox.de/packages/appliances/appliances-1.0.5.zip",
           "published": "2026-12-02T10:38:52Z"
         },
         {
@@ -63,7 +63,7 @@
             "unpacked": 369486
           },
           "sha256": "003a0bb785419d4c20022bf51d60bec947a1ef6d72a77aaf40578a11c9efd496",
-          "url": "https://motom001.github.io/domusvox-registry/packages/appliances/appliances-1.0.4.zip",
+          "url": "https://registry.domusvox.de/packages/appliances/appliances-1.0.4.zip",
           "published": "2026-12-02T08:39:02Z"
         },
         {
@@ -84,7 +84,7 @@
             "unpacked": 374690
           },
           "sha256": "165ddfd93add5eda87e04da455129756d2f57078c640af8f4d361391ba30a32f",
-          "url": "https://motom001.github.io/domusvox-registry/packages/appliances/appliances-1.0.3.zip",
+          "url": "https://registry.domusvox.de/packages/appliances/appliances-1.0.3.zip",
           "published": "2026-12-02T02:01:14Z"
         },
         {
@@ -105,7 +105,7 @@
             "unpacked": 343623
           },
           "sha256": "2aa4925aa808da94d4847533e1ccfdcac17566ad94d134472e91a5509e603d7b",
-          "url": "https://motom001.github.io/domusvox-registry/packages/appliances/appliances-1.0.2.zip",
+          "url": "https://registry.domusvox.de/packages/appliances/appliances-1.0.2.zip",
           "published": "2026-12-02T01:27:11Z"
         },
         {
@@ -126,7 +126,7 @@
             "unpacked": 283941
           },
           "sha256": "3f4ee14ad9acde7d92ff65c3e4d4a2dbd78ab575834ebf2a4a6d4463010bdd79",
-          "url": "https://motom001.github.io/domusvox-registry/packages/appliances/appliances-1.0.1.zip",
+          "url": "https://registry.domusvox.de/packages/appliances/appliances-1.0.1.zip",
           "published": "2026-12-01T22:11:13Z"
         },
         {
@@ -147,7 +147,7 @@
             "unpacked": 283795
           },
           "sha256": "ad16770905c4b2c870742c1a09c4caf7bba48b555b25f46a1f84ffe29cefece8",
-          "url": "https://motom001.github.io/domusvox-registry/packages/appliances/appliances-1.0.0.zip",
+          "url": "https://registry.domusvox.de/packages/appliances/appliances-1.0.0.zip",
           "published": "2026-12-01T21:57:12Z"
         }
       ]
@@ -189,7 +189,7 @@
             "unpacked": 27263
           },
           "sha256": "9027966e6f5582ab39ee08c47cc9b8308bbd720fa9107a08e5812d3db5e62b37",
-          "url": "https://motom001.github.io/domusvox-registry/packages/basis/basis-1.0.1.zip",
+          "url": "https://registry.domusvox.de/packages/basis/basis-1.0.1.zip",
           "published": "2026-12-02T10:38:52Z"
         },
         {
@@ -208,7 +208,7 @@
             "unpacked": 27127
           },
           "sha256": "4a24d0fea04351a606f5a9c6a45c8a9681175f1348f1707a475fdb82b7c961c1",
-          "url": "https://motom001.github.io/domusvox-registry/packages/basis/basis-1.0.0.zip",
+          "url": "https://registry.domusvox.de/packages/basis/basis-1.0.0.zip",
           "published": "2026-12-01T01:34:38Z"
         }
       ]
@@ -252,7 +252,7 @@
             "unpacked": 344374
           },
           "sha256": "6a8a36add612451bfa8ac2eab6387bff04a49da7764678364b9174bf42861384",
-          "url": "https://motom001.github.io/domusvox-registry/packages/building_services/building_services-1.1.3.zip",
+          "url": "https://registry.domusvox.de/packages/building_services/building_services-1.1.3.zip",
           "published": "2026-12-02T10:38:52Z"
         },
         {
@@ -273,7 +273,7 @@
             "unpacked": 344238
           },
           "sha256": "791fe90d61a0445eebe07784cf7df67a246f8d7ebcc49a128a0c7290f416a3be",
-          "url": "https://motom001.github.io/domusvox-registry/packages/building_services/building_services-1.1.2.zip",
+          "url": "https://registry.domusvox.de/packages/building_services/building_services-1.1.2.zip",
           "published": "2026-12-02T08:39:02Z"
         },
         {
@@ -294,7 +294,7 @@
             "unpacked": 344110
           },
           "sha256": "9e266837d5f83b01358cd6655a9933dc568c4e22d8e333bd3dbb95aa9a9808be",
-          "url": "https://motom001.github.io/domusvox-registry/packages/building_services/building_services-1.1.1.zip",
+          "url": "https://registry.domusvox.de/packages/building_services/building_services-1.1.1.zip",
           "published": "2026-12-02T02:01:14Z"
         },
         {
@@ -315,7 +315,7 @@
             "unpacked": 288137
           },
           "sha256": "c94bd845cb0c19b6911dccc3097479208289665c33c3f92d9fa9b73ae812381e",
-          "url": "https://motom001.github.io/domusvox-registry/packages/building_services/building_services-1.1.0.zip",
+          "url": "https://registry.domusvox.de/packages/building_services/building_services-1.1.0.zip",
           "published": "2026-12-01T22:24:37Z"
         },
         {
@@ -336,7 +336,7 @@
             "unpacked": 223299
           },
           "sha256": "33bcc379828fae714c8a94a97bc4671010f20be442941df3281ed45b2b87d8b6",
-          "url": "https://motom001.github.io/domusvox-registry/packages/building_services/building_services-1.0.0.zip",
+          "url": "https://registry.domusvox.de/packages/building_services/building_services-1.0.0.zip",
           "published": "2026-12-01T21:57:12Z"
         }
       ]
@@ -380,7 +380,7 @@
             "unpacked": 637080
           },
           "sha256": "1978107c1b82cb4ac4b58d4d9dc11c99e4375056bc555647de3d9cc9ffc784c8",
-          "url": "https://motom001.github.io/domusvox-registry/packages/electrical/electrical-2.5.1.zip",
+          "url": "https://registry.domusvox.de/packages/electrical/electrical-2.5.1.zip",
           "published": "2026-12-02T10:38:52Z"
         },
         {
@@ -401,7 +401,7 @@
             "unpacked": 636944
           },
           "sha256": "d073c51cfd5bfd2e7e072e614c63aef5935a940c268c6ef3dc041c0278cc4715",
-          "url": "https://motom001.github.io/domusvox-registry/packages/electrical/electrical-2.5.0.zip",
+          "url": "https://registry.domusvox.de/packages/electrical/electrical-2.5.0.zip",
           "published": "2026-12-02T10:04:34Z"
         },
         {
@@ -422,7 +422,7 @@
             "unpacked": 625633
           },
           "sha256": "c82fc8974e2783a0fd0acadcddcfdcf537b6d834fc6d47ac7396899f18c6675d",
-          "url": "https://motom001.github.io/domusvox-registry/packages/electrical/electrical-2.4.0.zip",
+          "url": "https://registry.domusvox.de/packages/electrical/electrical-2.4.0.zip",
           "published": "2026-12-02T09:37:32Z"
         },
         {
@@ -443,7 +443,7 @@
             "unpacked": 621237
           },
           "sha256": "0b62f3ea1fc4ac82d6ae49a315abc5e082af622322798b1aec86a2e1f14c5e55",
-          "url": "https://motom001.github.io/domusvox-registry/packages/electrical/electrical-2.3.0.zip",
+          "url": "https://registry.domusvox.de/packages/electrical/electrical-2.3.0.zip",
           "published": "2026-12-02T08:53:08Z"
         },
         {
@@ -464,7 +464,7 @@
             "unpacked": 606901
           },
           "sha256": "549eabd35eb7e0857f14b36d629dd9b07b234b93c46388d1cbb2918ff2150edc",
-          "url": "https://motom001.github.io/domusvox-registry/packages/electrical/electrical-2.2.3.zip",
+          "url": "https://registry.domusvox.de/packages/electrical/electrical-2.2.3.zip",
           "published": "2026-12-02T08:39:02Z"
         },
         {
@@ -485,7 +485,7 @@
             "unpacked": 603307
           },
           "sha256": "0e52b5231d9123cf422872e0c68bcc7099384f9cbc67e54983965ed5cf06a5f4",
-          "url": "https://motom001.github.io/domusvox-registry/packages/electrical/electrical-2.2.2.zip",
+          "url": "https://registry.domusvox.de/packages/electrical/electrical-2.2.2.zip",
           "published": "2026-12-02T02:01:14Z"
         },
         {
@@ -506,7 +506,7 @@
             "unpacked": 552222
           },
           "sha256": "1119ddc31e26ff876517cf6d34e2e38375f746a6e39afcec1d8d3895d529babd",
-          "url": "https://motom001.github.io/domusvox-registry/packages/electrical/electrical-2.2.1.zip",
+          "url": "https://registry.domusvox.de/packages/electrical/electrical-2.2.1.zip",
           "published": "2026-12-02T01:27:11Z"
         },
         {
@@ -527,7 +527,7 @@
             "unpacked": 351765
           },
           "sha256": "ad9ea4c0ec0b6353df1727605fecc08451fbc016ed9969fe320374233db94525",
-          "url": "https://motom001.github.io/domusvox-registry/packages/electrical/electrical-2.2.0.zip",
+          "url": "https://registry.domusvox.de/packages/electrical/electrical-2.2.0.zip",
           "published": "2026-12-01T22:24:37Z"
         },
         {
@@ -548,7 +548,7 @@
             "unpacked": 294960
           },
           "sha256": "959d10b2894707a0f7310c57e8e3f87a824bff60c24a1ef74b27a65648b1327b",
-          "url": "https://motom001.github.io/domusvox-registry/packages/electrical/electrical-2.1.1.zip",
+          "url": "https://registry.domusvox.de/packages/electrical/electrical-2.1.1.zip",
           "published": "2026-12-01T22:11:13Z"
         },
         {
@@ -569,7 +569,7 @@
             "unpacked": 223265
           },
           "sha256": "45700b5f92f9b93be1e0a2041796ba31e3eb7f394a98293db1038196ca3b1737",
-          "url": "https://motom001.github.io/domusvox-registry/packages/electrical/electrical-2.1.0.zip",
+          "url": "https://registry.domusvox.de/packages/electrical/electrical-2.1.0.zip",
           "published": "2026-12-01T21:57:12Z"
         },
         {
@@ -590,7 +590,7 @@
             "unpacked": 128436
           },
           "sha256": "8d7950dac604952eeb2b9cf0f44c366bc5397ee14c2b762936317fea4bf4664a",
-          "url": "https://motom001.github.io/domusvox-registry/packages/electrical/electrical-2.0.0.zip",
+          "url": "https://registry.domusvox.de/packages/electrical/electrical-2.0.0.zip",
           "published": "2026-12-01T16:09:38Z"
         },
         {
@@ -611,7 +611,7 @@
             "unpacked": 185285
           },
           "sha256": "fed4ff8421ece6213135373ce07401c0a393faf0551e222a2e2caae54e731691",
-          "url": "https://motom001.github.io/domusvox-registry/packages/electrical/electrical-1.0.0.zip",
+          "url": "https://registry.domusvox.de/packages/electrical/electrical-1.0.0.zip",
           "published": "2026-12-01T15:05:48Z"
         }
       ]
@@ -655,7 +655,7 @@
             "unpacked": 351536
           },
           "sha256": "cbeb9d7580ac5bda50037f33f2fd81c074e59dda88ca4c31186a128c5e576222",
-          "url": "https://motom001.github.io/domusvox-registry/packages/furniture_home/furniture_home-2.3.2.zip",
+          "url": "https://registry.domusvox.de/packages/furniture_home/furniture_home-2.3.2.zip",
           "published": "2026-12-02T10:38:52Z"
         },
         {
@@ -676,7 +676,7 @@
             "unpacked": 351400
           },
           "sha256": "ab58fc2bfe56c36dfc04966fa84b53cab82e4752d8c7817912938698e50e777a",
-          "url": "https://motom001.github.io/domusvox-registry/packages/furniture_home/furniture_home-2.3.1.zip",
+          "url": "https://registry.domusvox.de/packages/furniture_home/furniture_home-2.3.1.zip",
           "published": "2026-12-02T08:39:02Z"
         },
         {
@@ -697,7 +697,7 @@
             "unpacked": 334877
           },
           "sha256": "89b7987ef2fe995145f5045893745d0cd0b57b6657af74c49595465affc0ed71",
-          "url": "https://motom001.github.io/domusvox-registry/packages/furniture_home/furniture_home-2.3.0.zip",
+          "url": "https://registry.domusvox.de/packages/furniture_home/furniture_home-2.3.0.zip",
           "published": "2026-12-01T21:57:12Z"
         },
         {
@@ -718,7 +718,7 @@
             "unpacked": 306814
           },
           "sha256": "64c61b8b164ab6fb83e81225ed3dca81b443d44ba4d79241843af17ef3d1547a",
-          "url": "https://motom001.github.io/domusvox-registry/packages/furniture_home/furniture_home-2.2.0.zip",
+          "url": "https://registry.domusvox.de/packages/furniture_home/furniture_home-2.2.0.zip",
           "published": "2026-12-01T17:28:21Z"
         },
         {
@@ -739,7 +739,7 @@
             "unpacked": 270946
           },
           "sha256": "29c548a7f45f044fbef8ec4620fd4af412b8d4a60e52d9a1d46d7050eeac1dcf",
-          "url": "https://motom001.github.io/domusvox-registry/packages/furniture_home/furniture_home-2.1.0.zip",
+          "url": "https://registry.domusvox.de/packages/furniture_home/furniture_home-2.1.0.zip",
           "published": "2026-12-01T16:22:06Z"
         },
         {
@@ -760,7 +760,7 @@
             "unpacked": 260132
           },
           "sha256": "ff68fd2f95e124b875816afbab2a937c47f4bd885b611f0c8814bbad4d067fd6",
-          "url": "https://motom001.github.io/domusvox-registry/packages/furniture_home/furniture_home-2.0.0.zip",
+          "url": "https://registry.domusvox.de/packages/furniture_home/furniture_home-2.0.0.zip",
           "published": "2026-12-01T16:09:38Z"
         },
         {
@@ -781,7 +781,7 @@
             "unpacked": 332169
           },
           "sha256": "214b369f90beb3c36e2ba7ad1a35a09d51cf9bbff568393f50728cf4beb81c20",
-          "url": "https://motom001.github.io/domusvox-registry/packages/furniture_home/furniture_home-1.0.0.zip",
+          "url": "https://registry.domusvox.de/packages/furniture_home/furniture_home-1.0.0.zip",
           "published": "2026-12-01T15:05:48Z"
         }
       ]
@@ -825,7 +825,7 @@
             "unpacked": 748738
           },
           "sha256": "627d85f3402ee4ac482b6e7e230099eb0d46e9f3d9d14074364c677627a6f862",
-          "url": "https://motom001.github.io/domusvox-registry/packages/garden/garden-1.4.1.zip",
+          "url": "https://registry.domusvox.de/packages/garden/garden-1.4.1.zip",
           "published": "2026-12-02T10:38:52Z"
         },
         {
@@ -846,7 +846,7 @@
             "unpacked": 748602
           },
           "sha256": "6ecf42f26f66fff2c1ea71ad88183268b4ee1b774f11d46cbcc4326235109e0c",
-          "url": "https://motom001.github.io/domusvox-registry/packages/garden/garden-1.4.0.zip",
+          "url": "https://registry.domusvox.de/packages/garden/garden-1.4.0.zip",
           "published": "2026-12-02T10:04:34Z"
         },
         {
@@ -867,7 +867,7 @@
             "unpacked": 623811
           },
           "sha256": "4408846a35d0a96275249663e8f818d78d4258ffa779c6112c34f88ab66e668c",
-          "url": "https://motom001.github.io/domusvox-registry/packages/garden/garden-1.3.0.zip",
+          "url": "https://registry.domusvox.de/packages/garden/garden-1.3.0.zip",
           "published": "2026-12-02T09:57:45Z"
         },
         {
@@ -888,7 +888,7 @@
             "unpacked": 426519
           },
           "sha256": "89d4695659c51bf5c28217f00a5da1acb0659f5a9d5e67a389201c7ce2546ec8",
-          "url": "https://motom001.github.io/domusvox-registry/packages/garden/garden-1.2.0.zip",
+          "url": "https://registry.domusvox.de/packages/garden/garden-1.2.0.zip",
           "published": "2026-12-02T09:37:32Z"
         },
         {
@@ -909,7 +909,7 @@
             "unpacked": 112182
           },
           "sha256": "c70c8a4898f76c134b814704e22d08d8bbb93ca102e8f319ab004ddd07f8ee56",
-          "url": "https://motom001.github.io/domusvox-registry/packages/garden/garden-1.1.0.zip",
+          "url": "https://registry.domusvox.de/packages/garden/garden-1.1.0.zip",
           "published": "2026-12-02T09:13:49Z"
         },
         {
@@ -930,7 +930,7 @@
             "unpacked": 47209
           },
           "sha256": "fb8a223416c6ccdf16e42d56cdeb6a68ace0fdd8002685e4ba58b0a73b0a7776",
-          "url": "https://motom001.github.io/domusvox-registry/packages/garden/garden-1.0.1.zip",
+          "url": "https://registry.domusvox.de/packages/garden/garden-1.0.1.zip",
           "published": "2026-12-02T08:39:02Z"
         },
         {
@@ -951,7 +951,7 @@
             "unpacked": 47049
           },
           "sha256": "0c71b05dce704e547ee4d1174aa60a3f6e8299a9f6f521bdf0d20ab4902ddb94",
-          "url": "https://motom001.github.io/domusvox-registry/packages/garden/garden-1.0.0.zip",
+          "url": "https://registry.domusvox.de/packages/garden/garden-1.0.0.zip",
           "published": "2026-12-01T21:57:12Z"
         }
       ]
@@ -995,7 +995,7 @@
             "unpacked": 95814
           },
           "sha256": "f944c7c91d3ca774641393de5950704b9867bf426f0d4136040127d96fc5e2d4",
-          "url": "https://motom001.github.io/domusvox-registry/packages/seasonal/seasonal-1.0.2.zip",
+          "url": "https://registry.domusvox.de/packages/seasonal/seasonal-1.0.2.zip",
           "published": "2026-12-02T10:38:52Z"
         },
         {
@@ -1016,7 +1016,7 @@
             "unpacked": 95678
           },
           "sha256": "399a634820fb9b969523f6dc6bd37e3164da9f727dae00fb952b479fa3d3915f",
-          "url": "https://motom001.github.io/domusvox-registry/packages/seasonal/seasonal-1.0.1.zip",
+          "url": "https://registry.domusvox.de/packages/seasonal/seasonal-1.0.1.zip",
           "published": "2026-12-02T08:39:02Z"
         },
         {
@@ -1037,7 +1037,7 @@
             "unpacked": 95606
           },
           "sha256": "26e4d8b05f47da5c3db74d275c5e94c70749c99a4570bdd16b071b5c45c78765",
-          "url": "https://motom001.github.io/domusvox-registry/packages/seasonal/seasonal-1.0.0.zip",
+          "url": "https://registry.domusvox.de/packages/seasonal/seasonal-1.0.0.zip",
           "published": "2026-12-01T21:57:12Z"
         }
       ]
@@ -1081,7 +1081,7 @@
             "unpacked": 114016
           },
           "sha256": "22ff249374b94f553651148973a3f1506a389f9b264e76531a4f2857251702f5",
-          "url": "https://motom001.github.io/domusvox-registry/packages/solar/solar-1.1.2.zip",
+          "url": "https://registry.domusvox.de/packages/solar/solar-1.1.2.zip",
           "published": "2026-12-02T10:38:52Z"
         },
         {
@@ -1102,7 +1102,7 @@
             "unpacked": 113880
           },
           "sha256": "0cb4a29245ca56a88e4080fa49ce580b5647dd82a4659617353338ef23a3fb22",
-          "url": "https://motom001.github.io/domusvox-registry/packages/solar/solar-1.1.1.zip",
+          "url": "https://registry.domusvox.de/packages/solar/solar-1.1.1.zip",
           "published": "2026-12-02T10:04:34Z"
         },
         {
@@ -1123,7 +1123,7 @@
             "unpacked": 113767
           },
           "sha256": "2dbcf7e32863d1df9a8ab4d9e1a745dc06e49f4befe0769a0daa62a15481c8fb",
-          "url": "https://motom001.github.io/domusvox-registry/packages/solar/solar-1.1.0.zip",
+          "url": "https://registry.domusvox.de/packages/solar/solar-1.1.0.zip",
           "published": "2026-12-02T09:57:45Z"
         },
         {
@@ -1144,7 +1144,7 @@
             "unpacked": 98955
           },
           "sha256": "cc5b4587d8114c41ed595b1a5bf711b1f5cee49ce594326c36ceb35a0af68866",
-          "url": "https://motom001.github.io/domusvox-registry/packages/solar/solar-1.0.0.zip",
+          "url": "https://registry.domusvox.de/packages/solar/solar-1.0.0.zip",
           "published": "2026-12-01T21:57:12Z"
         }
       ]
@@ -1188,7 +1188,7 @@
             "unpacked": 970567
           },
           "sha256": "dcf8e911e28871f2fba7665fd178cbadcf6e7fd1112aee5b1cdf22bb08e30af9",
-          "url": "https://motom001.github.io/domusvox-registry/packages/workshop/workshop-1.0.1.zip",
+          "url": "https://registry.domusvox.de/packages/workshop/workshop-1.0.1.zip",
           "published": "2026-12-02T10:38:52Z"
         },
         {
@@ -1209,7 +1209,7 @@
             "unpacked": 970431
           },
           "sha256": "168484b1406f7ab6bb62f9c5e5247b0354c151acfb120005dee76ac6cc3753e7",
-          "url": "https://motom001.github.io/domusvox-registry/packages/workshop/workshop-1.0.0.zip",
+          "url": "https://registry.domusvox.de/packages/workshop/workshop-1.0.0.zip",
           "published": "2026-12-02T10:04:34Z"
         }
       ]
