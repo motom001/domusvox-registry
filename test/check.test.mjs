@@ -130,7 +130,7 @@ test("moving parts must be nodes of the model (#213)", async () => {
   stove.moving.push({ node: "ash_drawer", names: { en: "x", de: "x" }, motion: "lift", axis: "y", open: 9 });
   writeFileSync(join(dir, "elements.json"), JSON.stringify(elements));
   const text = (await checkPackage(dir)).errors.join("\n");
-  assert.match(text, /moving part "lid" is not a node in models\/wood-stove\.glb/);
+  assert.match(text, /moving part "lid" is not a node in any of its models/);
   assert.match(text, /each motion once/);
   assert.match(text, /slides 9 m; at most 5 m/);
 });

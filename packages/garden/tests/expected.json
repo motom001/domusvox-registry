@@ -1,5 +1,6 @@
 {
   "elements": [
+    "mailbox_column",
     "carport",
     "well_pump",
     "watering_controller"

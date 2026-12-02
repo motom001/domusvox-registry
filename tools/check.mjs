@@ -272,21 +272,19 @@ export async function checkPackage(dir) {
           }
         }
       }
+      const refs = [element.model, ...variants.map((v) => v.model)].filter((ref) => ref && names.has(ref));
+      const inSomeModel = (node) => !refs.length || refs.some((ref) => glbNodes(readFileSync(join(dir, ref))).includes(node));
       for (const part of element.moving ?? []) {
         const turns = part.motion === "swing" || part.motion === "tilt";
         if (!turns && Math.abs(part.open) > 5) errors.push(`${where}: "${part.node}" slides ${part.open} m; at most 5 m`);
-        for (const ref of [element.model, ...variants.map((v) => v.model)]) {
-          if (ref && names.has(ref) && !glbNodes(readFileSync(join(dir, ref))).includes(part.node)) {
-            errors.push(`${where}: moving part "${part.node}" is not a node in ${ref}`);
-          }
-        }
+        // A variant may lack a part (a column with fewer letterboxes); one model must have it.
+        if (!inSomeModel(part.node)) errors.push(`${where}: moving part "${part.node}" is not a node in any of its models`);
       }
       for (const part of element.optional ?? []) {
-        for (const ref of [element.model, ...variants.map((v) => v.model)]) {
-          if (ref && names.has(ref) && !glbNodes(readFileSync(join(dir, ref))).includes(part.node)) {
-            errors.push(`${where}: optional part "${part.node}" is not a node in ${ref}`);
-          }
-        }
+        if (!inSomeModel(part.node)) errors.push(`${where}: optional part "${part.node}" is not a node in any of its models`);
+      }
+      for (const part of element.signals ?? []) {
+        if (!inSomeModel(part.node)) errors.push(`${where}: signal part "${part.node}" is not a node in any of its models`);
       }
       if (element.optional && !element.model) errors.push(`${where}: optional parts need a model`);
       if (element.moving && !element.model) errors.push(`${where}: moving parts need a model`);

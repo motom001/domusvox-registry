@@ -2,6 +2,316 @@
   "schema": 1,
   "elements": [
     {
+      "key": "mailbox_column",
+      "category": "other",
+      "names": {
+        "en": "Mailbox column",
+        "de": "Briefkastensäule"
+      },
+      "spoken": {
+        "en": "Freestanding mailbox column at the gate with letterboxes, a parcel box, doorbell, intercom and house number",
+        "de": "Freistehende Briefkastensäule am Tor mit Briefkästen, Paketfach, Klingel, Sprechanlage und Hausnummer"
+      },
+      "size": {
+        "width": 0.4,
+        "depth": 0.32,
+        "height": 1.6
+      },
+      "resize": {
+        "width": [
+          0.3,
+          0.8
+        ],
+        "depth": [
+          0.2,
+          0.5
+        ],
+        "height": [
+          1.2,
+          2
+        ]
+      },
+      "placement": {
+        "rule": "free"
+      },
+      "variants": [
+        {
+          "key": "boxes_2",
+          "names": {
+            "en": "2 letterboxes",
+            "de": "2 Briefkästen"
+          },
+          "model": "models/mailbox-column-boxes-2.glb"
+        },
+        {
+          "key": "boxes_1",
+          "names": {
+            "en": "1 letterbox",
+            "de": "1 Briefkasten"
+          },
+          "model": "models/mailbox-column-boxes-1.glb"
+        },
+        {
+          "key": "boxes_3",
+          "names": {
+            "en": "3 letterboxes",
+            "de": "3 Briefkästen"
+          },
+          "model": "models/mailbox-column-boxes-3.glb"
+        },
+        {
+          "key": "boxes_4",
+          "names": {
+            "en": "4 letterboxes",
+            "de": "4 Briefkästen"
+          },
+          "model": "models/mailbox-column-boxes-4.glb"
+        },
+        {
+          "key": "boxes_5",
+          "names": {
+            "en": "5 letterboxes",
+            "de": "5 Briefkästen"
+          },
+          "model": "models/mailbox-column-boxes-5.glb"
+        },
+        {
+          "key": "boxes_6",
+          "names": {
+            "en": "6 letterboxes",
+            "de": "6 Briefkästen"
+          },
+          "model": "models/mailbox-column-boxes-6.glb"
+        }
+      ],
+      "colours": [
+        {
+          "slot": "body",
+          "names": {
+            "en": "Column",
+            "de": "Säule"
+          },
+          "options": [
+            {
+              "key": "anthracite",
+              "names": {
+                "en": "Anthracite",
+                "de": "Anthrazit"
+              },
+              "value": "#3b3f44"
+            },
+            {
+              "key": "white",
+              "names": {
+                "en": "White",
+                "de": "Weiß"
+              },
+              "value": "#f2f1ed"
+            },
+            {
+              "key": "stainless",
+              "names": {
+                "en": "Stainless steel",
+                "de": "Edelstahl"
+              },
+              "value": "#b9bcbd"
+            },
+            {
+              "key": "black",
+              "names": {
+                "en": "Black",
+                "de": "Schwarz"
+              },
+              "value": "#1d1e20"
+            },
+            {
+              "key": "corten",
+              "names": {
+                "en": "Rust brown",
+                "de": "Rostbraun"
+              },
+              "value": "#8a4b2a"
+            }
+          ]
+        },
+        {
+          "slot": "front",
+          "names": {
+            "en": "Flaps",
+            "de": "Klappen"
+          },
+          "options": [
+            {
+              "key": "anthracite",
+              "names": {
+                "en": "Anthracite",
+                "de": "Anthrazit"
+              },
+              "value": "#3b3f44"
+            },
+            {
+              "key": "white",
+              "names": {
+                "en": "White",
+                "de": "Weiß"
+              },
+              "value": "#f2f1ed"
+            },
+            {
+              "key": "stainless",
+              "names": {
+                "en": "Stainless steel",
+                "de": "Edelstahl"
+              },
+              "value": "#b9bcbd"
+            },
+            {
+              "key": "black",
+              "names": {
+                "en": "Black",
+                "de": "Schwarz"
+              },
+              "value": "#1d1e20"
+            },
+            {
+              "key": "corten",
+              "names": {
+                "en": "Rust brown",
+                "de": "Rostbraun"
+              },
+              "value": "#8a4b2a"
+            }
+          ]
+        }
+      ],
+      "moving": [
+        {
+          "node": "box_1",
+          "names": {
+            "en": "Letterbox 1",
+            "de": "Briefkasten 1"
+          },
+          "motion": "swing",
+          "axis": "y",
+          "open": -100
+        },
+        {
+          "node": "box_2",
+          "names": {
+            "en": "Letterbox 2",
+            "de": "Briefkasten 2"
+          },
+          "motion": "swing",
+          "axis": "y",
+          "open": -100
+        },
+        {
+          "node": "box_3",
+          "names": {
+            "en": "Letterbox 3",
+            "de": "Briefkasten 3"
+          },
+          "motion": "swing",
+          "axis": "y",
+          "open": -100
+        },
+        {
+          "node": "box_4",
+          "names": {
+            "en": "Letterbox 4",
+            "de": "Briefkasten 4"
+          },
+          "motion": "swing",
+          "axis": "y",
+          "open": -100
+        },
+        {
+          "node": "box_5",
+          "names": {
+            "en": "Letterbox 5",
+            "de": "Briefkasten 5"
+          },
+          "motion": "swing",
+          "axis": "y",
+          "open": -100
+        },
+        {
+          "node": "box_6",
+          "names": {
+            "en": "Letterbox 6",
+            "de": "Briefkasten 6"
+          },
+          "motion": "swing",
+          "axis": "y",
+          "open": -100
+        },
+        {
+          "node": "parcel_door",
+          "names": {
+            "en": "Parcel box",
+            "de": "Paketfach"
+          },
+          "motion": "swing",
+          "axis": "y",
+          "open": -100
+        }
+      ],
+      "optional": [
+        {
+          "node": "parcel_door",
+          "names": {
+            "en": "Parcel box",
+            "de": "Paketfach"
+          },
+          "on": true
+        },
+        {
+          "node": "bell",
+          "names": {
+            "en": "Doorbell",
+            "de": "Klingel"
+          },
+          "on": true
+        },
+        {
+          "node": "intercom",
+          "names": {
+            "en": "Intercom with camera",
+            "de": "Sprechanlage mit Kamera"
+          },
+          "on": true
+        },
+        {
+          "node": "house_number",
+          "names": {
+            "en": "Lit house number",
+            "de": "Beleuchtete Hausnummer"
+          },
+          "on": true
+        }
+      ],
+      "signals": [
+        {
+          "node": "bell_ring",
+          "signal": "ringing",
+          "names": {
+            "en": "Someone rang",
+            "de": "Es hat geklingelt"
+          }
+        },
+        {
+          "node": "intercom_talk",
+          "signal": "talking",
+          "names": {
+            "en": "Intercom in use",
+            "de": "Sprechanlage aktiv"
+          }
+        }
+      ],
+      "model": "models/mailbox-column-boxes-2.glb",
+      "symbol": "symbols/mailbox-column.svg"
+    },
+    {
       "key": "carport",
       "category": "other",
       "names": {

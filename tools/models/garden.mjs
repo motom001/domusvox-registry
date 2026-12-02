@@ -48,17 +48,116 @@ function tapController({ w, h, d }) {
   return m;
 }
 
+/**
+ * A mailbox column for the front gate: `boxes` letterboxes (1 to 6) with flaps,
+ * a parcel box below, and a top with doorbell, intercom and house number.
+ * Front is +Z. "bell_ring" and "intercom_talk" light up while someone rings or talks.
+ */
+const mailboxColumn = (boxes) => (size) => mailboxColumnModel(size, boxes);
+
+function mailboxColumnModel({ w, h, d }, boxes) {
+  const m = new Model();
+  const t = 0.015; // sheet and frame
+  const z = d / 2; // front face of the carcass
+  m.box("dark", { y: 0, w: w - 0.04, h: 0.05, d: d - 0.04 }); // foot
+  m.box("body", { y: 0.05, w, h: h - 0.05, d: d - 0.01, z: -0.005 }); // carcass, its front 5 mm behind z
+  // parcel box: a plain panel behind, the door in front when the option is on
+  const [p0, p1] = [0.1, 0.58];
+  m.box("front", { y: p0, z: z - 0.004, w: w - 2 * t, h: p1 - p0, d: 0.004 });
+  m.part("parcel_door", [-(w / 2 - t), p0, z], () => {
+    m.box("front", { y: p0, z: z + 0.01, w: w - 2 * t, h: p1 - p0, d: 0.02 });
+    m.box("metal", { x: w / 2 - 0.06, y: (p0 + p1) / 2 - 0.05, z: z + 0.025, w: 0.015, h: 0.1, d: 0.01 });
+    m.box("dark", { y: p1 - 0.08, z: z + 0.0205, w: w * 0.4, h: 0.03, d: 0.001 }); // label
+  });
+  // letterboxes: one or two columns, up to three rows
+  const cols = boxes > 3 ? 2 : 1;
+  const rows = Math.ceil(boxes / cols);
+  const [b0, b1] = [0.62, 1.22];
+  const bw = (w - 2 * t - (cols - 1) * 0.006) / cols;
+  const bh = (b1 - b0 - (rows - 1) * 0.006) / rows;
+  for (let i = 0; i < boxes; i++) {
+    const r = Math.floor(i / cols);
+    const c = i % cols;
+    const x = -w / 2 + t + bw / 2 + c * (bw + 0.006);
+    const y = b1 - (r + 1) * bh - r * 0.006;
+    const hinge = x - bw / 2; // all flaps hinged on the left
+    m.part(`box_${i + 1}`, [hinge, y, z], () => {
+      m.box("front", { x, y, z: z + 0.008, w: bw, h: bh, d: 0.016 });
+      m.box("dark", { x, y: y + bh - Math.min(0.05, bh * 0.3), z: z + 0.0165, w: bw * 0.7, h: 0.012, d: 0.001 }); // slot
+      m.box("lamp", { x, y: y + bh * 0.25, z: z + 0.0165, w: bw * 0.45, h: 0.018, d: 0.001 }); // name tag
+      m.cylinder("metal", { x: x + bw / 2 - 0.03, y: y + bh * 0.25 + 0.009, z: z + 0.016, r: 0.007, h: 0.006, axis: "z", segments: 10 }); // lock
+    });
+  }
+  // top module
+  const top = 1.26;
+  m.box("dark", { y: top, z: z - 0.002, w: w - 2 * t, h: h - top - 0.11, d: 0.004 }); // panel
+  m.part("intercom", [0, top, z], () => {
+    for (let k = 0; k < 5; k++) m.box("grey", { x: -w * 0.18, y: top + 0.04 + k * 0.016, z: z + 0.003, w: w * 0.3, h: 0.006, d: 0.004 }); // speaker grille
+    m.cylinder("pane", { x: -w * 0.18, y: top + 0.15, z: z, r: 0.012, h: 0.006, axis: "z", segments: 14 }); // camera
+  });
+  m.part("intercom_talk", [0, top, z], () => m.box("green", { x: -w * 0.18, y: top + 0.018, z: z + 0.0045, w: w * 0.3, h: 0.008, d: 0.002 }));
+  m.part("bell", [w * 0.2, top, z], () => {
+    m.cylinder("metal", { x: w * 0.2, y: top + 0.08, z: z, r: 0.016, h: 0.008, axis: "z", segments: 16 }); // button
+    m.box("lamp", { x: w * 0.2, y: top + 0.13, z: z + 0.0025, w: w * 0.3, h: 0.025, d: 0.002 }); // name plate
+  });
+  m.part("bell_ring", [w * 0.2, top, z], () => m.cylinder("lamp", { x: w * 0.2, y: top + 0.08, z: z + 0.001, r: 0.024, h: 0.004, axis: "z", segments: 20 }));
+  m.part("house_number", [0, h - 0.1, z], () => {
+    m.box("lamp", { y: h - 0.1, z: z + 0.004, w: w * 0.6, h: 0.08, d: 0.008 }); // lit plate
+    for (const x of [-0.03, 0.03]) m.box("dark", { x, y: h - 0.085, z: z + 0.0085, w: 0.03, h: 0.05, d: 0.001 }); // digits
+  });
+  m.box("body", { y: h - 0.015, w: w + 0.02, h: 0.015, d: d + 0.01 }); // cap
+  return m;
+}
+
 export const manifest = packageManifest({
   id: "garden",
-  version: "1.1.0",
+  version: "1.2.0",
   name: { en: "Garden", de: "Garten" },
   description: {
-    en: "A carport with a flat roof, a well pump for garden watering and a watering controller at the garden tap.",
-    de: "Ein Carport mit Flachdach, eine Brunnenpumpe für die Gartenbewässerung und eine Bewässerungssteuerung am Gartenwasserhahn.",
+    en: "A carport with a flat roof, a mailbox column with doorbell and intercom, a well pump for garden watering and a watering controller at the garden tap.",
+    de: "Ein Carport mit Flachdach, eine Briefkastensäule mit Klingel und Sprechanlage, eine Brunnenpumpe für die Gartenbewässerung und eine Bewässerungssteuerung am Gartenwasserhahn.",
   },
 });
 
+const c = (key, en, de, value) => ({ key, names: { en, de }, value });
+const COLUMN_COLOURS = [
+  c("anthracite", "Anthracite", "Anthrazit", "#3b3f44"),
+  c("white", "White", "Weiß", "#f2f1ed"),
+  c("stainless", "Stainless steel", "Edelstahl", "#b9bcbd"),
+  c("black", "Black", "Schwarz", "#1d1e20"),
+  c("corten", "Rust brown", "Rostbraun", "#8a4b2a"),
+];
+
 export const elements = [
+  {
+    key: "mailbox_column",
+    category: "other",
+    names: { en: "Mailbox column", de: "Briefkastensäule" },
+    spoken: { en: "Freestanding mailbox column at the gate with letterboxes, a parcel box, doorbell, intercom and house number", de: "Freistehende Briefkastensäule am Tor mit Briefkästen, Paketfach, Klingel, Sprechanlage und Hausnummer" },
+    size: { width: 0.4, depth: 0.32, height: 1.6 },
+    resize: { width: [0.3, 0.8], depth: [0.2, 0.5], height: [1.2, 2.0] },
+    placement: { rule: "free" },
+    variants: [2, 1, 3, 4, 5, 6].map((n) => ({ key: `boxes_${n}`, names: { en: n === 1 ? "1 letterbox" : `${n} letterboxes`, de: n === 1 ? "1 Briefkasten" : `${n} Briefkästen` }, build: mailboxColumn(n) })),
+    colours: [
+      { slot: "body", names: { en: "Column", de: "Säule" }, options: COLUMN_COLOURS },
+      { slot: "front", names: { en: "Flaps", de: "Klappen" }, options: COLUMN_COLOURS },
+    ],
+    moving: [
+      ...[1, 2, 3, 4, 5, 6].map((n) => ({ node: `box_${n}`, names: { en: `Letterbox ${n}`, de: `Briefkasten ${n}` }, motion: "swing", axis: "y", open: -100 })),
+      { node: "parcel_door", names: { en: "Parcel box", de: "Paketfach" }, motion: "swing", axis: "y", open: -100 },
+    ],
+    optional: [
+      { node: "parcel_door", names: { en: "Parcel box", de: "Paketfach" }, on: true },
+      { node: "bell", names: { en: "Doorbell", de: "Klingel" }, on: true },
+      { node: "intercom", names: { en: "Intercom with camera", de: "Sprechanlage mit Kamera" }, on: true },
+      { node: "house_number", names: { en: "Lit house number", de: "Beleuchtete Hausnummer" }, on: true },
+    ],
+    signals: [
+      { node: "bell_ring", signal: "ringing", names: { en: "Someone rang", de: "Es hat geklingelt" } },
+      { node: "intercom_talk", signal: "talking", names: { en: "Intercom in use", de: "Sprechanlage aktiv" } },
+    ],
+    symbol: svg("Mailbox column", `${rect(10, 20, 80, 60)}\n<line x1="10" y1="80" x2="90" y2="80" stroke-width="4"/>\n<line x1="30" y1="50" x2="70" y2="50"/>`),
+  },
   {
     key: "carport",
     category: "other",

@@ -34,6 +34,7 @@ export function galleryEntries(dirs) {
         moving: (e.moving ?? []).map((m) => m.names),
         motions: e.moving ?? [],
         optional: e.optional ?? [],
+        signals: e.signals ?? [],
         variants: (e.variants ?? []).map((v) => ({ names: v.names, model: v.model })),
         models: models.map((m) => ({ path: m, source: join(dir, m) })),
         symbol: e.symbol ? { path: e.symbol, source: join(dir, e.symbol) } : undefined,
@@ -117,6 +118,7 @@ export function galleryHtml(entries, zipSize, openPlan = []) {
         variants: e.variants.map((v) => ({ names: v.names })),
         moving: e.motions,
         optional: e.optional,
+        signals: e.signals,
       });
       const links = e.models
         .map((m) => {
@@ -130,6 +132,7 @@ export function galleryHtml(entries, zipSize, openPlan = []) {
 <p>${cm(e.size.width)} × ${cm(e.size.depth)} × ${cm(e.size.height)} cm · <code>${escapeHtml(e.package)}:${escapeHtml(e.key)}</code> ${badges(e.moving.length, e.optional.length)}</p>
 ${e.moving.length ? `<p>Opens: ${e.moving.map((n) => escapeHtml(n.en)).join(", ")}</p>` : ""}
 ${e.optional.length ? `<p>Optional: ${e.optional.map((o) => escapeHtml(o.names.en)).join(", ")}</p>` : ""}
+${e.signals?.length ? `<p>Signals: ${e.signals.map((o) => escapeHtml(o.names.en)).join(", ")}</p>` : ""}
 <p><button type="button" data-view="${index}">View in 3D</button> ${links}${e.symbol ? ` · <a href="files/${escapeHtml(e.package)}/${escapeHtml(e.symbol.path)}" download>Plan symbol (SVG)</a>` : ""}</p>
 </li>`;
     })
