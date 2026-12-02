@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.0
+
+- Potting table: wooden frame, zinc top with a raised rim, two slatted shelves.
+
 ## 1.4.1
 
 - Installs on the DomusVox builds of today again: needs DomusVox 0.3.0 or newer instead of 0.4.0, which is not released yet.
