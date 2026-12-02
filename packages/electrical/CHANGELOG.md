@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.5.1
+
+- Installs on the DomusVox builds of today again: needs DomusVox 0.3.0 or newer instead of 0.4.0, which is not released yet.
+
 ## 2.5.0
 
 - Damp-proof batten light: the long tube light of workshops, garages and cellars, 0.6 to 1.6 m, switchable.

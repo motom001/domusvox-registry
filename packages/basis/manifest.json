@@ -3,7 +3,7 @@
   "id": "basis",
   "publisher": "domusvox",
   "kind": "foundation",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": {
     "en": "Basics",
     "de": "Grundausstattung"
@@ -19,7 +19,7 @@
       "url": "https://github.com/motom001/domusvox"
     }
   ],
-  "domusvox": ">=0.4.0",
+  "domusvox": ">=0.3.0",
   "dependencies": {},
   "extends": null,
   "content": {

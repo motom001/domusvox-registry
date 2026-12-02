@@ -228,7 +228,7 @@ function hotWaterTank({ w, h, d }) {
 
 export const manifest = packageManifest({
   id: "building_services",
-  version: "1.1.2",
+  version: "1.1.3",
   name: { en: "Building services", de: "Haustechnik" },
   description: {
     en: "Radiator with a classic or smart thermostat, fuse box, meters, instant water heater and hot water tank, water, washing machine and gas connections, floor drain, Wi-Fi access point, network switch, NAS and shower heads.",

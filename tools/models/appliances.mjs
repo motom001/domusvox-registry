@@ -215,7 +215,7 @@ function smartSpeaker({ w, h }) {
 export const manifest = packageManifest({
   id: "appliances",
   kind: "furniture",
-  version: "1.0.4",
+  version: "1.0.5",
   name: { en: "Household appliances", de: "Haushaltsgeräte" },
   description: {
     en: "Cooktop set into the worktop, oven in a tall cabinet, kettle, ice maker, robot vacuum, drying rack, fan heater, oil radiator, PC tower, printer, AV receiver and a small smart speaker.",

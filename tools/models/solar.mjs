@@ -105,7 +105,7 @@ function wallbox({ w, h, d }) {
 
 export const manifest = packageManifest({
   id: "solar",
-  version: "1.1.1",
+  version: "1.1.2",
   name: { en: "Solar power", de: "Solarstrom" },
   description: {
     en: "Solar modules on a stand or on the balcony railing, micro inverters, a string inverter, a home battery and a wallbox for the car.",

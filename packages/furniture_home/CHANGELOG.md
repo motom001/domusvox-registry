@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.3.2
+
+- Installs on the DomusVox builds of today again: needs DomusVox 0.3.0 or newer instead of 0.4.0, which is not released yet.
+
 ## 2.3.1
 
 - The drawer pedestal is an open carcass and its drawers pull out with their box (sides, bottom, back), not only the front; the stove's ash drawer pulls out an ash pan.

@@ -23,7 +23,7 @@ export const manifest = ({ id, kind = "elements", version, name, description }) 
   licence: "CC0-1.0",
   authors: [{ name: "DomusVox contributors", url: "https://github.com/motom001/domusvox" }],
   source: "https://github.com/motom001/domusvox-registry/tree/main/tools/models",
-  domusvox: ">=0.4.0",
+  domusvox: ">=0.3.0",
   dependencies: { basis: ">=1.0.0" },
   extends: null,
   content: { elements: "elements.json" },
