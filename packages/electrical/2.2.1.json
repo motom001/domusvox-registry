@@ -1,0 +1,39 @@
+{
+  "id": "electrical",
+  "publisher": "domusvox",
+  "kind": "elements",
+  "version": "2.2.1",
+  "name": {
+    "en": "Electrical installation",
+    "de": "Elektroinstallation"
+  },
+  "description": {
+    "en": "Sockets, switches, network and junction boxes; ceiling light and fan, chandelier, pendants, spots, wall lights, LED strips, a glowing glass figure; smoke and CO alarms, doorbell push, presence, motion, water leak and climate sensors. Each at its usual height.",
+    "de": "Steckdosen, Schalter, Netzwerk- und Abzweigdosen; Deckenventilator mit wahlweiser Leuchte, Kronleuchter, Pendel, Strahler, Wandleuchten, LED-Leisten und eine leuchtende Glasfigur; Rauch- und CO-Melder, Klingeltaster, Präsenz-, Bewegungs-, Wasser- und Klimasensoren. Jeweils in der üblichen Höhe."
+  },
+  "licence": "CC0-1.0",
+  "authors": [
+    {
+      "name": "DomusVox contributors",
+      "url": "https://github.com/motom001/domusvox"
+    }
+  ],
+  "domusvox": ">=0.4.0",
+  "dependencies": {
+    "basis": ">=1.0.0"
+  },
+  "extends": null,
+  "replaces": {},
+  "network": [],
+  "regions": [
+    "*"
+  ],
+  "elements": 21,
+  "size": {
+    "download": 131025,
+    "unpacked": 552222
+  },
+  "sha256": "1119ddc31e26ff876517cf6d34e2e38375f746a6e39afcec1d8d3895d529babd",
+  "url": "https://motom001.github.io/domusvox-registry/packages/electrical/electrical-2.2.1.zip",
+  "published": "2026-12-02T01:27:11Z"
+}

@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "created": "2026-12-01T22:24:37Z",
+  "created": "2026-12-02T01:27:11Z",
   "site": "https://motom001.github.io/domusvox-registry",
   "packages": [
     {
@@ -22,8 +22,29 @@
           "url": "https://github.com/motom001/domusvox"
         }
       ],
-      "latest": "1.0.1",
+      "latest": "1.0.2",
       "versions": [
+        {
+          "version": "1.0.2",
+          "domusvox": ">=0.4.0",
+          "dependencies": {
+            "basis": ">=1.0.0"
+          },
+          "extends": null,
+          "replaces": {},
+          "network": [],
+          "regions": [
+            "*"
+          ],
+          "elements": 12,
+          "size": {
+            "download": 70680,
+            "unpacked": 343623
+          },
+          "sha256": "2aa4925aa808da94d4847533e1ccfdcac17566ad94d134472e91a5509e603d7b",
+          "url": "https://motom001.github.io/domusvox-registry/packages/appliances/appliances-1.0.2.zip",
+          "published": "2026-12-02T01:27:11Z"
+        },
         {
           "version": "1.0.1",
           "domusvox": ">=0.4.0",
@@ -194,8 +215,29 @@
           "url": "https://github.com/motom001/domusvox"
         }
       ],
-      "latest": "2.2.0",
+      "latest": "2.2.1",
       "versions": [
+        {
+          "version": "2.2.1",
+          "domusvox": ">=0.4.0",
+          "dependencies": {
+            "basis": ">=1.0.0"
+          },
+          "extends": null,
+          "replaces": {},
+          "network": [],
+          "regions": [
+            "*"
+          ],
+          "elements": 21,
+          "size": {
+            "download": 131025,
+            "unpacked": 552222
+          },
+          "sha256": "1119ddc31e26ff876517cf6d34e2e38375f746a6e39afcec1d8d3895d529babd",
+          "url": "https://motom001.github.io/domusvox-registry/packages/electrical/electrical-2.2.1.zip",
+          "published": "2026-12-02T01:27:11Z"
+        },
         {
           "version": "2.2.0",
           "domusvox": ">=0.4.0",
