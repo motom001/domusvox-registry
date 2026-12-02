@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "created": "2026-12-02T09:13:49Z",
+  "created": "2026-12-02T09:37:32Z",
   "site": "https://motom001.github.io/domusvox-registry",
   "packages": [
     {
@@ -299,8 +299,29 @@
           "url": "https://github.com/motom001/domusvox"
         }
       ],
-      "latest": "2.3.0",
+      "latest": "2.4.0",
       "versions": [
+        {
+          "version": "2.4.0",
+          "domusvox": ">=0.4.0",
+          "dependencies": {
+            "basis": ">=1.0.0"
+          },
+          "extends": null,
+          "replaces": {},
+          "network": [],
+          "regions": [
+            "*"
+          ],
+          "elements": 22,
+          "size": {
+            "download": 145053,
+            "unpacked": 625633
+          },
+          "sha256": "c82fc8974e2783a0fd0acadcddcfdcf537b6d834fc6d47ac7396899f18c6675d",
+          "url": "https://motom001.github.io/domusvox-registry/packages/electrical/electrical-2.4.0.zip",
+          "published": "2026-12-02T09:37:32Z"
+        },
         {
           "version": "2.3.0",
           "domusvox": ">=0.4.0",
@@ -650,8 +671,8 @@
         "de": "Garten"
       },
       "description": {
-        "en": "A carport with a flat roof, a well pump for garden watering and a watering controller at the garden tap.",
-        "de": "Ein Carport mit Flachdach, eine Brunnenpumpe für die Gartenbewässerung und eine Bewässerungssteuerung am Gartenwasserhahn."
+        "en": "A carport with a flat roof, a mailbox column with doorbell and intercom, a well pump for garden watering and a watering controller at the garden tap.",
+        "de": "Ein Carport mit Flachdach, eine Briefkastensäule mit Klingel und Sprechanlage, eine Brunnenpumpe für die Gartenbewässerung und eine Bewässerungssteuerung am Gartenwasserhahn."
       },
       "licence": "CC0-1.0",
       "authors": [
@@ -660,8 +681,29 @@
           "url": "https://github.com/motom001/domusvox"
         }
       ],
-      "latest": "1.1.0",
+      "latest": "1.2.0",
       "versions": [
+        {
+          "version": "1.2.0",
+          "domusvox": ">=0.4.0",
+          "dependencies": {
+            "basis": ">=1.0.0"
+          },
+          "extends": null,
+          "replaces": {},
+          "network": [],
+          "regions": [
+            "*"
+          ],
+          "elements": 4,
+          "size": {
+            "download": 65589,
+            "unpacked": 426519
+          },
+          "sha256": "89d4695659c51bf5c28217f00a5da1acb0659f5a9d5e67a389201c7ce2546ec8",
+          "url": "https://motom001.github.io/domusvox-registry/packages/garden/garden-1.2.0.zip",
+          "published": "2026-12-02T09:37:32Z"
+        },
         {
           "version": "1.1.0",
           "domusvox": ">=0.4.0",
