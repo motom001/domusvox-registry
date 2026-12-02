@@ -1,0 +1,39 @@
+{
+  "id": "seasonal",
+  "publisher": "domusvox",
+  "kind": "elements",
+  "version": "1.0.2",
+  "name": {
+    "en": "Seasonal decoration",
+    "de": "Saisondeko"
+  },
+  "description": {
+    "en": "Christmas and Easter decoration that lights up: a candle arch, a window star, twigs with eggs, and a large hanging star with many points.",
+    "de": "Leuchtende Weihnachts- und Osterdeko: Schwibbogen, Fensterstern, Osterstrauch und ein großer hängender Stern mit vielen Zacken."
+  },
+  "licence": "CC0-1.0",
+  "authors": [
+    {
+      "name": "DomusVox contributors",
+      "url": "https://github.com/motom001/domusvox"
+    }
+  ],
+  "domusvox": ">=0.3.0",
+  "dependencies": {
+    "basis": ">=1.0.0"
+  },
+  "extends": null,
+  "replaces": {},
+  "network": [],
+  "regions": [
+    "*"
+  ],
+  "elements": 3,
+  "size": {
+    "download": 23035,
+    "unpacked": 95814
+  },
+  "sha256": "f944c7c91d3ca774641393de5950704b9867bf426f0d4136040127d96fc5e2d4",
+  "url": "https://motom001.github.io/domusvox-registry/packages/seasonal/seasonal-1.0.2.zip",
+  "published": "2026-12-02T10:38:52Z"
+}
