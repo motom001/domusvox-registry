@@ -237,6 +237,54 @@ function junctionBox({ w, h, d }) {
   return m;
 }
 
+function ceilingLight({ w, h }) {
+  const m = new Model();
+  const r = w / 2;
+  m.cylinder("white", { y: h - 0.015, r: r * 0.92, h: 0.015, segments: 28 }); // base on the ceiling
+  // a flat dome from three rings of glass
+  m.cylinder("lamp", { y: h * 0.45, r: r, h: h * 0.4, segments: 28 });
+  m.cylinder("lamp", { y: h * 0.15, r: r * 0.85, h: h * 0.3, segments: 28 });
+  m.cylinder("lamp", { y: 0, r: r * 0.55, h: h * 0.15, segments: 28 });
+  return m;
+}
+
+function ceilingFan({ w, h }) {
+  const m = new Model();
+  const motor = Math.min(0.09, h * 0.35);
+  m.cylinder("white", { y: h - 0.02, r: 0.06, h: 0.02, segments: 16 }); // canopy
+  m.cylinder("white", { y: motor + 0.03, r: 0.008, h: h - motor - 0.05, segments: 8 }); // down rod
+  // the blades turn with the motor housing: one part, so it can spin later
+  m.part("rotor", [0, motor, 0], () => {
+    m.cylinder("white", { y: motor * 0.35, r: 0.09, h: motor * 0.65, segments: 20 }); // motor housing
+    const blades = 5;
+    for (let i = 0; i < blades; i++) {
+      const t = (i / blades) * Math.PI * 2;
+      const len = w / 2 - 0.08;
+      const mid = 0.08 + len / 2;
+      m.box("woodDark", { x: Math.cos(t) * mid, y: motor * 0.5, z: -Math.sin(t) * mid, w: len, h: 0.008, d: 0.12, ry: t, rx: 0.12 });
+      m.box("metal", { x: Math.cos(t) * 0.1, y: motor * 0.45, z: -Math.sin(t) * 0.1, w: 0.08, h: 0.01, d: 0.03, ry: t }); // blade iron
+    }
+  });
+  // a light kit below, which not every fan has
+  m.part("light", [0, motor * 0.35, 0], () => {
+    m.cylinder("white", { y: motor * 0.15, r: 0.07, h: motor * 0.2, segments: 20 });
+    m.cylinder("lamp", { y: 0, r: 0.065, h: motor * 0.15, segments: 20 });
+  });
+  return m;
+}
+
+function junctionBox({ w, h, d }) {
+  const m = new Model();
+  m.box("grey", { y: 0, w, h, d });
+  m.box("grey", { y: h - 0.004, w: w + 0.004, h: 0.004, d: d + 0.004 }); // lid edge
+  for (const [x, y] of [[-w / 2, h / 2], [w / 2, h / 2], [0, 0]]) {
+    // cable glands on the sides and the bottom
+    if (y === 0) m.cylinder("dark", { y: -0.012, r: 0.008, h: 0.012, segments: 10 });
+    else m.cylinder("dark", { x: x < 0 ? x - 0.012 : x, y, r: 0.008, h: 0.012, axis: "x", segments: 10 });
+  }
+  return m;
+}
+
 function presenceSensor({ w, h }) {
   const m = new Model();
   m.cylinder("white", { y: h * 0.4, r: w / 2, h: h * 0.6, segments: 24 });
