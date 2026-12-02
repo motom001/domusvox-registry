@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "created": "2026-12-02T09:37:32Z",
+  "created": "2026-12-02T09:57:45Z",
   "site": "https://motom001.github.io/domusvox-registry",
   "packages": [
     {
@@ -671,8 +671,8 @@
         "de": "Garten"
       },
       "description": {
-        "en": "A carport with a flat roof, a mailbox column with doorbell and intercom, a well pump for garden watering and a watering controller at the garden tap.",
-        "de": "Ein Carport mit Flachdach, eine Briefkastensäule mit Klingel und Sprechanlage, eine Brunnenpumpe für die Gartenbewässerung und eine Bewässerungssteuerung am Gartenwasserhahn."
+        "en": "A carport with a flat roof, a mailbox column with doorbell and intercom, a garden lamp post with lanterns, a stone fountain with tap, a well pump for garden watering and a watering controller at the garden tap.",
+        "de": "Ein Carport mit Flachdach, eine Briefkastensäule mit Klingel und Sprechanlage, eine Gartenlaterne, ein Steinbrunnen, eine Brunnenpumpe für die Gartenbewässerung und eine Bewässerungssteuerung am Gartenwasserhahn."
       },
       "licence": "CC0-1.0",
       "authors": [
@@ -681,8 +681,29 @@
           "url": "https://github.com/motom001/domusvox"
         }
       ],
-      "latest": "1.2.0",
+      "latest": "1.3.0",
       "versions": [
+        {
+          "version": "1.3.0",
+          "domusvox": ">=0.4.0",
+          "dependencies": {
+            "basis": ">=1.0.0"
+          },
+          "extends": null,
+          "replaces": {},
+          "network": [],
+          "regions": [
+            "*"
+          ],
+          "elements": 6,
+          "size": {
+            "download": 107638,
+            "unpacked": 623811
+          },
+          "sha256": "4408846a35d0a96275249663e8f818d78d4258ffa779c6112c34f88ab66e668c",
+          "url": "https://motom001.github.io/domusvox-registry/packages/garden/garden-1.3.0.zip",
+          "published": "2026-12-02T09:57:45Z"
+        },
         {
           "version": "1.2.0",
           "domusvox": ">=0.4.0",
@@ -843,8 +864,8 @@
         "de": "Solarstrom"
       },
       "description": {
-        "en": "Solar modules on a stand or on the balcony railing, micro inverters, a string inverter and a home battery.",
-        "de": "Solarmodule auf Ständer oder am Balkongeländer, Mikro-Wechselrichter, ein Wechselrichter und ein Batteriespeicher."
+        "en": "Solar modules on a stand or on the balcony railing, micro inverters, a string inverter, a home battery and a wallbox for the car.",
+        "de": "Solarmodule auf Ständer oder am Balkongeländer, Mikro-Wechselrichter, ein Wechselrichter, ein Batteriespeicher und eine Wallbox fürs Auto."
       },
       "licence": "CC0-1.0",
       "authors": [
@@ -853,8 +874,29 @@
           "url": "https://github.com/motom001/domusvox"
         }
       ],
-      "latest": "1.0.0",
+      "latest": "1.1.0",
       "versions": [
+        {
+          "version": "1.1.0",
+          "domusvox": ">=0.4.0",
+          "dependencies": {
+            "basis": ">=1.0.0"
+          },
+          "extends": null,
+          "replaces": {},
+          "network": [],
+          "regions": [
+            "*"
+          ],
+          "elements": 6,
+          "size": {
+            "download": 26607,
+            "unpacked": 113767
+          },
+          "sha256": "2dbcf7e32863d1df9a8ab4d9e1a745dc06e49f4befe0769a0daa62a15481c8fb",
+          "url": "https://motom001.github.io/domusvox-registry/packages/solar/solar-1.1.0.zip",
+          "published": "2026-12-02T09:57:45Z"
+        },
         {
           "version": "1.0.0",
           "domusvox": ">=0.4.0",
