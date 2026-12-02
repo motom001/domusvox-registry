@@ -85,12 +85,17 @@ function iceMaker({ w, h, d }) {
 function robotVacuum({ w, h }) {
   const m = new Model();
   const r = w / 2;
-  m.cylinder("dark", { y: 0.01, r, h: h * 0.75 - 0.01, segments: 32 });
-  m.cylinder("grey", { y: 0, r: r * 0.92, h: 0.01, segments: 32 });
-  m.cylinder("metal", { y: h * 0.75, r: r * 0.95, h: 0.004, segments: 32 });
-  m.cylinder("dark", { z: -r * 0.25, y: h * 0.75, r: r * 0.22, h: h * 0.25, segments: 20 }); // lidar
-  m.box("metal", { z: r * 0.9, y: 0.02, w: r * 1.2, h: h * 0.4, d: 0.02 }); // bumper
-  m.part("light", [0, h * 0.75, r * 0.5], () => m.cylinder("lamp", { y: h * 0.755, z: r * 0.5, r: 0.008, h: 0.002, segments: 8 }));
+  const top = h * 0.75;
+  // a round body with a bevelled lower edge and a brushed lid
+  m.lathe("dark", { y: 0.008, profile: [[r * 0.9, 0], [r, top * 0.25], [r, top * 0.85], [r * 0.97, top - 0.008], [0, top - 0.008]], segments: 48 });
+  m.cylinder("grey", { y: 0, r: r * 0.88, h: 0.008, segments: 40 });
+  m.cylinder("metal", { y: top, r: r * 0.93, h: 0.003, segments: 48 });
+  // the turret of the laser distance sensor
+  m.lathe("dark", { z: -r * 0.25, y: top, profile: [[r * 0.22, 0], [r * 0.22, h * 0.18], [r * 0.19, h * 0.25], [0, h * 0.25]], segments: 24 });
+  m.lathe("dark", { z: r * 0.02, y: 0.008, profile: [[r * 1.003, 0], [r * 1.003, top * 0.7], [r * 0.95, top * 0.7], [r * 0.95, 0]], from: Math.PI * 1.15, to: Math.PI * 1.85, segments: 48 }); // front bumper
+  // side brush with three bristles
+  for (const t of [0, 2.1, 4.2]) m.box("grey", { x: r * 0.6 + Math.cos(t) * 0.03, y: 0.001, z: r * 0.55 - Math.sin(t) * 0.03, w: 0.06, h: 0.002, d: 0.004, ry: t });
+  m.part("light", [0, top, r * 0.5], () => m.cylinder("lamp", { y: top + 0.003, z: r * 0.5, r: 0.008, h: 0.002, segments: 10 }));
   return m;
 }
 
@@ -209,7 +214,7 @@ function smartSpeaker({ w, h }) {
 export const manifest = packageManifest({
   id: "appliances",
   kind: "furniture",
-  version: "1.0.2",
+  version: "1.0.3",
   name: { en: "Household appliances", de: "Haushaltsgeräte" },
   description: {
     en: "Cooktop set into the worktop, oven in a tall cabinet, kettle, ice maker, robot vacuum, drying rack, fan heater, oil radiator, PC tower, printer, AV receiver and a small smart speaker.",

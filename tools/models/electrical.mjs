@@ -239,9 +239,12 @@ function junctionBox({ w, h, d }) {
 
 function presenceSensor({ w, h }) {
   const m = new Model();
-  m.cylinder("white", { y: h * 0.4, r: w / 2, h: h * 0.6, segments: 24 });
-  m.cylinder("white", { y: h * 0.15, r: w * 0.4, h: h * 0.25, segments: 24 });
-  m.cylinder("glass", { y: 0, r: w * 0.28, h: h * 0.15, segments: 20 }); // lens
+  const r = w / 2;
+  // a flat round body on the ceiling with a domed lens below
+  m.lathe("white", { y: h * 0.4, profile: [[0, 0], [r * 0.7, 0], [r * 0.95, h * 0.15], [r, h * 0.45], [r, h * 0.6], [0, h * 0.6]], segments: 40 });
+  m.lathe("glass", { profile: [[0, 0], [r * 0.25, h * 0.04], [r * 0.42, h * 0.18], [r * 0.5, h * 0.4], [0, h * 0.4]], segments: 32 });
+  m.lathe("white", { y: h * 0.06, profile: [[0, 0], [r * 0.22, h * 0.02], [r * 0.3, h * 0.12], [r * 0.32, h * 0.34], [0, h * 0.34]], segments: 24 }); // sensor inside the lens
+  m.cylinder("fire", { x: r * 0.62, y: h * 0.399, r: 0.0025, h: 0.001, segments: 8 }); // status light
   return m;
 }
 
@@ -255,8 +258,11 @@ function motionSensor({ w, h, d }) {
 
 function leakSensor({ w, h }) {
   const m = new Model();
-  m.cylinder("white", { y: 0.003, r: w / 2, h: h - 0.003, segments: 24 });
-  for (const t of [0, 2.1, 4.2]) m.cylinder("metal", { x: Math.cos(t) * w * 0.35, z: Math.sin(t) * w * 0.35, y: 0, r: 0.003, h: 0.003, segments: 6 }); // probes
+  const r = w / 2;
+  // a round puck on three metal feet that sense the water
+  m.lathe("white", { y: 0.003, profile: [[0, 0], [r * 0.85, 0], [r, (h - 0.003) * 0.35], [r * 0.95, (h - 0.003) * 0.85], [r * 0.75, h - 0.003], [0, h - 0.003]], segments: 40 });
+  for (const t of [0, 2.1, 4.2]) m.cylinder("metal", { x: Math.cos(t) * r * 0.7, z: Math.sin(t) * r * 0.7, y: 0, r: 0.004, h: 0.004, segments: 8 }); // probes
+  m.cylinder("grey", { y: h - 0.001, r: r * 0.35, h: 0.001, segments: 20 }); // button
   m.cylinder("lamp", { y: h, r: 0.004, h: 0.001, segments: 8 });
   return m;
 }
@@ -296,7 +302,7 @@ export const manifest = {
   id: "electrical",
   publisher: "domusvox",
   kind: "elements",
-  version: "2.2.1",
+  version: "2.2.2",
   name: { en: "Electrical installation", de: "Elektroinstallation" },
   description: {
     en: "Sockets, switches, network and junction boxes; ceiling light and fan, chandelier, pendants, spots, wall lights, LED strips, a glowing glass figure; smoke and CO alarms, doorbell push, presence, motion, water leak and climate sensors. Each at its usual height.",

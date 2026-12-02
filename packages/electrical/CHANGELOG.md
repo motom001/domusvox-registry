@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.2.2
+
+- Presence sensor with a domed lens, water leak sensor as a rounded puck on three probes.
+
 ## 2.2.1
 
 - Rounder shapes: pendant light with a bell shade, wall uplight as a half bowl, the stained glass wall light as a dome of glass panels with lead lines, the glass owl, the ceiling light and the smoke and CO alarms.
