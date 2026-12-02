@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+
+- README lists the wallbox.
+
 ## 1.1.0
 
 - Wallbox for the car, on a wall or a carport post; its light bar shows charging and fault (`signals`).
