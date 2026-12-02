@@ -34,7 +34,49 @@
       "placement": {
         "rule": "free"
       },
-      "model": "models/carport.glb",
+      "variants": [
+        {
+          "key": "posts_3",
+          "names": {
+            "en": "3 posts per side",
+            "de": "3 Pfosten je Seite"
+          },
+          "model": "models/carport-posts-3.glb"
+        },
+        {
+          "key": "posts_2",
+          "names": {
+            "en": "2 posts per side",
+            "de": "2 Pfosten je Seite"
+          },
+          "model": "models/carport-posts-2.glb"
+        },
+        {
+          "key": "posts_4",
+          "names": {
+            "en": "4 posts per side",
+            "de": "4 Pfosten je Seite"
+          },
+          "model": "models/carport-posts-4.glb"
+        },
+        {
+          "key": "posts_5",
+          "names": {
+            "en": "5 posts per side",
+            "de": "5 Pfosten je Seite"
+          },
+          "model": "models/carport-posts-5.glb"
+        },
+        {
+          "key": "posts_6",
+          "names": {
+            "en": "6 posts per side",
+            "de": "6 Pfosten je Seite"
+          },
+          "model": "models/carport-posts-6.glb"
+        }
+      ],
+      "model": "models/carport-posts-3.glb",
       "symbol": "symbols/carport.svg"
     },
     {

@@ -3,12 +3,14 @@
 import { Model } from "./glb.mjs";
 import { svg, rect, circle, manifest as packageManifest, atWall } from "./common.mjs";
 
-function carport({ w, h, d }) {
+/** A carport with `posts` posts on each long side. */
+const carport = (posts) => ({ w, h, d }) => carportModel({ w, h, d }, posts);
+
+function carportModel({ w, h, d }, posts) {
   const m = new Model();
   const post = 0.12;
   const roof = 0.18;
   const slope = 0.06; // the roof falls towards the back
-  const posts = Math.max(2, Math.round(d / 2.5) + 1);
   for (const x of [-w / 2 + post, w / 2 - post]) {
     for (let i = 0; i < posts; i++) {
       const z = -d / 2 + post + ((d - 2 * post) * i) / (posts - 1);
@@ -48,7 +50,7 @@ function tapController({ w, h, d }) {
 
 export const manifest = packageManifest({
   id: "garden",
-  version: "1.0.1",
+  version: "1.1.0",
   name: { en: "Garden", de: "Garten" },
   description: {
     en: "A carport with a flat roof, a well pump for garden watering and a watering controller at the garden tap.",
@@ -65,7 +67,7 @@ export const elements = [
     size: { width: 3.0, depth: 5.0, height: 2.4 },
     resize: { width: [2.5, 8.0], depth: [4.0, 9.0], height: [2.1, 3.2] },
     placement: { rule: "free" },
-    build: carport,
+    variants: [3, 2, 4, 5, 6].map((n) => ({ key: `posts_${n}`, names: { en: `${n} posts per side`, de: `${n} Pfosten je Seite` }, build: carport(n) })),
     symbol: svg("Carport", `${rect(2, 2, 96, 96, ' stroke-dasharray="8 5"')}\n${rect(2, 2, 6, 6, ' fill="currentColor"')}\n${rect(92, 2, 6, 6, ' fill="currentColor"')}\n${rect(2, 92, 6, 6, ' fill="currentColor"')}\n${rect(92, 92, 6, 6, ' fill="currentColor"')}\n<path d="M2 2 L98 98 M98 2 L2 98" stroke-width="1"/>`),
   },
   {
