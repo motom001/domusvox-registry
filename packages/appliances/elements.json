@@ -308,6 +308,58 @@
       "symbol": "symbols/drying-rack.svg"
     },
     {
+      "key": "dehumidifier",
+      "category": "ventilation",
+      "names": {
+        "en": "Dehumidifier",
+        "de": "Luftentfeuchter"
+      },
+      "spoken": {
+        "en": "Dehumidifier on castors with a water tank",
+        "de": "Luftentfeuchter auf Rollen mit Wassertank"
+      },
+      "size": {
+        "width": 0.35,
+        "depth": 0.25,
+        "height": 0.55
+      },
+      "resize": {
+        "width": [
+          0.25,
+          0.5
+        ],
+        "depth": [
+          0.18,
+          0.4
+        ],
+        "height": [
+          0.35,
+          0.8
+        ]
+      },
+      "placement": {
+        "rule": "free"
+      },
+      "clearance": [
+        {
+          "side": "back",
+          "depth": 0.2
+        }
+      ],
+      "signals": [
+        {
+          "node": "running",
+          "signal": "running",
+          "names": {
+            "en": "Running",
+            "de": "Läuft"
+          }
+        }
+      ],
+      "model": "models/dehumidifier.glb",
+      "symbol": "symbols/dehumidifier.svg"
+    },
+    {
       "key": "fan_heater",
       "category": "heating",
       "names": {

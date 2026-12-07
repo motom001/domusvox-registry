@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0
+
+- Dehumidifier on castors, category `ventilation` (motom001/domusvox#482).
+
 ## 1.0.5
 
 - Installs on the DomusVox builds of today again: needs DomusVox 0.3.0 or newer instead of 0.4.0, which is not released yet.
