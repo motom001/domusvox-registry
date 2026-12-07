@@ -1,0 +1,39 @@
+{
+  "id": "electrical",
+  "publisher": "domusvox",
+  "kind": "elements",
+  "version": "2.6.1",
+  "name": {
+    "en": "Electrical installation",
+    "de": "Elektroinstallation"
+  },
+  "description": {
+    "en": "Sockets, switches, network, phone and junction boxes; ceiling light and fan, chandelier, pendants, spots, wall lights, LED strips, a batten light, a glowing glass figure; smoke and CO alarms, doorbell push, presence, motion, water leak and climate sensors; a wall tablet. Each at its usual height.",
+    "de": "Steckdosen, Schalter, Netzwerk-, Telefon- und Abzweigdosen; Deckenventilator mit Leuchte, Kronleuchter, Pendel, Strahler, Wandleuchten, LED-Leisten, Wannenleuchte, Glasfigur; Rauch- und CO-Melder, Klingeltaster, Präsenz-, Bewegungs-, Wasser- und Klimasensoren; Wand-Tablet. Jeweils in üblicher Höhe."
+  },
+  "licence": "CC0-1.0",
+  "authors": [
+    {
+      "name": "DomusVox contributors",
+      "url": "https://github.com/motom001/domusvox"
+    }
+  ],
+  "domusvox": ">=0.4.0",
+  "dependencies": {
+    "basis": ">=1.0.0"
+  },
+  "extends": null,
+  "replaces": {},
+  "network": [],
+  "regions": [
+    "*"
+  ],
+  "elements": 24,
+  "size": {
+    "download": 152968,
+    "unpacked": 653077
+  },
+  "sha256": "c93da0fdffa0f0dea8aa7cf0eed8b48a89793776fc618a1026752e08643821d5",
+  "url": "https://registry.domusvox.de/packages/electrical/electrical-2.6.1.zip",
+  "published": "2026-12-07T22:19:21Z"
+}

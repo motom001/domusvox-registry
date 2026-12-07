@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "created": "2026-12-07T14:32:24Z",
+  "created": "2026-12-07T22:19:21Z",
   "site": "https://registry.domusvox.de",
   "packages": [
     {
@@ -22,11 +22,32 @@
           "url": "https://github.com/motom001/domusvox"
         }
       ],
-      "latest": "1.1.0",
+      "latest": "1.1.1",
       "versions": [
         {
+          "version": "1.1.1",
+          "domusvox": ">=0.4.0",
+          "dependencies": {
+            "basis": ">=1.0.0"
+          },
+          "extends": null,
+          "replaces": {},
+          "network": [],
+          "regions": [
+            "*"
+          ],
+          "elements": 13,
+          "size": {
+            "download": 81755,
+            "unpacked": 386251
+          },
+          "sha256": "8bad632a4950cb74361d497523f5a2a79413c183cafa7f0efa8ff92fb87ff83a",
+          "url": "https://registry.domusvox.de/packages/appliances/appliances-1.1.1.zip",
+          "published": "2026-12-07T22:19:21Z"
+        },
+        {
           "version": "1.1.0",
-          "domusvox": ">=0.3.0",
+          "domusvox": ">=0.4.0",
           "dependencies": {
             "basis": ">=1.0.0"
           },
@@ -192,8 +213,27 @@
           "url": "https://github.com/motom001/domusvox"
         }
       ],
-      "latest": "1.0.1",
+      "latest": "1.0.2",
       "versions": [
+        {
+          "version": "1.0.2",
+          "domusvox": ">=0.4.0",
+          "dependencies": {},
+          "extends": null,
+          "replaces": {},
+          "network": [],
+          "regions": [
+            "*"
+          ],
+          "elements": 25,
+          "size": {
+            "download": 8688,
+            "unpacked": 27349
+          },
+          "sha256": "a0d63472ccad0b58162721c914b32a3279d66f8713a331ba109940efc3628743",
+          "url": "https://registry.domusvox.de/packages/basis/basis-1.0.2.zip",
+          "published": "2026-12-07T22:19:21Z"
+        },
         {
           "version": "1.0.1",
           "domusvox": ">=0.3.0",
@@ -253,11 +293,32 @@
           "url": "https://github.com/motom001/domusvox"
         }
       ],
-      "latest": "1.5.0",
+      "latest": "1.5.1",
       "versions": [
         {
+          "version": "1.5.1",
+          "domusvox": ">=0.4.0",
+          "dependencies": {
+            "basis": ">=1.0.0"
+          },
+          "extends": null,
+          "replaces": {},
+          "network": [],
+          "regions": [
+            "*"
+          ],
+          "elements": 36,
+          "size": {
+            "download": 140992,
+            "unpacked": 625581
+          },
+          "sha256": "f29ee1a0bfd234e76541d5c21f5c53877776815c1d87ed7a97ff3735595533ee",
+          "url": "https://registry.domusvox.de/packages/building_services/building_services-1.5.1.zip",
+          "published": "2026-12-07T22:19:21Z"
+        },
+        {
           "version": "1.5.0",
-          "domusvox": ">=0.3.0",
+          "domusvox": ">=0.4.0",
           "dependencies": {
             "basis": ">=1.0.0"
           },
@@ -278,7 +339,7 @@
         },
         {
           "version": "1.4.0",
-          "domusvox": ">=0.3.0",
+          "domusvox": ">=0.4.0",
           "dependencies": {
             "basis": ">=1.0.0"
           },
@@ -299,7 +360,7 @@
         },
         {
           "version": "1.3.0",
-          "domusvox": ">=0.3.0",
+          "domusvox": ">=0.4.0",
           "dependencies": {
             "basis": ">=1.0.0"
           },
@@ -465,8 +526,29 @@
           "url": "https://github.com/motom001/domusvox"
         }
       ],
-      "latest": "2.6.0",
+      "latest": "2.6.1",
       "versions": [
+        {
+          "version": "2.6.1",
+          "domusvox": ">=0.4.0",
+          "dependencies": {
+            "basis": ">=1.0.0"
+          },
+          "extends": null,
+          "replaces": {},
+          "network": [],
+          "regions": [
+            "*"
+          ],
+          "elements": 24,
+          "size": {
+            "download": 152968,
+            "unpacked": 653077
+          },
+          "sha256": "c93da0fdffa0f0dea8aa7cf0eed8b48a89793776fc618a1026752e08643821d5",
+          "url": "https://registry.domusvox.de/packages/electrical/electrical-2.6.1.zip",
+          "published": "2026-12-07T22:19:21Z"
+        },
         {
           "version": "2.6.0",
           "domusvox": ">=0.3.0",
@@ -761,8 +843,29 @@
           "url": "https://github.com/motom001/domusvox"
         }
       ],
-      "latest": "2.4.0",
+      "latest": "2.4.1",
       "versions": [
+        {
+          "version": "2.4.1",
+          "domusvox": ">=0.4.0",
+          "dependencies": {
+            "basis": ">=1.0.0"
+          },
+          "extends": null,
+          "replaces": {},
+          "network": [],
+          "regions": [
+            "*"
+          ],
+          "elements": 10,
+          "size": {
+            "download": 65133,
+            "unpacked": 354658
+          },
+          "sha256": "ff33aac632d6c217b3c361d65ac61fd744ef6b007b5abb1929f071ed3b882d6a",
+          "url": "https://registry.domusvox.de/packages/furniture_home/furniture_home-2.4.1.zip",
+          "published": "2026-12-07T22:19:21Z"
+        },
         {
           "version": "2.4.0",
           "domusvox": ">=0.3.0",
@@ -952,8 +1055,29 @@
           "url": "https://github.com/motom001/domusvox"
         }
       ],
-      "latest": "1.6.0",
+      "latest": "1.6.1",
       "versions": [
+        {
+          "version": "1.6.1",
+          "domusvox": ">=0.4.0",
+          "dependencies": {
+            "basis": ">=1.0.0"
+          },
+          "extends": null,
+          "replaces": {},
+          "network": [],
+          "regions": [
+            "*"
+          ],
+          "elements": 11,
+          "size": {
+            "download": 137264,
+            "unpacked": 770106
+          },
+          "sha256": "a7a6fa3dcd7ce1bd85e6183045981473b180145d85e8573cc1874380a7b92aa0",
+          "url": "https://registry.domusvox.de/packages/garden/garden-1.6.1.zip",
+          "published": "2026-12-07T22:19:21Z"
+        },
         {
           "version": "1.6.0",
           "domusvox": ">=0.3.0",
@@ -1164,8 +1288,29 @@
           "url": "https://github.com/motom001/domusvox"
         }
       ],
-      "latest": "1.0.2",
+      "latest": "1.0.3",
       "versions": [
+        {
+          "version": "1.0.3",
+          "domusvox": ">=0.4.0",
+          "dependencies": {
+            "basis": ">=1.0.0"
+          },
+          "extends": null,
+          "replaces": {},
+          "network": [],
+          "regions": [
+            "*"
+          ],
+          "elements": 3,
+          "size": {
+            "download": 23069,
+            "unpacked": 95900
+          },
+          "sha256": "9ccb75752571f1136365cabe446b57168bacb063d782b60c2ca7d27f99872bcb",
+          "url": "https://registry.domusvox.de/packages/seasonal/seasonal-1.0.3.zip",
+          "published": "2026-12-07T22:19:21Z"
+        },
         {
           "version": "1.0.2",
           "domusvox": ">=0.3.0",
@@ -1250,8 +1395,29 @@
           "url": "https://github.com/motom001/domusvox"
         }
       ],
-      "latest": "1.1.2",
+      "latest": "1.1.3",
       "versions": [
+        {
+          "version": "1.1.3",
+          "domusvox": ">=0.4.0",
+          "dependencies": {
+            "basis": ">=1.0.0"
+          },
+          "extends": null,
+          "replaces": {},
+          "network": [],
+          "regions": [
+            "*"
+          ],
+          "elements": 6,
+          "size": {
+            "download": 26766,
+            "unpacked": 114102
+          },
+          "sha256": "2bf95b7fb1d002cfb0acb73b0e79f225f1a09f863016432b148ddf65efaa00c8",
+          "url": "https://registry.domusvox.de/packages/solar/solar-1.1.3.zip",
+          "published": "2026-12-07T22:19:21Z"
+        },
         {
           "version": "1.1.2",
           "domusvox": ">=0.3.0",
@@ -1357,8 +1523,29 @@
           "url": "https://github.com/motom001/domusvox"
         }
       ],
-      "latest": "1.0.1",
+      "latest": "1.0.2",
       "versions": [
+        {
+          "version": "1.0.2",
+          "domusvox": ">=0.4.0",
+          "dependencies": {
+            "basis": ">=1.0.0"
+          },
+          "extends": null,
+          "replaces": {},
+          "network": [],
+          "regions": [
+            "*"
+          ],
+          "elements": 9,
+          "size": {
+            "download": 173404,
+            "unpacked": 970653
+          },
+          "sha256": "2a71ddc248a3d3465350c7711f3639007737998e0681349f14c8c1ca4d4dbaef",
+          "url": "https://registry.domusvox.de/packages/workshop/workshop-1.0.2.zip",
+          "published": "2026-12-07T22:19:21Z"
+        },
         {
           "version": "1.0.1",
           "domusvox": ">=0.3.0",
