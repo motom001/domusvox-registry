@@ -3,7 +3,7 @@
   "id": "garden",
   "publisher": "domusvox",
   "kind": "elements",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "name": {
     "en": "Garden",
     "de": "Garten"
@@ -31,5 +31,32 @@
   "network": [],
   "regions": [
     "*"
+  ],
+  "topics": [
+    {
+      "id": "garden",
+      "name": {
+        "en": "Garden",
+        "de": "Garten"
+      },
+      "about": {
+        "en": "Plants, beds, watering, rain",
+        "de": "Pflanzen, Beete, Bewässerung, Regen"
+      },
+      "trades": [
+        "water"
+      ],
+      "lineKinds": [
+        "water"
+      ],
+      "catalogCategories": [
+        "garden",
+        "trees",
+        "plants",
+        "garden-features",
+        "paths-lawns",
+        "structures"
+      ]
+    }
   ]
 }
