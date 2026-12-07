@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3">
+  <title>DECT repeater</title>
+  <line x1="0" y1="2" x2="100" y2="2"/>
+  <rect x="28" y="10" width="44" height="44"/>
+  <path d="M30 70 A28 28 0 0 0 70 70 M38 62 A16 16 0 0 0 62 62"/>
+</svg>

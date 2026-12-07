@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4">
+  <title>Phone socket</title>
+  <line x1="50" y1="0" x2="50" y2="30"/>
+  <rect x="18" y="30" width="64" height="44"/>
+  <path d="M34 60 Q50 40 66 60"/>
+</svg>

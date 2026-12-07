@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.0
+
+- Phones: DECT base station, cordless phone in its charger, DECT repeater in a socket, desk phone and fax machine. DomusVox places them for the DECT range estimate and shows which handset belongs to which base.
+
 ## 1.4.0
 
 - Heating (motom001/domusvox#477): gas boiler, floor-standing boiler, heat pump outdoor and indoor unit, district heating station, underfloor heating manifold with valve actuators as an optional part and a door, infrared heating panel, towel radiator with thermostat head, smart thermostat or electric heating rod.

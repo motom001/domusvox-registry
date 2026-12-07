@@ -35,6 +35,20 @@ function dataSocket({ w, h, d }) {
   return m;
 }
 
+/** A phone socket (TAE or Western) with its slots, after the plug type. */
+function phoneSocket(kind) {
+  return ({ w, h, d }) => {
+    const m = new Model();
+    const z = plate(m, { w, h, d });
+    const tae = (x) => m.box("dark", { x, y: h / 2 - 0.009, z: z + 0.0005, w: 0.011, h: 0.022, d: 0.001 }); // a TAE slot
+    if (kind === "tae_f") tae(0);
+    else if (kind === "tae_nfn") for (const x of [-0.018, 0, 0.018]) tae(x);
+    else if (kind === "tae_nff") for (const x of [-0.009, 0.009]) tae(x);
+    else m.box("dark", { y: h / 2 - 0.005, z: z + 0.0005, w: 0.011, h: 0.01, d: 0.001 }); // Western (RJ11)
+    return m;
+  };
+}
+
 function lightSwitch({ w, h, d }) {
   const m = new Model();
   const z = plate(m, { w, h, d });
@@ -336,11 +350,11 @@ export const manifest = {
   id: "electrical",
   publisher: "domusvox",
   kind: "elements",
-  version: "2.5.1",
+  version: "2.6.0",
   name: { en: "Electrical installation", de: "Elektroinstallation" },
   description: {
-    en: "Sockets, switches, network and junction boxes; ceiling light and fan, chandelier, pendants, spots, wall lights, LED strips, a batten light, a glowing glass figure; smoke and CO alarms, doorbell push, presence, motion, water leak and climate sensors; a wall tablet. Each at its usual height.",
-    de: "Steckdosen, Schalter, Netzwerk- und Abzweigdosen; Deckenventilator mit Leuchte, Kronleuchter, Pendel, Strahler, Wandleuchten, LED-Leisten, Wannenleuchte, Glasfigur; Rauch- und CO-Melder, Klingeltaster, Präsenz-, Bewegungs-, Wasser- und Klimasensoren; Wand-Tablet. Jeweils in üblicher Höhe.",
+    en: "Sockets, switches, network, phone and junction boxes; ceiling light and fan, chandelier, pendants, spots, wall lights, LED strips, a batten light, a glowing glass figure; smoke and CO alarms, doorbell push, presence, motion, water leak and climate sensors; a wall tablet. Each at its usual height.",
+    de: "Steckdosen, Schalter, Netzwerk-, Telefon- und Abzweigdosen; Deckenventilator mit Leuchte, Kronleuchter, Pendel, Strahler, Wandleuchten, LED-Leisten, Wannenleuchte, Glasfigur; Rauch- und CO-Melder, Klingeltaster, Präsenz-, Bewegungs-, Wasser- und Klimasensoren; Wand-Tablet. Jeweils in üblicher Höhe.",
   },
   licence: "CC0-1.0",
   authors: [{ name: "DomusVox contributors", url: "https://github.com/motom001/domusvox" }],
@@ -387,6 +401,21 @@ export const elements = [
     placement: wall(),
     build: dataSocket,
     symbol: svg("Network socket", `<line x1="50" y1="0" x2="50" y2="30"/>\n<rect x="18" y="30" width="64" height="44"/>\n<path d="M34 46 V60 M50 46 V60 M66 46 V60"/>`),
+  },
+  {
+    key: "phone_socket",
+    category: "electrical",
+    names: { en: "Phone socket", de: "Telefondose" },
+    spoken: { en: "Phone socket for the phone line, 30 centimetres above the floor", de: "Telefondose für den Telefonanschluss, 30 Zentimeter über dem Boden" },
+    size: { width: 0.08, depth: 0.02, height: 0.08, elevation: 0.3 },
+    placement: wall(),
+    variants: [
+      { key: "tae_nfn", names: { en: "TAE NFN (phone and two extras)", de: "TAE NFN (Telefon und zwei Zusatzgeräte)" }, build: phoneSocket("tae_nfn") },
+      { key: "tae_f", names: { en: "TAE F (phone)", de: "TAE F (Telefon)" }, build: phoneSocket("tae_f") },
+      { key: "tae_nff", names: { en: "TAE NF (extra and phone)", de: "TAE NF (Zusatzgerät und Telefon)" }, build: phoneSocket("tae_nff") },
+      { key: "rj11", names: { en: "Western (RJ11)", de: "Western (RJ11)" }, build: phoneSocket("rj11") },
+    ],
+    symbol: svg("Phone socket", `<line x1="50" y1="0" x2="50" y2="30"/>\n<rect x="18" y="30" width="64" height="44"/>\n<path d="M34 60 Q50 40 66 60"/>`),
   },
   {
     key: "pendant_light",
