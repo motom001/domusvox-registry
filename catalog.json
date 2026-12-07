@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "created": "2026-12-02T16:57:11Z",
+  "created": "2026-12-07T08:13:18Z",
   "site": "https://registry.domusvox.de",
   "packages": [
     {
@@ -222,8 +222,8 @@
         "de": "Haustechnik"
       },
       "description": {
-        "en": "Radiator with a classic or smart thermostat, fuse box, meters, instant water heater and hot water tank, water, washing machine and gas connections, floor drain, Wi-Fi access point, network switch, NAS and shower heads.",
-        "de": "Heizkörper mit klassischem oder smartem Thermostat, Sicherungskasten, Zähler, Durchlauferhitzer und Warmwasserspeicher, Wasser-, Waschmaschinen- und Gasanschluss, Bodenablauf, WLAN-Accesspoint, Switch, NAS und Duschköpfe."
+        "en": "Radiator with a classic or smart thermostat, fuse box, meters, instant water heater and hot water tank, water, washing machine and gas connections, floor drain, Wi-Fi access point, router, network switch, NAS and shower heads.",
+        "de": "Heizkörper mit klassischem oder smartem Thermostat, Sicherungskasten, Zähler, Durchlauferhitzer und Warmwasserspeicher, Wasser-, Waschmaschinen- und Gasanschluss, Bodenablauf, WLAN-Accesspoint, Router, Switch, NAS und Duschköpfe."
       },
       "licence": "CC0-1.0",
       "authors": [
@@ -232,8 +232,29 @@
           "url": "https://github.com/motom001/domusvox"
         }
       ],
-      "latest": "1.1.3",
+      "latest": "1.2.0",
       "versions": [
+        {
+          "version": "1.2.0",
+          "domusvox": ">=0.3.0",
+          "dependencies": {
+            "basis": ">=1.0.0"
+          },
+          "extends": null,
+          "replaces": {},
+          "network": [],
+          "regions": [
+            "*"
+          ],
+          "elements": 19,
+          "size": {
+            "download": 81566,
+            "unpacked": 355971
+          },
+          "sha256": "9d0854e1ed49425c72f2235c1586ca93571dc75b1cc6595981be467bd7744566",
+          "url": "https://registry.domusvox.de/packages/building_services/building_services-1.2.0.zip",
+          "published": "2026-12-07T08:13:18Z"
+        },
         {
           "version": "1.1.3",
           "domusvox": ">=0.3.0",
