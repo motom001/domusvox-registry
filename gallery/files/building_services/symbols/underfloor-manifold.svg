@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3">
+  <title>Underfloor heating manifold</title>
+  <line x1="0" y1="2" x2="100" y2="2"/>
+  <rect x="4" y="2" width="92" height="40"/>
+  <path d="M12 16 H88 M12 30 H88 M24 16 V42 M40 16 V42 M56 16 V42 M72 16 V42"/>
+</svg>

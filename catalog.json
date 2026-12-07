@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "created": "2026-12-07T08:40:50Z",
+  "created": "2026-12-07T09:30:33Z",
   "site": "https://registry.domusvox.de",
   "packages": [
     {
@@ -243,8 +243,8 @@
         "de": "Haustechnik"
       },
       "description": {
-        "en": "Radiator with a classic or smart thermostat, fuse box, meters, instant water heater and hot water tank, water, washing machine and gas connections, floor drain, Wi-Fi access point, router, network switch, NAS, shower heads, wall fan, air valve, ventilation unit and outside air grille.",
-        "de": "Heizkörper mit klassischem oder smartem Thermostat, Sicherungskasten, Zähler, Durchlauferhitzer und Warmwasserspeicher, Wasser-, Waschmaschinen- und Gasanschluss, Bodenablauf, WLAN-Accesspoint, Router, Switch, NAS, Duschköpfe, Wandlüfter, Luftventil, Lüftungsgerät und Außengitter."
+        "en": "Heating (radiators, towel radiator, infrared panel, boilers, heat pump, district heating, underfloor manifold), fuse box, meters, water heaters, water and gas connections, floor drain, network gear, shower heads and ventilation (fan, air valve, unit, grille).",
+        "de": "Heizung (Heizkörper, Badheizkörper, Infrarot, Therme, Kessel, Wärmepumpe, Fernwärme, FBH-Verteiler), Sicherungskasten, Zähler, Warmwasser, Wasser- und Gasanschlüsse, Bodenablauf, Netzwerkgeräte, Duschköpfe und Lüftung (Lüfter, Luftventil, Gerät, Gitter)."
       },
       "licence": "CC0-1.0",
       "authors": [
@@ -253,8 +253,29 @@
           "url": "https://github.com/motom001/domusvox"
         }
       ],
-      "latest": "1.3.0",
+      "latest": "1.4.0",
       "versions": [
+        {
+          "version": "1.4.0",
+          "domusvox": ">=0.3.0",
+          "dependencies": {
+            "basis": ">=1.0.0"
+          },
+          "extends": null,
+          "replaces": {},
+          "network": [],
+          "regions": [
+            "*"
+          ],
+          "elements": 31,
+          "size": {
+            "download": 129556,
+            "unpacked": 581421
+          },
+          "sha256": "36541198db5878a95fcb2ea853ffe7f7c41e701f62680765086f863963025e41",
+          "url": "https://registry.domusvox.de/packages/building_services/building_services-1.4.0.zip",
+          "published": "2026-12-07T09:30:33Z"
+        },
         {
           "version": "1.3.0",
           "domusvox": ">=0.3.0",
@@ -698,8 +719,29 @@
           "url": "https://github.com/motom001/domusvox"
         }
       ],
-      "latest": "2.3.2",
+      "latest": "2.4.0",
       "versions": [
+        {
+          "version": "2.4.0",
+          "domusvox": ">=0.3.0",
+          "dependencies": {
+            "basis": ">=1.0.0"
+          },
+          "extends": null,
+          "replaces": {},
+          "network": [],
+          "regions": [
+            "*"
+          ],
+          "elements": 10,
+          "size": {
+            "download": 65099,
+            "unpacked": 354572
+          },
+          "sha256": "b035e4e43b13d158b86b97bf8979cd19e0f5039cd0f4baba26594feb077c8d7f",
+          "url": "https://registry.domusvox.de/packages/furniture_home/furniture_home-2.4.0.zip",
+          "published": "2026-12-07T09:30:33Z"
+        },
         {
           "version": "2.3.2",
           "domusvox": ">=0.3.0",

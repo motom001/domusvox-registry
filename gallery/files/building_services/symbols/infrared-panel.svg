@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3">
+  <title>Infrared heating panel</title>
+  <line x1="0" y1="2" x2="100" y2="2"/>
+  <rect x="4" y="2" width="92" height="10"/>
+  <path d="M26 22 Q32 30 26 38 M50 22 Q56 30 50 38 M74 22 Q80 30 74 38"/>
+</svg>
