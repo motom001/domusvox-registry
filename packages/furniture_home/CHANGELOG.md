@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.4.0
+
+- The wood stove gets an optional duct for combustion air from outside (room-sealed stove), motom001/domusvox#477.
+
 ## 2.3.2
 
 - Installs on the DomusVox builds of today again: needs DomusVox 0.3.0 or newer instead of 0.4.0, which is not released yet.

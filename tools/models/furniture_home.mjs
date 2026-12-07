@@ -281,6 +281,10 @@ function woodStove({ w, h, d }) {
   m.cylinder("dark", { y: bodyH + 0.035, z: bz, r, h: h - bodyH - 0.035 - r, segments: 12 });
   m.cylinder("dark", { y: h - 2 * r, z: -d / 2, r, h: bz + d / 2 + r, segments: 12, axis: "z" });
   m.cylinder("dark", { y: h - 2 * r - 0.01, z: -d / 2 + 0.005, r: r + 0.05, h: 0.01, segments: 16, axis: "z" }); // wall rosette
+  // combustion air from outside (room-sealed): a duct from the back of the firebox into the wall
+  m.part("air_supply", [0, 0.4, bz - bd / 2], () => {
+    m.cylinder("metal", { y: 0.4, z: -d / 2, r: 0.05, h: bz - bd / 2 + d / 2, segments: 12, axis: "z" });
+  });
   return m;
 }
 
@@ -340,7 +344,7 @@ export const manifest = {
   id: "furniture_home",
   publisher: "domusvox",
   kind: "furniture",
-  version: "2.3.2",
+  version: "2.4.0",
   name: { en: "Furniture for the home", de: "Möbel fürs Zuhause" },
   description: {
     en: "Rocking chair, stool on castors with an optional backrest, wood stove, modular wardrobes and cabinets with closed, mirror or glass fronts in colours of your choice, a bathroom mirror cabinet, and office furniture.",
@@ -409,6 +413,7 @@ export const elements = [
     placement: { rule: "at-wall" },
     clearance: [{ side: "front", depth: 0.8 }, { side: "left", depth: 0.2 }, { side: "right", depth: 0.2 }],
     scanCategories: ["fireplace"],
+    optional: [{ node: "air_supply", names: { en: "Combustion air from outside", de: "Verbrennungsluft von außen" }, on: false }],
     build: woodStove,
     symbol: svg(
       "Wood stove",

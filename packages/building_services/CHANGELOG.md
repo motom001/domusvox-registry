@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.0
+
+- Heating (motom001/domusvox#477): gas boiler, floor-standing boiler, heat pump outdoor and indoor unit, district heating station, underfloor heating manifold with valve actuators as an optional part and a door, infrared heating panel, towel radiator with thermostat head, smart thermostat or electric heating rod.
+- The panel radiator gets an optional plain front, so a plain ("Plan") radiator is the same element as a profiled one.
+
 ## 1.2.0
 
 - Router with Wi-Fi standing on its foot, for the house connection (motom001/domusvox#470). DomusVox uses it for the home network and the Wi-Fi coverage estimate.
