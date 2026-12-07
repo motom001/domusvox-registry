@@ -23,6 +23,7 @@ export const CATEGORIES = [
   "bath",
   "heating",
   "fireplace",
+  "ventilation",
   "lighting",
   "electrical",
   "media",

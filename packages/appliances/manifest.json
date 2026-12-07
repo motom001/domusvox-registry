@@ -3,14 +3,14 @@
   "id": "appliances",
   "publisher": "domusvox",
   "kind": "furniture",
-  "version": "1.0.5",
+  "version": "1.1.0",
   "name": {
     "en": "Household appliances",
     "de": "Haushaltsgeräte"
   },
   "description": {
-    "en": "Cooktop set into the worktop, oven in a tall cabinet, kettle, ice maker, robot vacuum, drying rack, fan heater, oil radiator, PC tower, printer, AV receiver and a small smart speaker.",
-    "de": "Kochfeld in der Arbeitsplatte, Backofen im Hochschrank, Wasserkocher, Eiswürfelmaschine, Saugroboter, Wäscheständer, Heizlüfter, Ölradiator, PC, Drucker, AV-Receiver und kleiner smarter Lautsprecher."
+    "en": "Cooktop set into the worktop, oven in a tall cabinet, kettle, ice maker, robot vacuum, drying rack, dehumidifier, fan heater, oil radiator, PC tower, printer, AV receiver and a small smart speaker.",
+    "de": "Kochfeld in der Arbeitsplatte, Backofen im Hochschrank, Wasserkocher, Eiswürfelmaschine, Saugroboter, Wäscheständer, Luftentfeuchter, Heizlüfter, Ölradiator, PC, Drucker, AV-Receiver und kleiner smarter Lautsprecher."
   },
   "licence": "CC0-1.0",
   "authors": [

@@ -212,14 +212,24 @@ function smartSpeaker({ w, h }) {
   return m;
 }
 
+function dehumidifier({ w, h, d }) {
+  const m = new Model();
+  m.box("white", { y: 0.02, w, h: h - 0.02, d });
+  for (const x of [-w / 2 + 0.04, w / 2 - 0.04]) for (const z of [-d / 2 + 0.04, d / 2 - 0.04]) m.cylinder("dark", { x, y: 0, z, r: 0.015, h: 0.02, segments: 8 }); // castors
+  for (let i = 0; i < 6; i++) m.box("grey", { y: h, x: -w * 0.3 + (w * 0.6 * i) / 5, w: 0.008, h: 0.002, d: d * 0.6 }); // outlet on top
+  m.box("glass", { y: 0.06, z: d / 2, w: w * 0.7, h: h * 0.3, d: 0.004 }); // water tank window
+  m.part("running", [0, h - 0.05, d / 2], () => m.box("lamp", { y: h - 0.06, z: d / 2, w: 0.01, h: 0.01, d: 0.003 }));
+  return m;
+}
+
 export const manifest = packageManifest({
   id: "appliances",
   kind: "furniture",
-  version: "1.0.5",
+  version: "1.1.0",
   name: { en: "Household appliances", de: "Haushaltsgeräte" },
   description: {
-    en: "Cooktop set into the worktop, oven in a tall cabinet, kettle, ice maker, robot vacuum, drying rack, fan heater, oil radiator, PC tower, printer, AV receiver and a small smart speaker.",
-    de: "Kochfeld in der Arbeitsplatte, Backofen im Hochschrank, Wasserkocher, Eiswürfelmaschine, Saugroboter, Wäscheständer, Heizlüfter, Ölradiator, PC, Drucker, AV-Receiver und kleiner smarter Lautsprecher.",
+    en: "Cooktop set into the worktop, oven in a tall cabinet, kettle, ice maker, robot vacuum, drying rack, dehumidifier, fan heater, oil radiator, PC tower, printer, AV receiver and a small smart speaker.",
+    de: "Kochfeld in der Arbeitsplatte, Backofen im Hochschrank, Wasserkocher, Eiswürfelmaschine, Saugroboter, Wäscheständer, Luftentfeuchter, Heizlüfter, Ölradiator, PC, Drucker, AV-Receiver und kleiner smarter Lautsprecher.",
   },
 });
 
@@ -310,6 +320,19 @@ export const elements = [
     ],
     build: dryingRack,
     symbol: svg("Drying rack", `${rect(2, 10, 96, 80)}\n<path d="M24 10 V90 M76 10 V90 M2 30 H98 M2 50 H98 M2 70 H98"/>`, 2),
+  },
+  {
+    key: "dehumidifier",
+    category: "ventilation",
+    names: { en: "Dehumidifier", de: "Luftentfeuchter" },
+    spoken: { en: "Dehumidifier on castors with a water tank", de: "Luftentfeuchter auf Rollen mit Wassertank" },
+    size: { width: 0.35, depth: 0.25, height: 0.55 },
+    resize: { width: [0.25, 0.5], depth: [0.18, 0.4], height: [0.35, 0.8] },
+    placement: { rule: "free" },
+    clearance: [{ side: "back", depth: 0.2 }],
+    signals: [{ node: "running", signal: "running", names: { en: "Running", de: "Läuft" } }],
+    build: dehumidifier,
+    symbol: svg("Dehumidifier", `${rect(10, 10, 80, 80)}\n<path d="M50 26 Q38 46 42 54 A9 9 0 0 0 58 54 Q62 46 50 26 Z"/>`),
   },
   {
     key: "fan_heater",

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3">
+  <title>Wall fan</title>
+  <line x1="0" y1="2" x2="100" y2="2"/>
+  <circle cx="50" cy="46" r="34"/>
+  <path d="M50 46 Q40 22 56 18 M50 46 Q74 40 76 56 M50 46 Q36 66 24 54"/>
+</svg>

@@ -26,6 +26,10 @@
     "rain_shower",
     "head_shower",
     "hand_shower",
-    "body_jet"
+    "body_jet",
+    "wall_fan",
+    "air_valve",
+    "ventilation_unit",
+    "outside_air_grille"
   ]
 }

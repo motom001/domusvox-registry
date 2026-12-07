@@ -986,6 +986,177 @@
       },
       "model": "models/body-jet.glb",
       "symbol": "symbols/body-jet.svg"
+    },
+    {
+      "key": "wall_fan",
+      "category": "ventilation",
+      "names": {
+        "en": "Wall fan",
+        "de": "Wandlüfter"
+      },
+      "spoken": {
+        "en": "Extract fan in the wall of the bathroom, 2 metres above the floor",
+        "de": "Abluftlüfter in der Badwand, 2 Meter über dem Boden"
+      },
+      "size": {
+        "width": 0.2,
+        "depth": 0.08,
+        "height": 0.2,
+        "elevation": 2
+      },
+      "resize": {
+        "width": [
+          0.12,
+          0.35
+        ],
+        "height": [
+          0.12,
+          0.35
+        ]
+      },
+      "placement": {
+        "rule": "at-wall"
+      },
+      "optional": [
+        {
+          "node": "heat_recovery",
+          "names": {
+            "en": "With heat recovery (decentral unit)",
+            "de": "Mit Wärmerückgewinnung (dezentraler Lüfter)"
+          },
+          "on": false
+        }
+      ],
+      "signals": [
+        {
+          "node": "running",
+          "signal": "running",
+          "names": {
+            "en": "Fan running",
+            "de": "Lüfter läuft"
+          }
+        }
+      ],
+      "model": "models/wall-fan.glb",
+      "symbol": "symbols/wall-fan.svg"
+    },
+    {
+      "key": "air_valve",
+      "category": "ventilation",
+      "names": {
+        "en": "Air valve",
+        "de": "Luftventil"
+      },
+      "spoken": {
+        "en": "Round air valve in the ceiling, for supply or extract air",
+        "de": "Rundes Luftventil in der Decke, für Zuluft oder Abluft"
+      },
+      "size": {
+        "width": 0.16,
+        "depth": 0.16,
+        "height": 0.05
+      },
+      "resize": {
+        "width": [
+          0.1,
+          0.3
+        ],
+        "depth": [
+          0.1,
+          0.3
+        ]
+      },
+      "placement": {
+        "rule": "ceiling"
+      },
+      "model": "models/air-valve.glb",
+      "symbol": "symbols/air-valve.svg"
+    },
+    {
+      "key": "ventilation_unit",
+      "category": "ventilation",
+      "names": {
+        "en": "Ventilation unit",
+        "de": "Lüftungsgerät"
+      },
+      "spoken": {
+        "en": "Central ventilation unit with heat recovery and four duct connections",
+        "de": "Zentrales Lüftungsgerät mit Wärmerückgewinnung und vier Kanalanschlüssen"
+      },
+      "size": {
+        "width": 0.75,
+        "depth": 0.6,
+        "height": 0.85
+      },
+      "resize": {
+        "width": [
+          0.5,
+          1.2
+        ],
+        "depth": [
+          0.3,
+          0.8
+        ],
+        "height": [
+          0.5,
+          1.2
+        ]
+      },
+      "placement": {
+        "rule": "at-wall",
+        "gap": 0.05
+      },
+      "clearance": [
+        {
+          "side": "front",
+          "depth": 0.7
+        }
+      ],
+      "signals": [
+        {
+          "node": "running",
+          "signal": "running",
+          "names": {
+            "en": "Running",
+            "de": "Läuft"
+          }
+        }
+      ],
+      "model": "models/ventilation-unit.glb",
+      "symbol": "symbols/ventilation-unit.svg"
+    },
+    {
+      "key": "outside_air_grille",
+      "category": "ventilation",
+      "names": {
+        "en": "Outside air grille",
+        "de": "Außenluftgitter"
+      },
+      "spoken": {
+        "en": "Weather grille on the outside wall, where outside air comes in or exhaust air goes out",
+        "de": "Wetterschutzgitter an der Außenwand, für Außenluft herein oder Fortluft hinaus"
+      },
+      "size": {
+        "width": 0.25,
+        "depth": 0.05,
+        "height": 0.25,
+        "elevation": 2.2
+      },
+      "resize": {
+        "width": [
+          0.12,
+          0.6
+        ],
+        "height": [
+          0.12,
+          0.6
+        ]
+      },
+      "placement": {
+        "rule": "at-wall"
+      },
+      "model": "models/outside-air-grille.glb",
+      "symbol": "symbols/outside-air-grille.svg"
     }
   ]
 }

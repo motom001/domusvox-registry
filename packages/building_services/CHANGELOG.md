@@ -1,9 +1,13 @@
 # Changelog
 
-## 1.3.0
+## 1.4.0
 
 - Heating (motom001/domusvox#477): gas boiler, floor-standing boiler, heat pump outdoor and indoor unit, district heating station, underfloor heating manifold with valve actuators as an optional part and a door, infrared heating panel, towel radiator with thermostat head, smart thermostat or electric heating rod.
 - The panel radiator gets an optional plain front, so a plain ("Plan") radiator is the same element as a profiled one.
+
+## 1.3.0
+
+- Ventilation (motom001/domusvox#482): wall fan (optional: with heat recovery, for decentral units), round air valve in the ceiling, central ventilation unit and outside air grille, in the new category `ventilation`. Fans and units light up while they run (`signals: running`).
 
 ## 1.2.0
 
