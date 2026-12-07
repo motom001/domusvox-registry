@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "created": "2026-12-07T10:42:54Z",
+  "created": "2026-12-07T14:32:24Z",
   "site": "https://registry.domusvox.de",
   "packages": [
     {
@@ -952,8 +952,29 @@
           "url": "https://github.com/motom001/domusvox"
         }
       ],
-      "latest": "1.5.0",
+      "latest": "1.6.0",
       "versions": [
+        {
+          "version": "1.6.0",
+          "domusvox": ">=0.3.0",
+          "dependencies": {
+            "basis": ">=1.0.0"
+          },
+          "extends": null,
+          "replaces": {},
+          "network": [],
+          "regions": [
+            "*"
+          ],
+          "elements": 11,
+          "size": {
+            "download": 137239,
+            "unpacked": 770020
+          },
+          "sha256": "f37ec23ba96acdb5e9683f95594fc5b4637a7f9fc97aa9dfdd405833401208ac",
+          "url": "https://registry.domusvox.de/packages/garden/garden-1.6.0.zip",
+          "published": "2026-12-07T14:32:24Z"
+        },
         {
           "version": "1.5.0",
           "domusvox": ">=0.3.0",
