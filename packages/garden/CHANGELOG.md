@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.1
+
+- Needs DomusVox 0.4.0 or newer, the first release that can read packages.
+
 ## 1.6.0
 
 - Brings the topic Garden (plants, beds, watering, rain): switched on in "Customise the Workbench", it opens the editor's catalogue at the garden and shows water lines. Needs a DomusVox that reads package topics; older versions ignore it.

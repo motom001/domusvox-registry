@@ -1,0 +1,11 @@
+{
+  "$comment": "Corrections to the catalogue entries of published versions. The archives stay as they are; only what the catalogue says about them changes. Only domusvox can be raised. See RULES.md, Versions.",
+  "appliances": {
+    "1.1.0": { "domusvox": ">=0.4.0", "reason": "The dehumidifier uses the category ventilation, which DomusVox knows from 0.4.0." }
+  },
+  "building_services": {
+    "1.3.0": { "domusvox": ">=0.4.0", "reason": "Ventilation elements use the category ventilation, which DomusVox knows from 0.4.0." },
+    "1.4.0": { "domusvox": ">=0.4.0", "reason": "Ventilation elements use the category ventilation, which DomusVox knows from 0.4.0." },
+    "1.5.0": { "domusvox": ">=0.4.0", "reason": "Ventilation elements use the category ventilation, which DomusVox knows from 0.4.0." }
+  }
+}

@@ -64,6 +64,12 @@ Nur Lizenzen, die sich zusammen mit einem Apache-2.0-Projekt und mit den Hausdat
 
 SemVer. Eine veröffentlichte Version ändert sich nie; geänderter Inhalt braucht eine höhere Version und eine Zeile in `CHANGELOG.md`. Ein Element zu entfernen oder umzubenennen ist eine Hauptversion.
 
+### Welches DomusVox
+
+`"domusvox"` in `manifest.json` nennt die DomusVox-Versionen, die das Paket lesen können. DomusVox lehnt ein Paket ab, das es nicht ganz versteht, zum Beispiel ein Element in einer Kategorie, die es noch nicht kennt, und sagt dann, das Paket habe die Prüfung nicht bestanden. Wenn ein Paket also etwas Neues aus DomusVox nutzt (eine Kategorie, eine Platzierung, ein Teil), hebe `"domusvox"` auf das erste Release an, das es kann. `npm run compat` liest jedes Paket mit dem Paketleser des ältesten DomusVox, das sein Bereich zulässt (`@domusvox/core` auf npm), und die CI tut das bei jedem Pull Request. DomusVox 0.4.0 ist das erste Release, das Pakete lesen kann.
+
+Stellt sich heraus, dass eine veröffentlichte Version ein neueres DomusVox braucht, bleibt ihr Archiv, aber `corrections.json` kann ihren `"domusvox"`-Bereich im Katalog einschränken, mit Begründung. Dann wird diese Version älteren DomusVox-Versionen nicht mehr angeboten.
+
 ## Herausgeber
 
 Offizielle Pakete tragen `"publisher": "domusvox"`. Pakete von anderen tragen eine umgekehrte Domain, die ihnen gehört, z. B. `org.example`.

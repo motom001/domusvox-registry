@@ -462,7 +462,7 @@ function towelRadiator({ w, h, d }) {
 
 export const manifest = packageManifest({
   id: "building_services",
-  version: "1.5.0",
+  version: "1.5.1",
   name: { en: "Building services", de: "Haustechnik" },
   description: {
     en: "Heating (radiators, towel radiator, infrared panel, boilers, heat pump, district heating, underfloor manifold), fuse box, meters, water heaters, water and gas connections, floor drain, network and phone gear (DECT, fax), shower heads and ventilation (fan, air valve, unit, grille).",

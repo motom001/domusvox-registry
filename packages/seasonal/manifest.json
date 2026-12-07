@@ -3,7 +3,7 @@
   "id": "seasonal",
   "publisher": "domusvox",
   "kind": "elements",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "name": {
     "en": "Seasonal decoration",
     "de": "Saisondeko"
@@ -20,7 +20,7 @@
     }
   ],
   "source": "https://github.com/motom001/domusvox-registry/tree/main/tools/models",
-  "domusvox": ">=0.3.0",
+  "domusvox": ">=0.4.0",
   "dependencies": {
     "basis": ">=1.0.0"
   },

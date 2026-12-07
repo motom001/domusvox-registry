@@ -311,7 +311,7 @@ function pottingTable({ w, h, d }) {
 
 export const manifest = packageManifest({
   id: "garden",
-  version: "1.5.0",
+  version: "1.6.1",
   name: { en: "Garden", de: "Garten" },
   description: {
     en: "Carport, mailbox column with doorbell and intercom, lamp post with lanterns, stone fountain with tap, wheelie bins and a screened bin store, potting table, patio heater, well pump and a watering controller at the garden tap.",

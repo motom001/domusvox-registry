@@ -9,6 +9,7 @@
   },
   "scripts": {
     "check": "node tools/check.mjs",
+    "compat": "node tools/compat.mjs",
     "build": "node tools/build.mjs",
     "test": "node --test test/*.test.mjs",
     "lint:md": "markdownlint-cli2 \"**/*.md\"",
