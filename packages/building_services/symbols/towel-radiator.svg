@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2">
+  <title>Towel radiator</title>
+  <line x1="0" y1="2" x2="100" y2="2"/>
+  <path d="M10 8 V40 M90 8 V40 M10 14 H90 M10 22 H90 M10 34 H90"/>
+</svg>

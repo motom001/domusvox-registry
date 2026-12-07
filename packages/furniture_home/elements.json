@@ -146,6 +146,16 @@
       "scanCategories": [
         "fireplace"
       ],
+      "optional": [
+        {
+          "node": "air_supply",
+          "names": {
+            "en": "Combustion air from outside",
+            "de": "Verbrennungsluft von außen"
+          },
+          "on": false
+        }
+      ],
       "model": "models/wood-stove.glb",
       "symbol": "symbols/wood-stove.svg"
     },

@@ -3,14 +3,14 @@
   "id": "building_services",
   "publisher": "domusvox",
   "kind": "elements",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "name": {
     "en": "Building services",
     "de": "Haustechnik"
   },
   "description": {
-    "en": "Radiator with a classic or smart thermostat, fuse box, meters, instant water heater and hot water tank, water, washing machine and gas connections, floor drain, Wi-Fi access point, router, network switch, NAS, shower heads, wall fan, air valve, ventilation unit and outside air grille.",
-    "de": "Heizkörper mit klassischem oder smartem Thermostat, Sicherungskasten, Zähler, Durchlauferhitzer und Warmwasserspeicher, Wasser-, Waschmaschinen- und Gasanschluss, Bodenablauf, WLAN-Accesspoint, Router, Switch, NAS, Duschköpfe, Wandlüfter, Luftventil, Lüftungsgerät und Außengitter."
+    "en": "Heating (radiators, towel radiator, infrared panel, boilers, heat pump, district heating, underfloor manifold), fuse box, meters, water heaters, water and gas connections, floor drain, network gear, shower heads and ventilation (fan, air valve, unit, grille).",
+    "de": "Heizung (Heizkörper, Badheizkörper, Infrarot, Therme, Kessel, Wärmepumpe, Fernwärme, FBH-Verteiler), Sicherungskasten, Zähler, Warmwasser, Wasser- und Gasanschlüsse, Bodenablauf, Netzwerkgeräte, Duschköpfe und Lüftung (Lüfter, Luftventil, Gerät, Gitter)."
   },
   "licence": "CC0-1.0",
   "authors": [

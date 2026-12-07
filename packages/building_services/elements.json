@@ -481,10 +481,394 @@
             "de": "Smarter Thermostat"
           },
           "on": false
+        },
+        {
+          "node": "plain_front",
+          "names": {
+            "en": "Plain front",
+            "de": "Glatte Front"
+          },
+          "on": false
         }
       ],
       "model": "models/panel-radiator.glb",
       "symbol": "symbols/panel-radiator.svg"
+    },
+    {
+      "key": "gas_boiler",
+      "category": "heating",
+      "names": {
+        "en": "Gas boiler",
+        "de": "Gastherme"
+      },
+      "spoken": {
+        "en": "Wall-hung gas condensing boiler with its flue, 1 metre above the floor",
+        "de": "Gas-Brennwerttherme an der Wand mit Abgasrohr, 1 Meter über dem Boden"
+      },
+      "size": {
+        "width": 0.44,
+        "depth": 0.35,
+        "height": 0.72,
+        "elevation": 1
+      },
+      "resize": {
+        "width": [
+          0.35,
+          0.6
+        ],
+        "depth": [
+          0.25,
+          0.5
+        ],
+        "height": [
+          0.5,
+          1
+        ]
+      },
+      "placement": {
+        "rule": "at-wall"
+      },
+      "clearance": [
+        {
+          "side": "front",
+          "depth": 0.7
+        }
+      ],
+      "model": "models/gas-boiler.glb",
+      "symbol": "symbols/gas-boiler.svg"
+    },
+    {
+      "key": "floor_boiler",
+      "category": "heating",
+      "names": {
+        "en": "Floor-standing boiler",
+        "de": "Heizkessel"
+      },
+      "spoken": {
+        "en": "Floor-standing boiler for oil or pellets with its flue",
+        "de": "Stehender Heizkessel für Öl oder Pellets mit Abgasrohr"
+      },
+      "size": {
+        "width": 0.7,
+        "depth": 0.9,
+        "height": 1.3
+      },
+      "resize": {
+        "width": [
+          0.5,
+          1.2
+        ],
+        "depth": [
+          0.6,
+          1.5
+        ],
+        "height": [
+          1,
+          2
+        ]
+      },
+      "placement": {
+        "rule": "free"
+      },
+      "clearance": [
+        {
+          "side": "front",
+          "depth": 0.8
+        }
+      ],
+      "model": "models/floor-boiler.glb",
+      "symbol": "symbols/floor-boiler.svg"
+    },
+    {
+      "key": "heat_pump_outdoor",
+      "category": "heating",
+      "names": {
+        "en": "Heat pump outdoor unit",
+        "de": "Wärmepumpe Außengerät"
+      },
+      "spoken": {
+        "en": "Air source heat pump outdoor unit with a large fan, standing outside",
+        "de": "Außengerät einer Luft-Wasser-Wärmepumpe mit großem Lüfter, steht draußen"
+      },
+      "size": {
+        "width": 1.1,
+        "depth": 0.45,
+        "height": 0.9
+      },
+      "resize": {
+        "width": [
+          0.7,
+          1.6
+        ],
+        "depth": [
+          0.3,
+          0.7
+        ],
+        "height": [
+          0.6,
+          1.6
+        ]
+      },
+      "placement": {
+        "rule": "free"
+      },
+      "clearance": [
+        {
+          "side": "front",
+          "depth": 1
+        },
+        {
+          "side": "back",
+          "depth": 0.3
+        }
+      ],
+      "model": "models/heat-pump-outdoor.glb",
+      "symbol": "symbols/heat-pump-outdoor.svg"
+    },
+    {
+      "key": "heat_pump_indoor",
+      "category": "heating",
+      "names": {
+        "en": "Heat pump indoor unit",
+        "de": "Wärmepumpe Innengerät"
+      },
+      "spoken": {
+        "en": "Heat pump indoor unit as a tall cabinet with a hot water tank inside",
+        "de": "Innengerät der Wärmepumpe als hoher Schrank mit Warmwasserspeicher"
+      },
+      "size": {
+        "width": 0.6,
+        "depth": 0.65,
+        "height": 1.8
+      },
+      "resize": {
+        "width": [
+          0.45,
+          0.8
+        ],
+        "depth": [
+          0.4,
+          0.8
+        ],
+        "height": [
+          0.7,
+          2.1
+        ]
+      },
+      "placement": {
+        "rule": "free"
+      },
+      "clearance": [
+        {
+          "side": "front",
+          "depth": 0.7
+        }
+      ],
+      "model": "models/heat-pump-indoor.glb",
+      "symbol": "symbols/heat-pump-indoor.svg"
+    },
+    {
+      "key": "district_heating_station",
+      "category": "heating",
+      "names": {
+        "en": "District heating station",
+        "de": "Fernwärme-Übergabestation"
+      },
+      "spoken": {
+        "en": "District heating station with heat exchanger, meter and controller on the wall",
+        "de": "Fernwärme-Übergabestation mit Wärmetauscher, Zähler und Regler an der Wand"
+      },
+      "size": {
+        "width": 0.6,
+        "depth": 0.3,
+        "height": 0.9,
+        "elevation": 0.5
+      },
+      "resize": {
+        "width": [
+          0.4,
+          1.2
+        ],
+        "depth": [
+          0.2,
+          0.5
+        ],
+        "height": [
+          0.6,
+          1.5
+        ]
+      },
+      "placement": {
+        "rule": "at-wall"
+      },
+      "clearance": [
+        {
+          "side": "front",
+          "depth": 0.8
+        }
+      ],
+      "model": "models/district-heating-station.glb",
+      "symbol": "symbols/district-heating-station.svg"
+    },
+    {
+      "key": "underfloor_manifold",
+      "category": "heating",
+      "names": {
+        "en": "Underfloor heating manifold",
+        "de": "Heizkreisverteiler Fußbodenheizung"
+      },
+      "spoken": {
+        "en": "Underfloor heating manifold in a wall cabinet, flow and return bars with one loop every 5 centimetres",
+        "de": "Heizkreisverteiler der Fußbodenheizung im Wandschrank, Vor- und Rücklauf mit einem Heizkreis alle 5 Zentimeter"
+      },
+      "size": {
+        "width": 0.55,
+        "depth": 0.11,
+        "height": 0.7,
+        "elevation": 0.3
+      },
+      "resize": {
+        "width": [
+          0.35,
+          1.3
+        ],
+        "height": [
+          0.5,
+          0.9
+        ]
+      },
+      "placement": {
+        "rule": "at-wall"
+      },
+      "clearance": [
+        {
+          "side": "front",
+          "depth": 0.6
+        }
+      ],
+      "optional": [
+        {
+          "node": "actuators",
+          "names": {
+            "en": "Valve actuators",
+            "de": "Stellantriebe"
+          },
+          "on": true
+        }
+      ],
+      "moving": [
+        {
+          "node": "door",
+          "names": {
+            "en": "Door",
+            "de": "Tür"
+          },
+          "motion": "swing",
+          "axis": "y",
+          "open": -110
+        }
+      ],
+      "model": "models/underfloor-manifold.glb",
+      "symbol": "symbols/underfloor-manifold.svg"
+    },
+    {
+      "key": "infrared_panel",
+      "category": "heating",
+      "names": {
+        "en": "Infrared heating panel",
+        "de": "Infrarotheizung"
+      },
+      "spoken": {
+        "en": "Flat infrared heating panel on the wall, 60 by 100 centimetres",
+        "de": "Flache Infrarot-Heizplatte an der Wand, 60 mal 100 Zentimeter"
+      },
+      "size": {
+        "width": 0.6,
+        "depth": 0.03,
+        "height": 1,
+        "elevation": 1.2
+      },
+      "resize": {
+        "width": [
+          0.3,
+          1.6
+        ],
+        "height": [
+          0.3,
+          1.2
+        ]
+      },
+      "placement": {
+        "rule": "at-wall"
+      },
+      "model": "models/infrared-panel.glb",
+      "symbol": "symbols/infrared-panel.svg"
+    },
+    {
+      "key": "towel_radiator",
+      "category": "heating",
+      "names": {
+        "en": "Towel radiator",
+        "de": "Badheizkörper"
+      },
+      "spoken": {
+        "en": "Towel radiator with bars, 60 centimetres wide and 1.2 metres high",
+        "de": "Badheizkörper mit Querrohren, 60 Zentimeter breit und 1,2 Meter hoch"
+      },
+      "size": {
+        "width": 0.6,
+        "depth": 0.1,
+        "height": 1.2,
+        "elevation": 0.2
+      },
+      "resize": {
+        "width": [
+          0.4,
+          1
+        ],
+        "height": [
+          0.7,
+          1.9
+        ]
+      },
+      "placement": {
+        "rule": "at-wall",
+        "gap": 0.03
+      },
+      "clearance": [
+        {
+          "side": "front",
+          "depth": 0.3
+        }
+      ],
+      "optional": [
+        {
+          "node": "valve_head",
+          "names": {
+            "en": "Thermostat head",
+            "de": "Thermostatkopf"
+          },
+          "on": true
+        },
+        {
+          "node": "smart_thermostat",
+          "names": {
+            "en": "Smart thermostat",
+            "de": "Smarter Thermostat"
+          },
+          "on": false
+        },
+        {
+          "node": "heating_rod",
+          "names": {
+            "en": "Electric heating rod",
+            "de": "Elektro-Heizstab"
+          },
+          "on": false
+        }
+      ],
+      "model": "models/towel-radiator.glb",
+      "symbol": "symbols/towel-radiator.svg"
     },
     {
       "key": "rain_shower",

@@ -126,6 +126,10 @@ function panelRadiator({ w, h, d }) {
   const vy = h - 0.12;
   const vz = -d / 2 + body / 2;
   m.cylinder("metal", { x: vx, y: vy, z: vz, r: 0.012, h: 0.03, axis: "x", segments: 8 });
+  // a plain front ("Planheizkörper") covers the profile
+  m.part("plain_front", [0, 0.15, -d / 2 + body], () => {
+    m.box("white", { y: 0.15, z: -d / 2 + body + 0.007, w: w - 0.06, h: h - 0.15, d: 0.006 });
+  });
   m.part("valve_head", [vx + 0.03, vy, vz], () => {
     m.cylinder("white", { x: vx + 0.03, y: vy, z: vz, r: 0.026, h: 0.04, axis: "x", segments: 16 });
   });
@@ -286,13 +290,128 @@ function outsideAirGrille({ w, h, d }) {
   return m;
 }
 
+// Heating (motom001/domusvox#477): heat sources, the underfloor heating manifold,
+// infrared panel and towel radiator. Wall elements stand on their own base.
+
+function gasBoiler({ w, h, d }) {
+  const m = new Model();
+  m.box("white", { y: 0.06, w, h: h - 0.06, d });
+  m.box("grey", { y: h * 0.18, z: d / 2 + 0.001, w: w * 0.86, h: h * 0.16, d: 0.004 }); // control panel
+  m.box("dark", { x: -w * 0.18, y: h * 0.23, z: d / 2 + 0.004, w: w * 0.26, h: h * 0.06, d: 0.003 }); // display
+  for (const x of [w * 0.08, w * 0.2, w * 0.32]) m.cylinder("grey", { x, y: h * 0.26, z: d / 2 + 0.006, r: 0.012, h: 0.012, axis: "z", segments: 10 });
+  m.cylinder("white", { y: h, r: 0.05, h: 0.12, segments: 16 }); // flue to the outside
+  const pipes = ["red", "metal", "amber", "metal", "red"];
+  pipes.forEach((mat, i) => m.cylinder(mat, { x: -w * 0.32 + (w * 0.64 * i) / (pipes.length - 1), y: 0, r: 0.011, h: 0.07, segments: 8 }));
+  return m;
+}
+
+function floorBoiler({ w, h, d }) {
+  const m = new Model();
+  m.box("white", { y: 0.05, w, h: h - 0.05, d });
+  m.box("grey", { y: 0, w: w - 0.04, h: 0.05, d: d - 0.04 }); // plinth
+  m.box("grey", { y: h - 0.2, z: d / 2 + 0.001, w: w * 0.8, h: 0.14, d: 0.004 }); // controller
+  m.box("dark", { x: -w * 0.2, y: h - 0.17, z: d / 2 + 0.004, w: w * 0.25, h: 0.07, d: 0.003 });
+  m.box("grey", { y: h * 0.25, z: d / 2 + 0.002, w: w * 0.5, h: h * 0.35, d: 0.006 }); // service door
+  m.cylinder("metal", { y: h, z: -d * 0.3, r: 0.075, h: 0.25, segments: 16 }); // flue
+  for (const x of [-w * 0.25, w * 0.25]) m.cylinder(x < 0 ? "red" : "metal", { x, y: h, z: d * 0.1, r: 0.016, h: 0.12, segments: 8 });
+  return m;
+}
+
+function heatPumpOutdoor({ w, h, d }) {
+  const m = new Model();
+  m.box("white", { y: 0.12, w, h: h - 0.12, d });
+  for (const x of [-w * 0.38, w * 0.38]) m.box("grey", { x, y: 0, w: 0.08, h: 0.12, d: d * 0.9 }); // feet
+  const r = Math.min(w * 0.28, (h - 0.12) * 0.4);
+  const fx = -w * 0.12;
+  const fy = 0.12 + (h - 0.12) / 2;
+  m.cylinder("dark", { x: fx, y: fy, z: d / 2 - 0.005, r, h: 0.01, axis: "z", segments: 32 }); // fan opening
+  for (let i = 0; i < 5; i++) m.box("grey", { x: fx, y: fy - r + ((2 * r) * (i + 0.5)) / 5 - 0.003, z: d / 2 + 0.004, w: 2 * r, h: 0.006, d: 0.006 }); // grille bars
+  m.box("grey", { x: w * 0.36, y: 0.2, z: d / 2 + 0.002, w: w * 0.18, h: h * 0.35, d: 0.004 }); // connection cover
+  return m;
+}
+
+function heatPumpIndoor({ w, h, d }) {
+  const m = new Model();
+  m.box("white", { y: 0.02, w, h: h - 0.02, d });
+  m.box("grey", { y: 0, w: w - 0.04, h: 0.02, d: d - 0.04 });
+  m.box("grey", { y: h * 0.6, z: d / 2 + 0.002, w: w * 0.98, h: 0.004, d: 0.004 }); // seam: tank below, module above
+  m.box("dark", { y: h * 0.82, z: d / 2 + 0.002, w: w * 0.3, h: h * 0.06, d: 0.004 }); // display
+  for (const [x, mat] of [[-w * 0.3, "red"], [-w * 0.1, "metal"], [w * 0.1, "red"], [w * 0.3, "metal"]]) m.cylinder(mat, { x, y: h, z: -d * 0.2, r: 0.014, h: 0.1, segments: 8 });
+  return m;
+}
+
+function districtHeating({ w, h, d }) {
+  const m = new Model();
+  m.box("white", { y: 0, z: -d / 2 + 0.01, w, h, d: 0.02 }); // back plate
+  m.box("metal", { x: -w * 0.15, y: h * 0.3, z: -d * 0.05, w: w * 0.3, h: h * 0.45, d: d * 0.4 }); // heat exchanger
+  m.box("grey", { x: w * 0.25, y: h * 0.6, z: 0, w: w * 0.3, h: h * 0.25, d: d * 0.5 }); // controller
+  m.box("dark", { x: w * 0.25, y: h * 0.72, z: d * 0.25 + 0.002, w: w * 0.16, h: h * 0.06, d: 0.003 });
+  for (const [x, mat] of [[-w * 0.44, "red"], [-w * 0.37, "metal"]]) m.cylinder(mat, { x, y: 0, z: -d * 0.3, r: 0.014, h: h * 0.85, segments: 8 });
+  m.cylinder("brass", { x: -w * 0.44, y: h * 0.12, z: -d * 0.3, r: 0.03, h: 0.06, segments: 12 }); // meter
+  return m;
+}
+
+function underfloorManifold({ w, h, d }) {
+  const m = new Model();
+  const z = d / 2 - 0.02;
+  m.box("white", { y: 0, z: -d / 2 + 0.005, w, h, d: 0.01 }); // cabinet back
+  for (const x of [-w / 2 + 0.005, w / 2 - 0.005]) m.box("white", { x, y: 0, z: 0.005, w: 0.01, h, d: d - 0.01 });
+  for (const y of [0, h - 0.01]) m.box("white", { y, z: 0.005, w: w - 0.02, h: 0.01, d: d - 0.01 });
+  const n = Math.max(2, Math.round((w - 0.18) / 0.05)); // one loop every 5 cm
+  const left = -w / 2 + 0.11;
+  const step = (w - 0.2) / (n - 1);
+  for (const [y, mat] of [[h * 0.68, "red"], [h * 0.38, "metal"]]) {
+    m.cylinder(mat, { x: -w / 2 + 0.04, y, z: z - 0.04, r: 0.016, h: w - 0.08, axis: "x", segments: 10 }); // flow and return bars
+    for (let i = 0; i < n; i++) m.cylinder("metal", { x: left + step * i, y: y - 0.06, z: z - 0.04, r: 0.008, h: 0.044, segments: 6 }); // loop connections below
+  }
+  for (let i = 0; i < n; i++) m.cylinder("glass", { x: left + step * i, y: h * 0.68 + 0.016, z: z - 0.04, r: 0.011, h: 0.06, segments: 8 }); // flow meters
+  m.part("actuators", [0, h * 0.38, z], () => {
+    for (let i = 0; i < n; i++) m.cylinder("white", { x: left + step * i, y: h * 0.38 + 0.016, z: z - 0.04, r: 0.017, h: 0.055, segments: 10 });
+  });
+  m.part("door", [-w / 2, 0, z], () => {
+    m.box("white", { y: 0.005, z: z + 0.01, w: w - 0.01, h: h - 0.01, d: 0.015 });
+    m.box("grey", { x: w / 2 - 0.04, y: h / 2 - 0.03, z: z + 0.02, w: 0.012, h: 0.06, d: 0.008 });
+  });
+  return m;
+}
+
+function infraredPanel({ w, h, d }) {
+  const m = new Model();
+  m.box("white", { y: 0, z: d * 0.15, w, h, d: d * 0.7 });
+  m.box("grey", { y: 0.02, z: -d / 2 + d * 0.1, w: w * 0.8, h: h - 0.04, d: d * 0.2 }); // wall bracket
+  return m;
+}
+
+function towelRadiator({ w, h, d }) {
+  const m = new Model();
+  const zc = -d / 2 + 0.03;
+  for (const x of [-w / 2 + 0.02, w / 2 - 0.02]) m.box("white", { x, y: 0, z: zc, w: 0.035, h, d: 0.035 }); // side tubes
+  const bars = Math.max(6, Math.round(h / 0.06));
+  for (let i = 0; i < bars; i++) {
+    if (i % 6 === 2) continue; // gaps to hang towels in
+    m.cylinder("white", { x: -w / 2 + 0.02, y: 0.06 + ((h - 0.1) * i) / (bars - 1), z: zc, r: 0.011, h: w - 0.04, axis: "x", segments: 8 });
+  }
+  const vx = w / 2 - 0.02;
+  m.part("valve_head", [vx, 0, zc + 0.04], () => {
+    m.cylinder("white", { x: vx, y: -0.07, z: zc + 0.04, r: 0.024, h: 0.05, segments: 14 });
+  });
+  m.part("smart_thermostat", [vx, 0, zc + 0.04], () => {
+    m.cylinder("white", { x: vx, y: -0.09, z: zc + 0.04, r: 0.026, h: 0.07, segments: 14 });
+    m.box("dark", { x: vx, y: -0.05, z: zc + 0.067, w: 0.026, h: 0.014, d: 0.004 });
+  });
+  m.part("heating_rod", [-w / 2 + 0.02, 0, zc], () => {
+    m.cylinder("white", { x: -w / 2 + 0.02, y: -0.12, z: zc, r: 0.017, h: 0.12, segments: 10 });
+  });
+  return m;
+}
+
 export const manifest = packageManifest({
   id: "building_services",
-  version: "1.3.0",
+  version: "1.4.0",
   name: { en: "Building services", de: "Haustechnik" },
   description: {
-    en: "Radiator with a classic or smart thermostat, fuse box, meters, instant water heater and hot water tank, water, washing machine and gas connections, floor drain, Wi-Fi access point, router, network switch, NAS, shower heads, wall fan, air valve, ventilation unit and outside air grille.",
-    de: "Heizkörper mit klassischem oder smartem Thermostat, Sicherungskasten, Zähler, Durchlauferhitzer und Warmwasserspeicher, Wasser-, Waschmaschinen- und Gasanschluss, Bodenablauf, WLAN-Accesspoint, Router, Switch, NAS, Duschköpfe, Wandlüfter, Luftventil, Lüftungsgerät und Außengitter.",
+    en: "Heating (radiators, towel radiator, infrared panel, boilers, heat pump, district heating, underfloor manifold), fuse box, meters, water heaters, water and gas connections, floor drain, network gear, shower heads and ventilation (fan, air valve, unit, grille).",
+    de: "Heizung (Heizkörper, Badheizkörper, Infrarot, Therme, Kessel, Wärmepumpe, Fernwärme, FBH-Verteiler), Sicherungskasten, Zähler, Warmwasser, Wasser- und Gasanschlüsse, Bodenablauf, Netzwerkgeräte, Duschköpfe und Lüftung (Lüfter, Luftventil, Gerät, Gitter).",
   },
 });
 
@@ -459,9 +578,112 @@ export const elements = [
     optional: [
       { node: "valve_head", names: { en: "Thermostat head", de: "Thermostatkopf" }, on: true },
       { node: "smart_thermostat", names: { en: "Smart thermostat", de: "Smarter Thermostat" }, on: false },
+      { node: "plain_front", names: { en: "Plain front", de: "Glatte Front" }, on: false },
     ],
     build: panelRadiator,
     symbol: svg("Panel radiator", `<line x1="0" y1="2" x2="100" y2="2"/>\n${rect(2, 8, 96, 22)}\n<path d="M14 8 V30 M26 8 V30 M38 8 V30 M50 8 V30 M62 8 V30 M74 8 V30 M86 8 V30"/>`, 2),
+  },
+  {
+    key: "gas_boiler",
+    category: "heating",
+    names: { en: "Gas boiler", de: "Gastherme" },
+    spoken: { en: "Wall-hung gas condensing boiler with its flue, 1 metre above the floor", de: "Gas-Brennwerttherme an der Wand mit Abgasrohr, 1 Meter über dem Boden" },
+    size: { width: 0.44, depth: 0.35, height: 0.72, elevation: 1.0 },
+    resize: { width: [0.35, 0.6], depth: [0.25, 0.5], height: [0.5, 1.0] },
+    placement: atWall(),
+    clearance: [{ side: "front", depth: 0.7 }],
+    build: gasBoiler,
+    symbol: svg("Gas boiler", `<line x1="0" y1="2" x2="100" y2="2"/>\n${rect(10, 2, 80, 70)}\n${circle(50, 37, 16)}\n<path d="M50 27 V47 M40 37 H60"/>`),
+  },
+  {
+    key: "floor_boiler",
+    category: "heating",
+    names: { en: "Floor-standing boiler", de: "Heizkessel" },
+    spoken: { en: "Floor-standing boiler for oil or pellets with its flue", de: "Stehender Heizkessel für Öl oder Pellets mit Abgasrohr" },
+    size: { width: 0.7, depth: 0.9, height: 1.3 },
+    resize: { width: [0.5, 1.2], depth: [0.6, 1.5], height: [1.0, 2.0] },
+    placement: { rule: "free" },
+    clearance: [{ side: "front", depth: 0.8 }],
+    build: floorBoiler,
+    symbol: svg("Floor-standing boiler", `${rect(10, 4, 80, 92)}\n${circle(50, 30, 12)}\n<path d="M26 64 H74 M26 76 H74"/>`),
+  },
+  {
+    key: "heat_pump_outdoor",
+    category: "heating",
+    names: { en: "Heat pump outdoor unit", de: "Wärmepumpe Außengerät" },
+    spoken: { en: "Air source heat pump outdoor unit with a large fan, standing outside", de: "Außengerät einer Luft-Wasser-Wärmepumpe mit großem Lüfter, steht draußen" },
+    size: { width: 1.1, depth: 0.45, height: 0.9 },
+    resize: { width: [0.7, 1.6], depth: [0.3, 0.7], height: [0.6, 1.6] },
+    placement: { rule: "free" },
+    clearance: [{ side: "front", depth: 1.0 }, { side: "back", depth: 0.3 }],
+    build: heatPumpOutdoor,
+    symbol: svg("Heat pump outdoor unit", `${rect(2, 20, 96, 60)}\n${circle(38, 50, 22)}\n<path d="M38 28 V72 M16 50 H60"/>`),
+  },
+  {
+    key: "heat_pump_indoor",
+    category: "heating",
+    names: { en: "Heat pump indoor unit", de: "Wärmepumpe Innengerät" },
+    spoken: { en: "Heat pump indoor unit as a tall cabinet with a hot water tank inside", de: "Innengerät der Wärmepumpe als hoher Schrank mit Warmwasserspeicher" },
+    size: { width: 0.6, depth: 0.65, height: 1.8 },
+    resize: { width: [0.45, 0.8], depth: [0.4, 0.8], height: [0.7, 2.1] },
+    placement: { rule: "free" },
+    clearance: [{ side: "front", depth: 0.7 }],
+    build: heatPumpIndoor,
+    symbol: svg("Heat pump indoor unit", `${rect(10, 4, 80, 92)}\n<path d="M30 40 C40 30 60 50 70 40 M30 60 C40 50 60 70 70 60"/>`),
+  },
+  {
+    key: "district_heating_station",
+    category: "heating",
+    names: { en: "District heating station", de: "Fernwärme-Übergabestation" },
+    spoken: { en: "District heating station with heat exchanger, meter and controller on the wall", de: "Fernwärme-Übergabestation mit Wärmetauscher, Zähler und Regler an der Wand" },
+    size: { width: 0.6, depth: 0.3, height: 0.9, elevation: 0.5 },
+    resize: { width: [0.4, 1.2], depth: [0.2, 0.5], height: [0.6, 1.5] },
+    placement: atWall(),
+    clearance: [{ side: "front", depth: 0.8 }],
+    build: districtHeating,
+    symbol: svg("District heating station", `<line x1="0" y1="2" x2="100" y2="2"/>\n${rect(6, 2, 88, 60)}\n<path d="M20 50 L40 14 L60 50 L80 14"/>`),
+  },
+  {
+    key: "underfloor_manifold",
+    category: "heating",
+    names: { en: "Underfloor heating manifold", de: "Heizkreisverteiler Fußbodenheizung" },
+    spoken: { en: "Underfloor heating manifold in a wall cabinet, flow and return bars with one loop every 5 centimetres", de: "Heizkreisverteiler der Fußbodenheizung im Wandschrank, Vor- und Rücklauf mit einem Heizkreis alle 5 Zentimeter" },
+    size: { width: 0.55, depth: 0.11, height: 0.7, elevation: 0.3 },
+    resize: { width: [0.35, 1.3], height: [0.5, 0.9] },
+    placement: atWall(),
+    clearance: [{ side: "front", depth: 0.6 }],
+    optional: [{ node: "actuators", names: { en: "Valve actuators", de: "Stellantriebe" }, on: true }],
+    moving: [{ node: "door", names: { en: "Door", de: "Tür" }, motion: "swing", axis: "y", open: -110 }],
+    build: underfloorManifold,
+    symbol: svg("Underfloor heating manifold", `<line x1="0" y1="2" x2="100" y2="2"/>\n${rect(4, 2, 92, 40)}\n<path d="M12 16 H88 M12 30 H88 M24 16 V42 M40 16 V42 M56 16 V42 M72 16 V42"/>`),
+  },
+  {
+    key: "infrared_panel",
+    category: "heating",
+    names: { en: "Infrared heating panel", de: "Infrarotheizung" },
+    spoken: { en: "Flat infrared heating panel on the wall, 60 by 100 centimetres", de: "Flache Infrarot-Heizplatte an der Wand, 60 mal 100 Zentimeter" },
+    size: { width: 0.6, depth: 0.03, height: 1.0, elevation: 1.2 },
+    resize: { width: [0.3, 1.6], height: [0.3, 1.2] },
+    placement: atWall(),
+    build: infraredPanel,
+    symbol: svg("Infrared heating panel", `<line x1="0" y1="2" x2="100" y2="2"/>\n${rect(4, 2, 92, 10)}\n<path d="M26 22 Q32 30 26 38 M50 22 Q56 30 50 38 M74 22 Q80 30 74 38"/>`),
+  },
+  {
+    key: "towel_radiator",
+    category: "heating",
+    names: { en: "Towel radiator", de: "Badheizkörper" },
+    spoken: { en: "Towel radiator with bars, 60 centimetres wide and 1.2 metres high", de: "Badheizkörper mit Querrohren, 60 Zentimeter breit und 1,2 Meter hoch" },
+    size: { width: 0.6, depth: 0.1, height: 1.2, elevation: 0.2 },
+    resize: { width: [0.4, 1.0], height: [0.7, 1.9] },
+    placement: atWall(0.03),
+    clearance: [{ side: "front", depth: 0.3 }],
+    optional: [
+      { node: "valve_head", names: { en: "Thermostat head", de: "Thermostatkopf" }, on: true },
+      { node: "smart_thermostat", names: { en: "Smart thermostat", de: "Smarter Thermostat" }, on: false },
+      { node: "heating_rod", names: { en: "Electric heating rod", de: "Elektro-Heizstab" }, on: false },
+    ],
+    build: towelRadiator,
+    symbol: svg("Towel radiator", `<line x1="0" y1="2" x2="100" y2="2"/>\n<path d="M10 8 V40 M90 8 V40 M10 14 H90 M10 22 H90 M10 34 H90"/>`, 2),
   },
   {
     key: "rain_shower",
