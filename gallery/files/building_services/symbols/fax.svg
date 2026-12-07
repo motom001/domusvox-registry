@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3">
+  <title>Fax machine</title>
+  <rect x="4" y="30" width="92" height="66"/>
+  <rect x="24" y="4" width="52" height="26"/>
+  <rect x="10" y="40" width="18" height="50"/>
+  <path d="M40 60 H86"/>
+</svg>
