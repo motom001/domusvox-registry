@@ -100,6 +100,61 @@ function router({ w, h, d }) {
   return m;
 }
 
+/** A DECT base station lying flat: a low box with a status light, the phone line and power at the back. */
+function dectBase({ w, h, d }) {
+  const m = new Model();
+  m.box("dark", { y: 0, w, h, d });
+  m.box("lamp", { x: w * 0.3, y: h * 0.6, z: d / 2, w: 0.006, h: 0.006, d: 0.002 }); // status light
+  m.box("grey", { y: h, w: w * 0.4, h: 0.002, d: d * 0.3, z: d * 0.2 }); // paging key
+  return m;
+}
+
+/** A cordless DECT handset standing in its charger. */
+function cordlessPhone({ w, h, d }) {
+  const m = new Model();
+  const cradle = Math.min(0.03, h * 0.2);
+  m.box("dark", { y: 0, w, h: cradle, d }); // charger
+  const hw = w * 0.7;
+  const hd = Math.min(d * 0.45, 0.025);
+  m.box("dark", { y: cradle * 0.4, z: -d * 0.1, w: hw, h: h - cradle * 0.4, d: hd, rx: -0.12 }); // handset
+  m.box("pane", { y: h * 0.62, z: -d * 0.1 + hd / 2 + 0.002, w: hw * 0.75, h: h * 0.22, d: 0.002, rx: -0.12 }); // display
+  for (let r = 0; r < 4; r++)
+    for (let c = 0; c < 3; c++)
+      m.box("grey", { x: (c - 1) * hw * 0.25, y: h * (0.22 + r * 0.08), z: -d * 0.1 + hd / 2 + 0.002, w: hw * 0.16, h: 0.008, d: 0.002, rx: -0.12 }); // keys
+  return m;
+}
+
+/** A DECT repeater in a wall socket: a flat block with a light. */
+function dectRepeater({ w, h, d }) {
+  const m = new Model();
+  m.box("white", { y: 0, w, h, d });
+  m.box("lamp", { y: h * 0.75, z: d / 2, w: 0.006, h: 0.006, d: 0.002 });
+  return m;
+}
+
+/** A desk phone with its handset on the left and keys on a sloping top. */
+function deskPhone({ w, h, d }) {
+  const m = new Model();
+  m.box("dark", { y: 0, w, h: h * 0.55, d });
+  m.box("dark", { y: h * 0.55, z: -d * 0.15, w, h: h * 0.45, d: d * 0.7, rx: 0 });
+  m.box("grey", { x: -w * 0.32, y: h * 0.87, w: w * 0.22, h: h * 0.15, d: d * 0.9 }); // handset
+  m.box("pane", { x: w * 0.12, y: h * 0.99, z: -d * 0.2, w: w * 0.45, h: 0.002, d: d * 0.25 }); // display
+  for (let r = 0; r < 4; r++)
+    for (let c = 0; c < 3; c++) m.box("grey", { x: w * (0.02 + c * 0.1), y: h * 0.56, z: d * (0.24 + r * 0.065), w: w * 0.07, h: 0.004, d: d * 0.04 });
+  return m;
+}
+
+/** A fax machine: a box with a paper tray at the back and the handset on the side. */
+function fax({ w, h, d }) {
+  const m = new Model();
+  m.box("white", { y: 0, w, h: h * 0.6, d });
+  m.box("white", { z: -d * 0.35, y: h * 0.6, w: w * 0.6, h: h * 0.4, d: d * 0.08, rx: -0.4 }); // paper tray
+  m.box("front", { z: -d * 0.33, y: h * 0.62, w: w * 0.55, h: h * 0.36, d: 0.002, rx: -0.4 }); // paper
+  m.box("grey", { x: -w * 0.38, y: h * 0.6, w: w * 0.18, h: h * 0.12, d: d * 0.85 }); // handset
+  m.box("pane", { x: w * 0.15, y: h * 0.6, z: d * 0.3, w: w * 0.35, h: 0.002, d: d * 0.12 }); // display
+  return m;
+}
+
 function nas({ w, h, d }) {
   const m = new Model();
   m.box("dark", { y: 0.01, w, h: h - 0.01, d });
@@ -407,11 +462,11 @@ function towelRadiator({ w, h, d }) {
 
 export const manifest = packageManifest({
   id: "building_services",
-  version: "1.4.0",
+  version: "1.5.0",
   name: { en: "Building services", de: "Haustechnik" },
   description: {
-    en: "Heating (radiators, towel radiator, infrared panel, boilers, heat pump, district heating, underfloor manifold), fuse box, meters, water heaters, water and gas connections, floor drain, network gear, shower heads and ventilation (fan, air valve, unit, grille).",
-    de: "Heizung (Heizkörper, Badheizkörper, Infrarot, Therme, Kessel, Wärmepumpe, Fernwärme, FBH-Verteiler), Sicherungskasten, Zähler, Warmwasser, Wasser- und Gasanschlüsse, Bodenablauf, Netzwerkgeräte, Duschköpfe und Lüftung (Lüfter, Luftventil, Gerät, Gitter).",
+    en: "Heating (radiators, towel radiator, infrared panel, boilers, heat pump, district heating, underfloor manifold), fuse box, meters, water heaters, water and gas connections, floor drain, network and phone gear (DECT, fax), shower heads and ventilation (fan, air valve, unit, grille).",
+    de: "Heizung (Heizkörper, Badheizkörper, Infrarot, Therme, Kessel, Wärmepumpe, Fernwärme, FBH-Verteiler), Sicherungskasten, Zähler, Warmwasser, Wasser- und Gasanschlüsse, Bodenablauf, Netzwerk- und Telefongeräte (DECT, Fax), Duschköpfe und Lüftung (Lüfter, Luftventil, Gerät, Gitter).",
   },
 });
 
@@ -553,6 +608,60 @@ export const elements = [
     clearance: [{ side: "back", depth: 0.05 }],
     build: router,
     symbol: svg("Router with Wi-Fi", `${rect(2, 34, 96, 32)}\n<path d="M30 26 A28 28 0 0 1 70 26 M38 34 A16 16 0 0 1 62 34"/>\n<path d="M16 50 H28 M36 50 H48 M56 50 H68"/>`),
+  },
+  {
+    key: "dect_base",
+    category: "media",
+    names: { en: "DECT base station", de: "DECT-Basisstation" },
+    spoken: { en: "DECT base station for cordless phones, on the phone line or the network", de: "DECT-Basisstation für schnurlose Telefone, am Telefonanschluss oder im Netzwerk" },
+    size: { width: 0.12, depth: 0.1, height: 0.035 },
+    resize: { width: [0.06, 0.25], depth: [0.05, 0.2], height: [0.02, 0.2] },
+    placement: { rule: "free" },
+    build: dectBase,
+    symbol: svg("DECT base station", `${rect(10, 50, 80, 36)}\n<path d="M30 40 A28 28 0 0 1 70 40 M38 48 A16 16 0 0 1 62 48"/>\n<path d="M24 68 H76"/>`),
+  },
+  {
+    key: "cordless_phone",
+    category: "media",
+    names: { en: "Cordless phone", de: "Schnurlostelefon" },
+    spoken: { en: "Cordless DECT phone standing in its charger", de: "Schnurloses DECT-Telefon in seiner Ladeschale" },
+    size: { width: 0.07, depth: 0.08, height: 0.17 },
+    placement: { rule: "free" },
+    build: cordlessPhone,
+    symbol: svg("Cordless phone", `${rect(20, 70, 60, 24)}\n${rect(34, 6, 32, 70)}\n<path d="M40 20 H60 M40 32 H60 M40 44 H60"/>`),
+  },
+  {
+    key: "dect_repeater",
+    category: "media",
+    names: { en: "DECT repeater", de: "DECT-Repeater" },
+    spoken: { en: "DECT repeater in a socket, extends the range of cordless phones", de: "DECT-Repeater in der Steckdose, vergrößert die Reichweite schnurloser Telefone" },
+    size: { width: 0.07, depth: 0.05, height: 0.1, elevation: 0.3 },
+    placement: atWall(),
+    build: dectRepeater,
+    symbol: svg("DECT repeater", `<line x1="0" y1="2" x2="100" y2="2"/>\n${rect(28, 10, 44, 44)}\n<path d="M30 70 A28 28 0 0 0 70 70 M38 62 A16 16 0 0 0 62 62"/>`),
+  },
+  {
+    key: "desk_phone",
+    category: "media",
+    names: { en: "Desk phone", de: "Tischtelefon" },
+    spoken: { en: "Desk phone with a corded handset, on the phone line or the network", de: "Tischtelefon mit Hörer am Kabel, am Telefonanschluss oder im Netzwerk" },
+    size: { width: 0.22, depth: 0.2, height: 0.1 },
+    resize: { width: [0.15, 0.3], depth: [0.15, 0.3], height: [0.06, 0.15] },
+    placement: { rule: "free" },
+    build: deskPhone,
+    symbol: svg("Desk phone", `${rect(4, 14, 92, 72)}\n${rect(10, 20, 22, 60)}\n<path d="M46 30 H86 M46 50 H86 M46 70 H86"/>`),
+  },
+  {
+    key: "fax",
+    category: "media",
+    names: { en: "Fax machine", de: "Faxgerät" },
+    spoken: { en: "Fax machine on the phone line, with a paper tray at the back", de: "Faxgerät am Telefonanschluss, mit Papierfach hinten" },
+    size: { width: 0.32, depth: 0.25, height: 0.15 },
+    resize: { width: [0.2, 0.45], depth: [0.15, 0.4], height: [0.08, 0.3] },
+    placement: { rule: "free" },
+    clearance: [{ side: "back", depth: 0.1 }, { side: "front", depth: 0.15 }],
+    build: fax,
+    symbol: svg("Fax machine", `${rect(4, 30, 92, 66)}\n${rect(24, 4, 52, 26)}\n${rect(10, 40, 18, 50)}\n<path d="M40 60 H86"/>`),
   },
   {
     key: "nas",

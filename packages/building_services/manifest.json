@@ -3,14 +3,14 @@
   "id": "building_services",
   "publisher": "domusvox",
   "kind": "elements",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "name": {
     "en": "Building services",
     "de": "Haustechnik"
   },
   "description": {
-    "en": "Heating (radiators, towel radiator, infrared panel, boilers, heat pump, district heating, underfloor manifold), fuse box, meters, water heaters, water and gas connections, floor drain, network gear, shower heads and ventilation (fan, air valve, unit, grille).",
-    "de": "Heizung (Heizkörper, Badheizkörper, Infrarot, Therme, Kessel, Wärmepumpe, Fernwärme, FBH-Verteiler), Sicherungskasten, Zähler, Warmwasser, Wasser- und Gasanschlüsse, Bodenablauf, Netzwerkgeräte, Duschköpfe und Lüftung (Lüfter, Luftventil, Gerät, Gitter)."
+    "en": "Heating (radiators, towel radiator, infrared panel, boilers, heat pump, district heating, underfloor manifold), fuse box, meters, water heaters, water and gas connections, floor drain, network and phone gear (DECT, fax), shower heads and ventilation (fan, air valve, unit, grille).",
+    "de": "Heizung (Heizkörper, Badheizkörper, Infrarot, Therme, Kessel, Wärmepumpe, Fernwärme, FBH-Verteiler), Sicherungskasten, Zähler, Warmwasser, Wasser- und Gasanschlüsse, Bodenablauf, Netzwerk- und Telefongeräte (DECT, Fax), Duschköpfe und Lüftung (Lüfter, Luftventil, Gerät, Gitter)."
   },
   "licence": "CC0-1.0",
   "authors": [

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.6.0
+
+- Phone socket with the plug types TAE NFN, TAE F, TAE NF and Western (RJ11) as variants, for telephony in DomusVox.
+
 ## 2.5.1
 
 - Installs on the DomusVox builds of today again: needs DomusVox 0.3.0 or newer instead of 0.4.0, which is not released yet.

@@ -384,6 +384,169 @@
       "symbol": "symbols/router.svg"
     },
     {
+      "key": "dect_base",
+      "category": "media",
+      "names": {
+        "en": "DECT base station",
+        "de": "DECT-Basisstation"
+      },
+      "spoken": {
+        "en": "DECT base station for cordless phones, on the phone line or the network",
+        "de": "DECT-Basisstation für schnurlose Telefone, am Telefonanschluss oder im Netzwerk"
+      },
+      "size": {
+        "width": 0.12,
+        "depth": 0.1,
+        "height": 0.035
+      },
+      "resize": {
+        "width": [
+          0.06,
+          0.25
+        ],
+        "depth": [
+          0.05,
+          0.2
+        ],
+        "height": [
+          0.02,
+          0.2
+        ]
+      },
+      "placement": {
+        "rule": "free"
+      },
+      "model": "models/dect-base.glb",
+      "symbol": "symbols/dect-base.svg"
+    },
+    {
+      "key": "cordless_phone",
+      "category": "media",
+      "names": {
+        "en": "Cordless phone",
+        "de": "Schnurlostelefon"
+      },
+      "spoken": {
+        "en": "Cordless DECT phone standing in its charger",
+        "de": "Schnurloses DECT-Telefon in seiner Ladeschale"
+      },
+      "size": {
+        "width": 0.07,
+        "depth": 0.08,
+        "height": 0.17
+      },
+      "placement": {
+        "rule": "free"
+      },
+      "model": "models/cordless-phone.glb",
+      "symbol": "symbols/cordless-phone.svg"
+    },
+    {
+      "key": "dect_repeater",
+      "category": "media",
+      "names": {
+        "en": "DECT repeater",
+        "de": "DECT-Repeater"
+      },
+      "spoken": {
+        "en": "DECT repeater in a socket, extends the range of cordless phones",
+        "de": "DECT-Repeater in der Steckdose, vergrößert die Reichweite schnurloser Telefone"
+      },
+      "size": {
+        "width": 0.07,
+        "depth": 0.05,
+        "height": 0.1,
+        "elevation": 0.3
+      },
+      "placement": {
+        "rule": "at-wall"
+      },
+      "model": "models/dect-repeater.glb",
+      "symbol": "symbols/dect-repeater.svg"
+    },
+    {
+      "key": "desk_phone",
+      "category": "media",
+      "names": {
+        "en": "Desk phone",
+        "de": "Tischtelefon"
+      },
+      "spoken": {
+        "en": "Desk phone with a corded handset, on the phone line or the network",
+        "de": "Tischtelefon mit Hörer am Kabel, am Telefonanschluss oder im Netzwerk"
+      },
+      "size": {
+        "width": 0.22,
+        "depth": 0.2,
+        "height": 0.1
+      },
+      "resize": {
+        "width": [
+          0.15,
+          0.3
+        ],
+        "depth": [
+          0.15,
+          0.3
+        ],
+        "height": [
+          0.06,
+          0.15
+        ]
+      },
+      "placement": {
+        "rule": "free"
+      },
+      "model": "models/desk-phone.glb",
+      "symbol": "symbols/desk-phone.svg"
+    },
+    {
+      "key": "fax",
+      "category": "media",
+      "names": {
+        "en": "Fax machine",
+        "de": "Faxgerät"
+      },
+      "spoken": {
+        "en": "Fax machine on the phone line, with a paper tray at the back",
+        "de": "Faxgerät am Telefonanschluss, mit Papierfach hinten"
+      },
+      "size": {
+        "width": 0.32,
+        "depth": 0.25,
+        "height": 0.15
+      },
+      "resize": {
+        "width": [
+          0.2,
+          0.45
+        ],
+        "depth": [
+          0.15,
+          0.4
+        ],
+        "height": [
+          0.08,
+          0.3
+        ]
+      },
+      "placement": {
+        "rule": "free"
+      },
+      "clearance": [
+        {
+          "side": "back",
+          "depth": 0.1
+        },
+        {
+          "side": "front",
+          "depth": 0.15
+        }
+      ],
+      "model": "models/fax.glb",
+      "symbol": "symbols/fax.svg"
+    },
+    {
       "key": "nas",
       "category": "media",
       "names": {

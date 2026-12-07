@@ -3,6 +3,7 @@
     "socket",
     "light_switch",
     "network_socket",
+    "phone_socket",
     "pendant_light",
     "chandelier",
     "recessed_spot",
