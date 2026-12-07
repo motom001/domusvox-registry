@@ -1,0 +1,39 @@
+{
+  "id": "appliances",
+  "publisher": "domusvox",
+  "kind": "furniture",
+  "version": "1.1.0",
+  "name": {
+    "en": "Household appliances",
+    "de": "Haushaltsgeräte"
+  },
+  "description": {
+    "en": "Cooktop set into the worktop, oven in a tall cabinet, kettle, ice maker, robot vacuum, drying rack, dehumidifier, fan heater, oil radiator, PC tower, printer, AV receiver and a small smart speaker.",
+    "de": "Kochfeld in der Arbeitsplatte, Backofen im Hochschrank, Wasserkocher, Eiswürfelmaschine, Saugroboter, Wäscheständer, Luftentfeuchter, Heizlüfter, Ölradiator, PC, Drucker, AV-Receiver und kleiner smarter Lautsprecher."
+  },
+  "licence": "CC0-1.0",
+  "authors": [
+    {
+      "name": "DomusVox contributors",
+      "url": "https://github.com/motom001/domusvox"
+    }
+  ],
+  "domusvox": ">=0.3.0",
+  "dependencies": {
+    "basis": ">=1.0.0"
+  },
+  "extends": null,
+  "replaces": {},
+  "network": [],
+  "regions": [
+    "*"
+  ],
+  "elements": 13,
+  "size": {
+    "download": 81697,
+    "unpacked": 386101
+  },
+  "sha256": "841e698c2088d5bb32c7778de448bd01e5dae88f2c104d70fb922f6e7e4d5879",
+  "url": "https://registry.domusvox.de/packages/appliances/appliances-1.1.0.zip",
+  "published": "2026-12-07T08:40:50Z"
+}
