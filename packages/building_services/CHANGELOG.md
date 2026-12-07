@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.0
+
+- Ventilation (motom001/domusvox#482): wall fan (optional: with heat recovery, for decentral units), round air valve in the ceiling, central ventilation unit and outside air grille, in the new category `ventilation`. Fans and units light up while they run (`signals: running`).
+
 ## 1.2.0
 
 - Router with Wi-Fi standing on its foot, for the house connection (motom001/domusvox#470). DomusVox uses it for the home network and the Wi-Fi coverage estimate.

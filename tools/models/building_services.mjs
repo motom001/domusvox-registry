@@ -242,13 +242,57 @@ function hotWaterTank({ w, h, d }) {
   return m;
 }
 
+// Ventilation (#482 in domusvox): fans, valves, the central unit and grilles.
+function wallFan({ w, h, d }) {
+  const m = new Model();
+  const r = Math.min(w, h) / 2;
+  m.cylinder("grey", { y: h / 2, z: -d / 2, r: r * 0.85, h: d * 0.4, axis: "z", segments: 24 }); // the tube in the wall
+  m.box("white", { y: 0, z: -d / 2 + d * 0.4, w, h, d: d * 0.6 }); // the cover
+  for (let i = 1; i <= 4; i++) m.box("grey", { y: h * (0.15 + 0.14 * i), z: d / 2 - 0.001, w: w * 0.6, h: 0.006, d: 0.002 }); // slats
+  m.part("running", [w / 2 - 0.02, 0.02, d / 2], () => m.box("lamp", { x: w / 2 - 0.02, y: 0.015, z: d / 2, w: 0.008, h: 0.008, d: 0.002 }));
+  // a decentral unit with heat recovery has a flat square panel instead of slats
+  m.part("heat_recovery", [0, 0, d / 2], () => {
+    m.box("white", { y: h * 0.05, z: d / 2, w: w * 0.92, h: h * 0.9, d: 0.012 });
+    m.box("grey", { y: h * 0.05 - 0.004, z: d / 2 - 0.006, w: w * 0.92, h: 0.004, d: 0.012 }); // gap where air comes out
+  });
+  return m;
+}
+
+function airValve({ w, h, d }) {
+  const m = new Model();
+  const r = Math.min(w, d) / 2;
+  m.cylinder("white", { y: h * 0.4, r: r * 0.7, h: h * 0.6, segments: 24 }); // the collar in the ceiling
+  m.cylinder("white", { y: 0, r, h: h * 0.15, segments: 32 }); // the disc
+  m.cylinder("grey", { y: h * 0.15, r: r * 0.72, h: h * 0.25, segments: 24 }); // the gap air flows through
+  return m;
+}
+
+function ventilationUnit({ w, h, d }) {
+  const m = new Model();
+  m.box("white", { y: 0, w, h, d });
+  m.box("dark", { x: -w * 0.25, y: h * 0.7, z: d / 2, w: w * 0.25, h: h * 0.1, d: 0.004 }); // control panel
+  // four duct stubs on top: outside air, supply, extract, exhaust
+  const colours = ["blue", "metal", "metal", "grey"];
+  for (let i = 0; i < 4; i++) m.cylinder(colours[i], { x: -w * 0.33 + (w * 0.66 * i) / 3, y: h, r: Math.min(0.08, w / 10), h: 0.12, segments: 16 });
+  m.part("running", [w * 0.35, h * 0.72, d / 2], () => m.box("lamp", { x: w * 0.35, y: h * 0.72, z: d / 2, w: 0.012, h: 0.012, d: 0.004 }));
+  return m;
+}
+
+function outsideAirGrille({ w, h, d }) {
+  const m = new Model();
+  m.box("metal", { y: 0, w, h, d: d * 0.3, z: -d / 2 + d * 0.15 }); // frame on the facade
+  const n = Math.max(4, Math.round(h / 0.03));
+  for (let i = 0; i < n; i++) m.box("metal", { y: (h * (i + 0.5)) / n - 0.004, z: -d / 2 + d * 0.5, w: w * 0.9, h: 0.008, d: d * 0.5, rx: -0.5 }); // louvres
+  return m;
+}
+
 export const manifest = packageManifest({
   id: "building_services",
-  version: "1.2.0",
+  version: "1.3.0",
   name: { en: "Building services", de: "Haustechnik" },
   description: {
-    en: "Radiator with a classic or smart thermostat, fuse box, meters, instant water heater and hot water tank, water, washing machine and gas connections, floor drain, Wi-Fi access point, router, network switch, NAS and shower heads.",
-    de: "Heizkörper mit klassischem oder smartem Thermostat, Sicherungskasten, Zähler, Durchlauferhitzer und Warmwasserspeicher, Wasser-, Waschmaschinen- und Gasanschluss, Bodenablauf, WLAN-Accesspoint, Router, Switch, NAS und Duschköpfe.",
+    en: "Radiator with a classic or smart thermostat, fuse box, meters, instant water heater and hot water tank, water, washing machine and gas connections, floor drain, Wi-Fi access point, router, network switch, NAS, shower heads, wall fan, air valve, ventilation unit and outside air grille.",
+    de: "Heizkörper mit klassischem oder smartem Thermostat, Sicherungskasten, Zähler, Durchlauferhitzer und Warmwasserspeicher, Wasser-, Waschmaschinen- und Gasanschluss, Bodenablauf, WLAN-Accesspoint, Router, Switch, NAS, Duschköpfe, Wandlüfter, Luftventil, Lüftungsgerät und Außengitter.",
   },
 });
 
@@ -461,5 +505,53 @@ export const elements = [
     placement: atWall(),
     build: bodyJet,
     symbol: svg("Body jet", `<line x1="0" y1="2" x2="100" y2="2"/>\n<path d="M50 2 L20 60 M50 2 L50 70 M50 2 L80 60"/>`),
+  },
+  {
+    key: "wall_fan",
+    category: "ventilation",
+    names: { en: "Wall fan", de: "Wandlüfter" },
+    spoken: { en: "Extract fan in the wall of the bathroom, 2 metres above the floor", de: "Abluftlüfter in der Badwand, 2 Meter über dem Boden" },
+    size: { width: 0.2, depth: 0.08, height: 0.2, elevation: 2.0 },
+    resize: { width: [0.12, 0.35], height: [0.12, 0.35] },
+    placement: atWall(),
+    optional: [{ node: "heat_recovery", names: { en: "With heat recovery (decentral unit)", de: "Mit Wärmerückgewinnung (dezentraler Lüfter)" }, on: false }],
+    signals: [{ node: "running", signal: "running", names: { en: "Fan running", de: "Lüfter läuft" } }],
+    build: wallFan,
+    symbol: svg("Wall fan", `<line x1="0" y1="2" x2="100" y2="2"/>\n${circle(50, 46, 34)}\n<path d="M50 46 Q40 22 56 18 M50 46 Q74 40 76 56 M50 46 Q36 66 24 54"/>`),
+  },
+  {
+    key: "air_valve",
+    category: "ventilation",
+    names: { en: "Air valve", de: "Luftventil" },
+    spoken: { en: "Round air valve in the ceiling, for supply or extract air", de: "Rundes Luftventil in der Decke, für Zuluft oder Abluft" },
+    size: { width: 0.16, depth: 0.16, height: 0.05 },
+    resize: { width: [0.1, 0.3], depth: [0.1, 0.3] },
+    placement: { rule: "ceiling" },
+    build: airValve,
+    symbol: svg("Air valve", `${circle(50, 50, 44)}\n${circle(50, 50, 22)}`),
+  },
+  {
+    key: "ventilation_unit",
+    category: "ventilation",
+    names: { en: "Ventilation unit", de: "Lüftungsgerät" },
+    spoken: { en: "Central ventilation unit with heat recovery and four duct connections", de: "Zentrales Lüftungsgerät mit Wärmerückgewinnung und vier Kanalanschlüssen" },
+    size: { width: 0.75, depth: 0.6, height: 0.85 },
+    resize: { width: [0.5, 1.2], depth: [0.3, 0.8], height: [0.5, 1.2] },
+    placement: atWall(0.05),
+    clearance: [{ side: "front", depth: 0.7 }],
+    signals: [{ node: "running", signal: "running", names: { en: "Running", de: "Läuft" } }],
+    build: ventilationUnit,
+    symbol: svg("Ventilation unit", `${rect(2, 2, 96, 96)}\n<path d="M2 2 L98 98 M98 2 L2 98"/>\n${circle(20, 20, 8)}\n${circle(80, 20, 8)}`),
+  },
+  {
+    key: "outside_air_grille",
+    category: "ventilation",
+    names: { en: "Outside air grille", de: "Außenluftgitter" },
+    spoken: { en: "Weather grille on the outside wall, where outside air comes in or exhaust air goes out", de: "Wetterschutzgitter an der Außenwand, für Außenluft herein oder Fortluft hinaus" },
+    size: { width: 0.25, depth: 0.05, height: 0.25, elevation: 2.2 },
+    resize: { width: [0.12, 0.6], height: [0.12, 0.6] },
+    placement: atWall(),
+    build: outsideAirGrille,
+    symbol: svg("Outside air grille", `<line x1="0" y1="2" x2="100" y2="2"/>\n${rect(14, 10, 72, 50)}\n<path d="M14 22 H86 M14 34 H86 M14 46 H86"/>`),
   },
 ];
