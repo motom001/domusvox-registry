@@ -84,6 +84,22 @@ function networkSwitch({ w, h, d }) {
   return m;
 }
 
+/** A router with Wi-Fi standing upright: a flat box on a foot, ports at the back, status lights at the front. */
+function router({ w, h, d }) {
+  const m = new Model();
+  const foot = 0.012;
+  m.box("grey", { y: 0, w: w * 0.6, h: foot, d: d * 1.6 }); // foot
+  m.box("white", { y: foot, w, h: h - foot, d });
+  const ports = 5; // four LAN, one WAN
+  const pw = (w - 0.06) / ports;
+  for (let i = 0; i < ports; i++) {
+    const x = -w / 2 + 0.03 + pw * (i + 0.5);
+    m.box(i === ports - 1 ? "dark" : "grey", { x, y: foot + 0.015, z: -d / 2, w: pw * 0.7, h: 0.013, d: 0.004 });
+  }
+  for (let i = 0; i < 4; i++) m.box(i === 0 ? "lamp" : "grey", { x: -w * 0.3 + i * 0.03, y: h * 0.85, z: d / 2, w: 0.006, h: 0.006, d: 0.002 }); // status lights
+  return m;
+}
+
 function nas({ w, h, d }) {
   const m = new Model();
   m.box("dark", { y: 0.01, w, h: h - 0.01, d });
@@ -228,11 +244,11 @@ function hotWaterTank({ w, h, d }) {
 
 export const manifest = packageManifest({
   id: "building_services",
-  version: "1.1.3",
+  version: "1.2.0",
   name: { en: "Building services", de: "Haustechnik" },
   description: {
-    en: "Radiator with a classic or smart thermostat, fuse box, meters, instant water heater and hot water tank, water, washing machine and gas connections, floor drain, Wi-Fi access point, network switch, NAS and shower heads.",
-    de: "Heizkörper mit klassischem oder smartem Thermostat, Sicherungskasten, Zähler, Durchlauferhitzer und Warmwasserspeicher, Wasser-, Waschmaschinen- und Gasanschluss, Bodenablauf, WLAN-Accesspoint, Switch, NAS und Duschköpfe.",
+    en: "Radiator with a classic or smart thermostat, fuse box, meters, instant water heater and hot water tank, water, washing machine and gas connections, floor drain, Wi-Fi access point, router, network switch, NAS and shower heads.",
+    de: "Heizkörper mit klassischem oder smartem Thermostat, Sicherungskasten, Zähler, Durchlauferhitzer und Warmwasserspeicher, Wasser-, Waschmaschinen- und Gasanschluss, Bodenablauf, WLAN-Accesspoint, Router, Switch, NAS und Duschköpfe.",
   },
 });
 
@@ -362,6 +378,18 @@ export const elements = [
     placement: { rule: "free" },
     build: networkSwitch,
     symbol: svg("Network switch", `${rect(2, 30, 96, 40)}\n<path d="M14 44 V56 M26 44 V56 M38 44 V56 M50 44 V56 M62 44 V56 M74 44 V56 M86 44 V56"/>`),
+  },
+  {
+    key: "router",
+    category: "media",
+    names: { en: "Router with Wi-Fi", de: "Router mit WLAN" },
+    spoken: { en: "Router with Wi-Fi standing on its foot, at the house connection", de: "Router mit WLAN auf seinem Standfuß, am Hausanschluss" },
+    size: { width: 0.24, depth: 0.05, height: 0.2 },
+    resize: { width: [0.12, 0.35], depth: [0.03, 0.2], height: [0.03, 0.3] },
+    placement: { rule: "free" },
+    clearance: [{ side: "back", depth: 0.05 }],
+    build: router,
+    symbol: svg("Router with Wi-Fi", `${rect(2, 34, 96, 32)}\n<path d="M30 26 A28 28 0 0 1 70 26 M38 34 A16 16 0 0 1 62 34"/>\n<path d="M16 50 H28 M36 50 H48 M56 50 H68"/>`),
   },
   {
     key: "nas",

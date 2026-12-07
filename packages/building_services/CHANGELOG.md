@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0
+
+- Router with Wi-Fi standing on its foot, for the house connection (motom001/domusvox#470). DomusVox uses it for the home network and the Wi-Fi coverage estimate.
+
 ## 1.1.3
 
 - Installs on the DomusVox builds of today again: needs DomusVox 0.3.0 or newer instead of 0.4.0, which is not released yet.
