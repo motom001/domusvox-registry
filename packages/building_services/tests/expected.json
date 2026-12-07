@@ -12,6 +12,7 @@
     "gas_valve",
     "wifi_access_point",
     "network_switch",
+    "router",
     "nas",
     "panel_radiator",
     "rain_shower",
