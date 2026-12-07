@@ -64,6 +64,12 @@ Only licences that can be passed on together with an Apache-2.0 project and with
 
 SemVer. A published version never changes; changed content needs a higher version and a line in `CHANGELOG.md`. Removing or renaming an element is a major version.
 
+### Which DomusVox
+
+`"domusvox"` in `manifest.json` names the DomusVox versions that can read the package. DomusVox refuses a package it does not fully understand, for example an element in a category it does not know yet, and tells people the package did not pass its check. So when a package uses something new in DomusVox (a category, a placement, a part), raise `"domusvox"` to the first release that has it. `npm run compat` reads every package with the package reader of the oldest DomusVox its range allows (`@domusvox/core` on npm), and CI runs it on every pull request. DomusVox 0.4.0 is the first release that can read packages.
+
+If a published version turns out to need a newer DomusVox, its archive stays, but `corrections.json` can narrow its `"domusvox"` range in the catalogue, with a reason. Then older DomusVox versions are no longer offered that version.
+
 ## Publisher
 
 Official packages carry `"publisher": "domusvox"`. Packages from others carry a reversed domain they control, e.g. `org.example`.

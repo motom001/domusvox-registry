@@ -35,6 +35,36 @@ function readJson(path) {
   return JSON.parse(readFileSync(path, "utf8"));
 }
 
+/**
+ * Corrections to published versions (corrections.json): the archive stays,
+ * the catalogue only narrows which DomusVox may install it. Returns errors
+ * for corrections that name no published version or change anything else.
+ */
+export function applyCorrections(versions, corrections) {
+  const errors = [];
+  const result = versions.map((v) => ({ ...v }));
+  for (const [id, byVersion] of Object.entries(corrections)) {
+    if (id.startsWith("$")) continue;
+    for (const [version, fix] of Object.entries(byVersion)) {
+      const entry = result.find((v) => v.id === id && v.version === version);
+      if (!entry) {
+        errors.push(`corrections.json: ${id} ${version} is not published`);
+        continue;
+      }
+      for (const key of Object.keys(fix)) {
+        if (key !== "domusvox" && key !== "reason") errors.push(`corrections.json: ${id} ${version}: only domusvox can be corrected, not ${key}`);
+      }
+      if (typeof fix.reason !== "string" || fix.reason.length === 0) errors.push(`corrections.json: ${id} ${version}: give a reason`);
+      if (typeof fix.domusvox !== "string" || !semver.validRange(fix.domusvox)) {
+        errors.push(`corrections.json: ${id} ${version}: domusvox "${fix.domusvox}" is not a valid range`);
+      } else if (!semver.subset(fix.domusvox, entry.domusvox)) {
+        errors.push(`corrections.json: ${id} ${version}: domusvox "${fix.domusvox}" must be narrower than the published "${entry.domusvox}"`);
+      } else entry.domusvox = fix.domusvox;
+    }
+  }
+  return { versions: result, errors };
+}
+
 /** Every published version, read from the site folder. */
 function publishedVersions(site) {
   const base = join(site, "packages");
@@ -153,9 +183,11 @@ async function main() {
   const site = resolve(siteArg >= 0 ? args[siteArg + 1] : join(root, "site"));
   const dryRun = args.includes("--dry-run");
   const now = new Date().toISOString().replace(/\.\d+Z$/, "Z");
-  const versions = publishedVersions(site);
+  const corrected = applyCorrections(publishedVersions(site), readJson(join(root, "corrections.json")));
+  for (const error of corrected.errors) console.log(`error    ${error}`);
+  const versions = corrected.versions;
   const known = new Map(versions.map((v) => [`${v.id}@${v.version}`, v]));
-  let failed = false;
+  let failed = corrected.errors.length > 0;
   let added = 0;
 
   for (const dir of packageDirs()) {

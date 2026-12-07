@@ -225,7 +225,7 @@ function dehumidifier({ w, h, d }) {
 export const manifest = packageManifest({
   id: "appliances",
   kind: "furniture",
-  version: "1.1.0",
+  version: "1.1.1",
   name: { en: "Household appliances", de: "Haushaltsgeräte" },
   description: {
     en: "Cooktop set into the worktop, oven in a tall cabinet, kettle, ice maker, robot vacuum, drying rack, dehumidifier, fan heater, oil radiator, PC tower, printer, AV receiver and a small smart speaker.",

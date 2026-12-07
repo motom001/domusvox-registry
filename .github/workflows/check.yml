@@ -1,7 +1,8 @@
 name: Check
 
 # Every pull request: the tests of the tools, the check of every package
-# (RULES.md) and a dry run of the build against the published catalogue,
+# (RULES.md), the check with the package reader of the oldest DomusVox each
+# package allows, and a dry run of the build against the published catalogue,
 # so a published version can never change its content.
 on:
   pull_request:
@@ -30,6 +31,8 @@ jobs:
       - run: npm test
       - run: npm run lint:md
       - run: npm run check
+      # Every package must be readable by the oldest DomusVox its "domusvox" range allows.
+      - run: npm run compat
       - name: Fetch the published catalogue (gh-pages)
         run: |
           if git ls-remote --exit-code --heads origin gh-pages >/dev/null; then

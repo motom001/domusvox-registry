@@ -344,7 +344,7 @@ export const manifest = {
   id: "furniture_home",
   publisher: "domusvox",
   kind: "furniture",
-  version: "2.4.0",
+  version: "2.4.1",
   name: { en: "Furniture for the home", de: "Möbel fürs Zuhause" },
   description: {
     en: "Rocking chair, stool on castors with an optional backrest, wood stove, modular wardrobes and cabinets with closed, mirror or glass fronts in colours of your choice, a bathroom mirror cabinet, and office furniture.",
@@ -355,7 +355,7 @@ export const manifest = {
     { name: "DomusVox contributors", url: "https://github.com/motom001/domusvox" },
   ],
   source: "https://github.com/motom001/domusvox-registry/tree/main/tools/models",
-  domusvox: ">=0.3.0",
+  domusvox: ">=0.4.0",
   dependencies: { basis: ">=1.0.0" },
   extends: null,
   content: { elements: "elements.json" },

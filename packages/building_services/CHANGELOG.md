@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.1
+
+- Needs DomusVox 0.4.0 or newer. Older builds do not know the category `ventilation` and refused the update with "did not pass the check".
+
 ## 1.5.0
 
 - Phones: DECT base station, cordless phone in its charger, DECT repeater in a socket, desk phone and fax machine. DomusVox places them for the DECT range estimate and shows which handset belongs to which base.

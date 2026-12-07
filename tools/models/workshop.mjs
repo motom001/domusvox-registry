@@ -222,7 +222,7 @@ function propaneBottle({ w, h }) {
 
 export const manifest = packageManifest({
   id: "workshop",
-  version: "1.0.1",
+  version: "1.0.2",
   name: { en: "Workshop", de: "Werkstatt" },
   description: {
     en: "A heavy-duty shelf that also makes a workbench, a pegboard with tools, bench grinder, drill press, welder, compressor with a compressed-air outlet, gas cylinders and a propane bottle.",

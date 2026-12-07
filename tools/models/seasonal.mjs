@@ -78,7 +78,7 @@ function easterTwigs({ w, h, d }) {
 
 export const manifest = packageManifest({
   id: "seasonal",
-  version: "1.0.2",
+  version: "1.0.3",
   name: { en: "Seasonal decoration", de: "Saisondeko" },
   description: {
     en: "Christmas and Easter decoration that lights up: a candle arch, a window star, twigs with eggs, and a large hanging star with many points.",

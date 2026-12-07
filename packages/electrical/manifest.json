@@ -3,7 +3,7 @@
   "id": "electrical",
   "publisher": "domusvox",
   "kind": "elements",
-  "version": "2.6.0",
+  "version": "2.6.1",
   "name": {
     "en": "Electrical installation",
     "de": "Elektroinstallation"
@@ -20,7 +20,7 @@
     }
   ],
   "source": "https://github.com/motom001/domusvox-registry/tree/main/tools/models",
-  "domusvox": ">=0.3.0",
+  "domusvox": ">=0.4.0",
   "dependencies": {
     "basis": ">=1.0.0"
   },

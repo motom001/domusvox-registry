@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+
+- Needs DomusVox 0.4.0 or newer. Older builds do not know the category `ventilation` and refused the update with "did not pass the check".
+
 ## 1.1.0
 
 - Dehumidifier on castors, category `ventilation` (motom001/domusvox#482).

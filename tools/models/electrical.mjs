@@ -350,7 +350,7 @@ export const manifest = {
   id: "electrical",
   publisher: "domusvox",
   kind: "elements",
-  version: "2.6.0",
+  version: "2.6.1",
   name: { en: "Electrical installation", de: "Elektroinstallation" },
   description: {
     en: "Sockets, switches, network, phone and junction boxes; ceiling light and fan, chandelier, pendants, spots, wall lights, LED strips, a batten light, a glowing glass figure; smoke and CO alarms, doorbell push, presence, motion, water leak and climate sensors; a wall tablet. Each at its usual height.",
@@ -359,7 +359,7 @@ export const manifest = {
   licence: "CC0-1.0",
   authors: [{ name: "DomusVox contributors", url: "https://github.com/motom001/domusvox" }],
   source: "https://github.com/motom001/domusvox-registry/tree/main/tools/models",
-  domusvox: ">=0.3.0",
+  domusvox: ">=0.4.0",
   dependencies: { basis: ">=1.0.0" },
   extends: null,
   content: { elements: "elements.json" },
