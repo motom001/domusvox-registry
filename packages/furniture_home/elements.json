@@ -1422,8 +1422,8 @@
       "key": "filing_cabinet",
       "category": "storage",
       "names": {
-        "en": "Filing cabinet",
-        "de": "Aktenschrank"
+        "en": "Filing cabinet, 4 binder heights",
+        "de": "Aktenschrank, 4 Ordnerhöhen"
       },
       "spoken": {
         "en": "Filing cabinet with two doors for four rows of binders, 80 centimetres wide",
@@ -1644,6 +1644,743 @@
       ],
       "model": "models/filing-cabinet.glb",
       "symbol": "symbols/filing-cabinet.svg"
+    },
+    {
+      "key": "office_cabinet",
+      "category": "storage",
+      "names": {
+        "en": "Office cabinet, 5 binder heights",
+        "de": "Büroschrank, 5 Ordnerhöhen"
+      },
+      "spoken": {
+        "en": "Tall office cabinet with two hinged doors for five rows of binders, 80 centimetres wide and almost 2 metres high; closed, glass at the top, or doors below and open shelves above",
+        "de": "Hoher Büroschrank mit zwei Flügeltüren für fünf Ordnerreihen, 80 Zentimeter breit und knapp 2 Meter hoch; geschlossen, oben Glas, oder unten Türen und oben offene Fächer"
+      },
+      "size": {
+        "width": 0.8,
+        "depth": 0.42,
+        "height": 1.97
+      },
+      "resize": {
+        "width": [
+          0.6,
+          1.2
+        ],
+        "depth": [
+          0.35,
+          0.6
+        ],
+        "height": [
+          1.5,
+          2.3
+        ]
+      },
+      "moving": [
+        {
+          "node": "door_1",
+          "names": {
+            "en": "Left door",
+            "de": "Linke Tür"
+          },
+          "motion": "swing",
+          "axis": "y",
+          "open": -100
+        },
+        {
+          "node": "door_2",
+          "names": {
+            "en": "Right door",
+            "de": "Rechte Tür"
+          },
+          "motion": "swing",
+          "axis": "y",
+          "open": 100
+        }
+      ],
+      "placement": {
+        "rule": "at-wall"
+      },
+      "clearance": [
+        {
+          "side": "front",
+          "depth": 0.6
+        }
+      ],
+      "scanCategories": [
+        "storage"
+      ],
+      "variants": [
+        {
+          "key": "closed",
+          "names": {
+            "en": "Closed doors",
+            "de": "Geschlossene Türen"
+          },
+          "model": "models/office-cabinet-closed.glb"
+        },
+        {
+          "key": "open_top",
+          "names": {
+            "en": "Doors below, open above",
+            "de": "Unten Türen, oben offen"
+          },
+          "model": "models/office-cabinet-open-top.glb"
+        },
+        {
+          "key": "glass_top",
+          "names": {
+            "en": "Glass at the top",
+            "de": "Oben Glas"
+          },
+          "model": "models/office-cabinet-glass-top.glb"
+        }
+      ],
+      "colours": [
+        {
+          "slot": "body",
+          "names": {
+            "en": "Body",
+            "de": "Korpus"
+          },
+          "options": [
+            {
+              "key": "white",
+              "names": {
+                "en": "White",
+                "de": "Weiß"
+              },
+              "value": "#f2f1ed"
+            },
+            {
+              "key": "light_grey",
+              "names": {
+                "en": "Light grey",
+                "de": "Hellgrau"
+              },
+              "value": "#c9c9c4"
+            },
+            {
+              "key": "dark_grey",
+              "names": {
+                "en": "Dark grey",
+                "de": "Dunkelgrau"
+              },
+              "value": "#55575a"
+            },
+            {
+              "key": "black_brown",
+              "names": {
+                "en": "Black-brown",
+                "de": "Schwarzbraun"
+              },
+              "value": "#3a3330"
+            },
+            {
+              "key": "oak",
+              "names": {
+                "en": "Oak",
+                "de": "Eiche"
+              },
+              "value": "#c8a57a"
+            },
+            {
+              "key": "white_oak",
+              "names": {
+                "en": "White-stained oak",
+                "de": "Eiche weiß lasiert"
+              },
+              "value": "#ddd0bd"
+            },
+            {
+              "key": "walnut",
+              "names": {
+                "en": "Walnut",
+                "de": "Nussbaum"
+              },
+              "value": "#7a5640"
+            },
+            {
+              "key": "beige",
+              "names": {
+                "en": "Beige",
+                "de": "Beige"
+              },
+              "value": "#ddd3c2"
+            },
+            {
+              "key": "sage",
+              "names": {
+                "en": "Sage green",
+                "de": "Salbeigrün"
+              },
+              "value": "#9fae98"
+            }
+          ]
+        },
+        {
+          "slot": "front",
+          "names": {
+            "en": "Fronts",
+            "de": "Fronten"
+          },
+          "options": [
+            {
+              "key": "white",
+              "names": {
+                "en": "White",
+                "de": "Weiß"
+              },
+              "value": "#f2f1ed"
+            },
+            {
+              "key": "light_grey",
+              "names": {
+                "en": "Light grey",
+                "de": "Hellgrau"
+              },
+              "value": "#c9c9c4"
+            },
+            {
+              "key": "dark_grey",
+              "names": {
+                "en": "Dark grey",
+                "de": "Dunkelgrau"
+              },
+              "value": "#55575a"
+            },
+            {
+              "key": "black_brown",
+              "names": {
+                "en": "Black-brown",
+                "de": "Schwarzbraun"
+              },
+              "value": "#3a3330"
+            },
+            {
+              "key": "oak",
+              "names": {
+                "en": "Oak",
+                "de": "Eiche"
+              },
+              "value": "#c8a57a"
+            },
+            {
+              "key": "white_oak",
+              "names": {
+                "en": "White-stained oak",
+                "de": "Eiche weiß lasiert"
+              },
+              "value": "#ddd0bd"
+            },
+            {
+              "key": "walnut",
+              "names": {
+                "en": "Walnut",
+                "de": "Nussbaum"
+              },
+              "value": "#7a5640"
+            },
+            {
+              "key": "beige",
+              "names": {
+                "en": "Beige",
+                "de": "Beige"
+              },
+              "value": "#ddd3c2"
+            },
+            {
+              "key": "sage",
+              "names": {
+                "en": "Sage green",
+                "de": "Salbeigrün"
+              },
+              "value": "#9fae98"
+            }
+          ]
+        }
+      ],
+      "model": "models/office-cabinet-closed.glb",
+      "symbol": "symbols/office-cabinet.svg"
+    },
+    {
+      "key": "office_cabinet_low",
+      "category": "storage",
+      "names": {
+        "en": "Low office cabinet, 3 binder heights",
+        "de": "Büroschrank halbhoch, 3 Ordnerhöhen"
+      },
+      "spoken": {
+        "en": "Half-height office cabinet with two hinged doors for three rows of binders, 80 centimetres wide; closed or with glass at the top",
+        "de": "Halbhoher Büroschrank mit zwei Flügeltüren für drei Ordnerreihen, 80 Zentimeter breit; geschlossen oder oben Glas"
+      },
+      "size": {
+        "width": 0.8,
+        "depth": 0.42,
+        "height": 1.17
+      },
+      "resize": {
+        "width": [
+          0.6,
+          1.2
+        ],
+        "depth": [
+          0.35,
+          0.6
+        ],
+        "height": [
+          0.75,
+          1.4
+        ]
+      },
+      "moving": [
+        {
+          "node": "door_1",
+          "names": {
+            "en": "Left door",
+            "de": "Linke Tür"
+          },
+          "motion": "swing",
+          "axis": "y",
+          "open": -100
+        },
+        {
+          "node": "door_2",
+          "names": {
+            "en": "Right door",
+            "de": "Rechte Tür"
+          },
+          "motion": "swing",
+          "axis": "y",
+          "open": 100
+        }
+      ],
+      "placement": {
+        "rule": "at-wall"
+      },
+      "clearance": [
+        {
+          "side": "front",
+          "depth": 0.6
+        }
+      ],
+      "scanCategories": [
+        "storage"
+      ],
+      "variants": [
+        {
+          "key": "closed",
+          "names": {
+            "en": "Closed doors",
+            "de": "Geschlossene Türen"
+          },
+          "model": "models/office-cabinet-low-closed.glb"
+        },
+        {
+          "key": "glass_top",
+          "names": {
+            "en": "Glass at the top",
+            "de": "Oben Glas"
+          },
+          "model": "models/office-cabinet-low-glass-top.glb"
+        }
+      ],
+      "colours": [
+        {
+          "slot": "body",
+          "names": {
+            "en": "Body",
+            "de": "Korpus"
+          },
+          "options": [
+            {
+              "key": "white",
+              "names": {
+                "en": "White",
+                "de": "Weiß"
+              },
+              "value": "#f2f1ed"
+            },
+            {
+              "key": "light_grey",
+              "names": {
+                "en": "Light grey",
+                "de": "Hellgrau"
+              },
+              "value": "#c9c9c4"
+            },
+            {
+              "key": "dark_grey",
+              "names": {
+                "en": "Dark grey",
+                "de": "Dunkelgrau"
+              },
+              "value": "#55575a"
+            },
+            {
+              "key": "black_brown",
+              "names": {
+                "en": "Black-brown",
+                "de": "Schwarzbraun"
+              },
+              "value": "#3a3330"
+            },
+            {
+              "key": "oak",
+              "names": {
+                "en": "Oak",
+                "de": "Eiche"
+              },
+              "value": "#c8a57a"
+            },
+            {
+              "key": "white_oak",
+              "names": {
+                "en": "White-stained oak",
+                "de": "Eiche weiß lasiert"
+              },
+              "value": "#ddd0bd"
+            },
+            {
+              "key": "walnut",
+              "names": {
+                "en": "Walnut",
+                "de": "Nussbaum"
+              },
+              "value": "#7a5640"
+            },
+            {
+              "key": "beige",
+              "names": {
+                "en": "Beige",
+                "de": "Beige"
+              },
+              "value": "#ddd3c2"
+            },
+            {
+              "key": "sage",
+              "names": {
+                "en": "Sage green",
+                "de": "Salbeigrün"
+              },
+              "value": "#9fae98"
+            }
+          ]
+        },
+        {
+          "slot": "front",
+          "names": {
+            "en": "Fronts",
+            "de": "Fronten"
+          },
+          "options": [
+            {
+              "key": "white",
+              "names": {
+                "en": "White",
+                "de": "Weiß"
+              },
+              "value": "#f2f1ed"
+            },
+            {
+              "key": "light_grey",
+              "names": {
+                "en": "Light grey",
+                "de": "Hellgrau"
+              },
+              "value": "#c9c9c4"
+            },
+            {
+              "key": "dark_grey",
+              "names": {
+                "en": "Dark grey",
+                "de": "Dunkelgrau"
+              },
+              "value": "#55575a"
+            },
+            {
+              "key": "black_brown",
+              "names": {
+                "en": "Black-brown",
+                "de": "Schwarzbraun"
+              },
+              "value": "#3a3330"
+            },
+            {
+              "key": "oak",
+              "names": {
+                "en": "Oak",
+                "de": "Eiche"
+              },
+              "value": "#c8a57a"
+            },
+            {
+              "key": "white_oak",
+              "names": {
+                "en": "White-stained oak",
+                "de": "Eiche weiß lasiert"
+              },
+              "value": "#ddd0bd"
+            },
+            {
+              "key": "walnut",
+              "names": {
+                "en": "Walnut",
+                "de": "Nussbaum"
+              },
+              "value": "#7a5640"
+            },
+            {
+              "key": "beige",
+              "names": {
+                "en": "Beige",
+                "de": "Beige"
+              },
+              "value": "#ddd3c2"
+            },
+            {
+              "key": "sage",
+              "names": {
+                "en": "Sage green",
+                "de": "Salbeigrün"
+              },
+              "value": "#9fae98"
+            }
+          ]
+        }
+      ],
+      "model": "models/office-cabinet-low-closed.glb",
+      "symbol": "symbols/office-cabinet-low.svg"
+    },
+    {
+      "key": "office_cabinet_sliding",
+      "category": "storage",
+      "names": {
+        "en": "Office cabinet with sliding doors",
+        "de": "Büroschrank mit Schiebetüren"
+      },
+      "spoken": {
+        "en": "Office cabinet with two sliding doors for five rows of binders, 1.2 metres wide; the doors need no room in front",
+        "de": "Büroschrank mit zwei Schiebetüren für fünf Ordnerreihen, 1,2 Meter breit; die Türen brauchen keinen Platz davor"
+      },
+      "size": {
+        "width": 1.2,
+        "depth": 0.45,
+        "height": 1.97
+      },
+      "resize": {
+        "width": [
+          1,
+          1.6
+        ],
+        "depth": [
+          0.4,
+          0.6
+        ],
+        "height": [
+          0.75,
+          2.3
+        ]
+      },
+      "moving": [
+        {
+          "node": "panel_right",
+          "names": {
+            "en": "Front door",
+            "de": "Vordere Tür"
+          },
+          "motion": "slide",
+          "axis": "x",
+          "open": -0.56
+        },
+        {
+          "node": "panel_left",
+          "names": {
+            "en": "Back door",
+            "de": "Hintere Tür"
+          },
+          "motion": "slide",
+          "axis": "x",
+          "open": 0.56
+        }
+      ],
+      "placement": {
+        "rule": "at-wall"
+      },
+      "clearance": [
+        {
+          "side": "front",
+          "depth": 0.4
+        }
+      ],
+      "scanCategories": [
+        "storage"
+      ],
+      "colours": [
+        {
+          "slot": "body",
+          "names": {
+            "en": "Body",
+            "de": "Korpus"
+          },
+          "options": [
+            {
+              "key": "white",
+              "names": {
+                "en": "White",
+                "de": "Weiß"
+              },
+              "value": "#f2f1ed"
+            },
+            {
+              "key": "light_grey",
+              "names": {
+                "en": "Light grey",
+                "de": "Hellgrau"
+              },
+              "value": "#c9c9c4"
+            },
+            {
+              "key": "dark_grey",
+              "names": {
+                "en": "Dark grey",
+                "de": "Dunkelgrau"
+              },
+              "value": "#55575a"
+            },
+            {
+              "key": "black_brown",
+              "names": {
+                "en": "Black-brown",
+                "de": "Schwarzbraun"
+              },
+              "value": "#3a3330"
+            },
+            {
+              "key": "oak",
+              "names": {
+                "en": "Oak",
+                "de": "Eiche"
+              },
+              "value": "#c8a57a"
+            },
+            {
+              "key": "white_oak",
+              "names": {
+                "en": "White-stained oak",
+                "de": "Eiche weiß lasiert"
+              },
+              "value": "#ddd0bd"
+            },
+            {
+              "key": "walnut",
+              "names": {
+                "en": "Walnut",
+                "de": "Nussbaum"
+              },
+              "value": "#7a5640"
+            },
+            {
+              "key": "beige",
+              "names": {
+                "en": "Beige",
+                "de": "Beige"
+              },
+              "value": "#ddd3c2"
+            },
+            {
+              "key": "sage",
+              "names": {
+                "en": "Sage green",
+                "de": "Salbeigrün"
+              },
+              "value": "#9fae98"
+            }
+          ]
+        },
+        {
+          "slot": "front",
+          "names": {
+            "en": "Fronts",
+            "de": "Fronten"
+          },
+          "options": [
+            {
+              "key": "white",
+              "names": {
+                "en": "White",
+                "de": "Weiß"
+              },
+              "value": "#f2f1ed"
+            },
+            {
+              "key": "light_grey",
+              "names": {
+                "en": "Light grey",
+                "de": "Hellgrau"
+              },
+              "value": "#c9c9c4"
+            },
+            {
+              "key": "dark_grey",
+              "names": {
+                "en": "Dark grey",
+                "de": "Dunkelgrau"
+              },
+              "value": "#55575a"
+            },
+            {
+              "key": "black_brown",
+              "names": {
+                "en": "Black-brown",
+                "de": "Schwarzbraun"
+              },
+              "value": "#3a3330"
+            },
+            {
+              "key": "oak",
+              "names": {
+                "en": "Oak",
+                "de": "Eiche"
+              },
+              "value": "#c8a57a"
+            },
+            {
+              "key": "white_oak",
+              "names": {
+                "en": "White-stained oak",
+                "de": "Eiche weiß lasiert"
+              },
+              "value": "#ddd0bd"
+            },
+            {
+              "key": "walnut",
+              "names": {
+                "en": "Walnut",
+                "de": "Nussbaum"
+              },
+              "value": "#7a5640"
+            },
+            {
+              "key": "beige",
+              "names": {
+                "en": "Beige",
+                "de": "Beige"
+              },
+              "value": "#ddd3c2"
+            },
+            {
+              "key": "sage",
+              "names": {
+                "en": "Sage green",
+                "de": "Salbeigrün"
+              },
+              "value": "#9fae98"
+            }
+          ]
+        }
+      ],
+      "model": "models/office-cabinet-sliding.glb",
+      "symbol": "symbols/office-cabinet-sliding.svg"
     },
     {
       "key": "sideboard",

@@ -185,6 +185,60 @@ function filingCabinet({ w, h, d }) {
   return m;
 }
 
+// Office cabinets measure their height in binder heights (Ordnerhöhen, OH): a binder
+// row with its shelf takes about 37 cm, so 3 OH stand about 1.17 m and 5 OH about 1.97 m.
+
+/**
+ * An open office carcass: sides to the floor, a recessed plinth, bottom, top, back and a
+ * shelf between each binder row, so open shelves and glass doors show the rows.
+ * Returns the front plane z, the height above the plinth and the row height.
+ */
+function officeCarcass(m, { w, h, d, rows, plinth = 0.06, depth = d }) {
+  const t = 0.019;
+  const z = -(d - depth) / 2; // a carcass shallower than the piece sits at the back
+  for (const s of [-1, 1]) m.box("body", { x: s * (w / 2 - t / 2), y: 0, w: t, h, d: depth, z });
+  m.box("grey", { y: 0, w: w - 2 * t, h: plinth, d: depth - 0.05, z: z - 0.025 });
+  m.box("body", { y: plinth, w: w - 2 * t, h: t, d: depth, z }); // bottom
+  m.box("body", { y: h - t, w: w - 2 * t, h: t, d: depth, z }); // top
+  m.box("body", { y: plinth + t, w: w - 2 * t, h: h - plinth - 2 * t, d: 0.008, z: z - depth / 2 + 0.004 }); // back
+  const inner = h - plinth - t;
+  const row = inner / rows;
+  for (let i = 1; i < rows; i++) m.box("body", { y: plinth + row * i - t / 2, w: w - 2 * t, h: t, d: depth - 0.03, z: z + 0.011 });
+  return { front: z + depth / 2, y0: plinth, inner, row };
+}
+
+/** Office cabinet with two hinged doors: closed, glass at the top, or doors at the bottom and open shelves above. */
+function officeCabinet(rows, kind) {
+  return ({ w, h, d }) => {
+    const m = new Model();
+    const { front, y0, inner, row } = officeCarcass(m, { w, h, d, rows });
+    // Doors over two binder rows leave the rows above open.
+    const doorHeight = kind === "open_top" ? row * 2 : inner;
+    doors(m, { w, h: doorHeight, z: front, y0, count: 2, kind: kind === "open_top" ? "closed" : kind });
+    return m;
+  };
+}
+
+/** Office cabinet with two sliding doors running in front of the carcass. */
+function slidingOfficeCabinet(rows) {
+  return ({ w, h, d }) => {
+    const m = new Model();
+    const { y0, inner } = officeCarcass(m, { w, h, d, rows, depth: d - 0.05 });
+    const pw = w / 2 + 0.02; // the panels overlap in the middle
+    const z = d / 2 - 0.05;
+    // The back panel runs on the left and opens to the right, the front one the other way.
+    m.part("panel_left", [-w / 4 + 0.01, y0, z], () => {
+      m.box("front", { x: -w / 4 + 0.01, y: y0 + 0.004, z: z + 0.012, w: pw, h: inner - 0.008, d: 0.018 });
+      m.box("metal", { x: -w / 2 + 0.05, y: y0 + Math.min(inner * 0.5, 0.95), z: z + 0.0225, w: 0.012, h: 0.25, d: 0.003 });
+    });
+    m.part("panel_right", [w / 4 - 0.01, y0, z], () => {
+      m.box("front", { x: w / 4 - 0.01, y: y0 + 0.004, z: z + 0.034, w: pw, h: inner - 0.008, d: 0.018 });
+      m.box("metal", { x: w / 2 - 0.05, y: y0 + Math.min(inner * 0.5, 0.95), z: z + 0.0445, w: 0.012, h: 0.25, d: 0.003 });
+    });
+    return m;
+  };
+}
+
 function sideboard({ w, h, d }) {
   const m = new Model();
   const z = body(m, { w, h, d, plinth: 0.05 });
@@ -430,11 +484,11 @@ export const manifest = {
   id: "furniture_home",
   publisher: "domusvox",
   kind: "furniture",
-  version: "2.5.0",
+  version: "2.6.0",
   name: { en: "Furniture for the home", de: "Möbel fürs Zuhause" },
   description: {
-    en: "Corner sofas with the corner on the left or right, rocking chair, bar stool and stool on castors with an optional backrest, wood stove, modular wardrobes and cabinets with closed, mirror or glass fronts in colours of your choice, a bathroom mirror cabinet, and office furniture.",
-    de: "Ecksofas mit der Ecke links oder rechts, Schaukelstuhl, Barhocker und Rollhocker mit abnehmbarer Rückenlehne, Kaminofen, Systemschränke und Hängeschränke mit geschlossenen, Spiegel- oder Glasfronten in wählbaren Farben, Spiegelschrank fürs Bad und Büromöbel.",
+    en: "Corner sofas with the corner on the left or right, rocking chair, bar stool and stool on castors with optional backrest, wood stove, modular wardrobes and cabinets with closed, mirror or glass fronts in colours you choose, a bathroom mirror cabinet and office cabinets with hinged or sliding doors.",
+    de: "Ecksofas mit der Ecke links oder rechts, Schaukelstuhl, Barhocker und Rollhocker mit abnehmbarer Rückenlehne, Kaminofen, Systemschränke und Hängeschränke mit geschlossenen, Spiegel- oder Glasfronten in wählbaren Farben, Spiegelschrank fürs Bad und Büroschränke mit Flügel- oder Schiebetüren.",
   },
   licence: "CC0-1.0",
   authors: [
@@ -623,7 +677,7 @@ export const elements = [
   {
     key: "filing_cabinet",
     category: "storage",
-    names: { en: "Filing cabinet", de: "Aktenschrank" },
+    names: { en: "Filing cabinet, 4 binder heights", de: "Aktenschrank, 4 Ordnerhöhen" },
     spoken: {
       en: "Filing cabinet with two doors for four rows of binders, 80 centimetres wide",
       de: "Aktenschrank mit zwei Türen für vier Ordnerreihen, 80 Zentimeter breit",
@@ -637,6 +691,73 @@ export const elements = [
     colours: colours(),
     build: filingCabinet,
     symbol: svg("Filing cabinet", `${rect(2, 2, 96, 96)}\n<line x1="50" y1="2" x2="50" y2="98"/>\n<path d="M2 98 A48 48 0 0 1 50 50 M98 98 A48 48 0 0 0 50 50" stroke-dasharray="6 4" stroke-width="2"/>`),
+  },
+  {
+    key: "office_cabinet",
+    category: "storage",
+    names: { en: "Office cabinet, 5 binder heights", de: "Büroschrank, 5 Ordnerhöhen" },
+    spoken: {
+      en: "Tall office cabinet with two hinged doors for five rows of binders, 80 centimetres wide and almost 2 metres high; closed, glass at the top, or doors below and open shelves above",
+      de: "Hoher Büroschrank mit zwei Flügeltüren für fünf Ordnerreihen, 80 Zentimeter breit und knapp 2 Meter hoch; geschlossen, oben Glas, oder unten Türen und oben offene Fächer",
+    },
+    size: { width: 0.8, depth: 0.42, height: 1.97 },
+    resize: { width: [0.6, 1.2], depth: [0.35, 0.6], height: [1.5, 2.3] },
+    moving: hingedDoors(2),
+    placement: { rule: "at-wall" },
+    clearance: [{ side: "front", depth: 0.6 }],
+    scanCategories: ["storage"],
+    variants: [
+      { key: "closed", names: { en: "Closed doors", de: "Geschlossene Türen" }, build: officeCabinet(5, "closed") },
+      { key: "open_top", names: { en: "Doors below, open above", de: "Unten Türen, oben offen" }, build: officeCabinet(5, "open_top") },
+      { key: "glass_top", names: { en: "Glass at the top", de: "Oben Glas" }, build: officeCabinet(5, "glass_top") },
+    ],
+    colours: colours(),
+    symbol: svg("Office cabinet", `${rect(2, 2, 96, 96)}\n<line x1="50" y1="2" x2="50" y2="98"/>\n<path d="M2 98 A48 48 0 0 1 50 50 M98 98 A48 48 0 0 0 50 50" stroke-dasharray="6 4" stroke-width="2"/>`),
+  },
+  {
+    key: "office_cabinet_low",
+    category: "storage",
+    names: { en: "Low office cabinet, 3 binder heights", de: "Büroschrank halbhoch, 3 Ordnerhöhen" },
+    spoken: {
+      en: "Half-height office cabinet with two hinged doors for three rows of binders, 80 centimetres wide; closed or with glass at the top",
+      de: "Halbhoher Büroschrank mit zwei Flügeltüren für drei Ordnerreihen, 80 Zentimeter breit; geschlossen oder oben Glas",
+    },
+    size: { width: 0.8, depth: 0.42, height: 1.17 },
+    resize: { width: [0.6, 1.2], depth: [0.35, 0.6], height: [0.75, 1.4] },
+    moving: hingedDoors(2),
+    placement: { rule: "at-wall" },
+    clearance: [{ side: "front", depth: 0.6 }],
+    scanCategories: ["storage"],
+    variants: [
+      { key: "closed", names: { en: "Closed doors", de: "Geschlossene Türen" }, build: officeCabinet(3, "closed") },
+      { key: "glass_top", names: { en: "Glass at the top", de: "Oben Glas" }, build: officeCabinet(3, "glass_top") },
+    ],
+    colours: colours(),
+    symbol: svg("Low office cabinet", `${rect(2, 2, 96, 96)}\n<line x1="50" y1="2" x2="50" y2="98"/>\n<path d="M2 98 A48 48 0 0 1 50 50 M98 98 A48 48 0 0 0 50 50" stroke-dasharray="6 4" stroke-width="2"/>`),
+  },
+  {
+    key: "office_cabinet_sliding",
+    category: "storage",
+    names: { en: "Office cabinet with sliding doors", de: "Büroschrank mit Schiebetüren" },
+    spoken: {
+      en: "Office cabinet with two sliding doors for five rows of binders, 1.2 metres wide; the doors need no room in front",
+      de: "Büroschrank mit zwei Schiebetüren für fünf Ordnerreihen, 1,2 Meter breit; die Türen brauchen keinen Platz davor",
+    },
+    size: { width: 1.2, depth: 0.45, height: 1.97 },
+    resize: { width: [1.0, 1.6], depth: [0.4, 0.6], height: [0.75, 2.3] },
+    moving: [
+      { node: "panel_right", names: { en: "Front door", de: "Vordere Tür" }, motion: "slide", axis: "x", open: -0.56 },
+      { node: "panel_left", names: { en: "Back door", de: "Hintere Tür" }, motion: "slide", axis: "x", open: 0.56 },
+    ],
+    placement: { rule: "at-wall" },
+    clearance: [{ side: "front", depth: 0.4 }],
+    scanCategories: ["storage"],
+    colours: colours(),
+    build: slidingOfficeCabinet(5),
+    symbol: svg(
+      "Office cabinet with sliding doors",
+      `${rect(2, 2, 96, 96)}\n<line x1="2" y1="80" x2="54" y2="80" stroke-width="2"/>\n<line x1="46" y1="90" x2="98" y2="90" stroke-width="2"/>`,
+    ),
   },
   {
     key: "sideboard",

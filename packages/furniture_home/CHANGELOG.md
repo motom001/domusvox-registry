@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.6.0
+
+- Office cabinets with doors: 5 binder heights with two hinged doors (closed, glass at the top, or doors below and open shelves above), half-height with 3 binder heights, and with two sliding doors; 60 to 120 cm wide (sliding 100 to 160 cm), body and fronts in colours of your choice.
+- The filing cabinet says in its name that it holds 4 binder heights.
+
 ## 2.5.0
 
 - Corner sofa in L-shape with the corner on the left or on the right, cover and legs in colours of your choice (motom001/domusvox#171).
