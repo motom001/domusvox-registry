@@ -10,6 +10,9 @@
     "wardrobe_sliding",
     "drawer_pedestal",
     "filing_cabinet",
+    "office_cabinet",
+    "office_cabinet_low",
+    "office_cabinet_sliding",
     "sideboard",
     "wall_cabinet",
     "mirror_cabinet"

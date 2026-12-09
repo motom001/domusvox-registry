@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3">
+  <title>Low office cabinet</title>
+  <rect x="2" y="2" width="96" height="96"/>
+  <line x1="50" y1="2" x2="50" y2="98"/>
+  <path d="M2 98 A48 48 0 0 1 50 50 M98 98 A48 48 0 0 0 50 50" stroke-dasharray="6 4" stroke-width="2"/>
+</svg>

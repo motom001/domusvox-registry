@@ -3,14 +3,14 @@
   "id": "furniture_home",
   "publisher": "domusvox",
   "kind": "furniture",
-  "version": "2.5.0",
+  "version": "2.6.0",
   "name": {
     "en": "Furniture for the home",
     "de": "Möbel fürs Zuhause"
   },
   "description": {
-    "en": "Corner sofas with the corner on the left or right, rocking chair, bar stool and stool on castors with an optional backrest, wood stove, modular wardrobes and cabinets with closed, mirror or glass fronts in colours of your choice, a bathroom mirror cabinet, and office furniture.",
-    "de": "Ecksofas mit der Ecke links oder rechts, Schaukelstuhl, Barhocker und Rollhocker mit abnehmbarer Rückenlehne, Kaminofen, Systemschränke und Hängeschränke mit geschlossenen, Spiegel- oder Glasfronten in wählbaren Farben, Spiegelschrank fürs Bad und Büromöbel."
+    "en": "Corner sofas with the corner on the left or right, rocking chair, bar stool and stool on castors with optional backrest, wood stove, modular wardrobes and cabinets with closed, mirror or glass fronts in colours you choose, a bathroom mirror cabinet and office cabinets with hinged or sliding doors.",
+    "de": "Ecksofas mit der Ecke links oder rechts, Schaukelstuhl, Barhocker und Rollhocker mit abnehmbarer Rückenlehne, Kaminofen, Systemschränke und Hängeschränke mit geschlossenen, Spiegel- oder Glasfronten in wählbaren Farben, Spiegelschrank fürs Bad und Büroschränke mit Flügel- oder Schiebetüren."
   },
   "licence": "CC0-1.0",
   "authors": [
