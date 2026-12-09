@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "created": "2026-12-09T16:06:55Z",
+  "created": "2026-12-09T22:01:51Z",
   "site": "https://registry.domusvox.de",
   "packages": [
     {
@@ -833,8 +833,8 @@
         "de": "Möbel fürs Zuhause"
       },
       "description": {
-        "en": "Corner sofas with the corner on the left or right, rocking chair, bar stool and stool on castors with an optional backrest, wood stove, modular wardrobes and cabinets with closed, mirror or glass fronts in colours of your choice, a bathroom mirror cabinet, and office furniture.",
-        "de": "Ecksofas mit der Ecke links oder rechts, Schaukelstuhl, Barhocker und Rollhocker mit abnehmbarer Rückenlehne, Kaminofen, Systemschränke und Hängeschränke mit geschlossenen, Spiegel- oder Glasfronten in wählbaren Farben, Spiegelschrank fürs Bad und Büromöbel."
+        "en": "Corner sofas with the corner on the left or right, rocking chair, bar stool and stool on castors with optional backrest, wood stove, modular wardrobes and cabinets with closed, mirror or glass fronts in colours you choose, a bathroom mirror cabinet and office cabinets with hinged or sliding doors.",
+        "de": "Ecksofas mit der Ecke links oder rechts, Schaukelstuhl, Barhocker und Rollhocker mit abnehmbarer Rückenlehne, Kaminofen, Systemschränke und Hängeschränke mit geschlossenen, Spiegel- oder Glasfronten in wählbaren Farben, Spiegelschrank fürs Bad und Büroschränke mit Flügel- oder Schiebetüren."
       },
       "licence": "CC0-1.0",
       "authors": [
@@ -843,8 +843,29 @@
           "url": "https://github.com/motom001/domusvox"
         }
       ],
-      "latest": "2.5.0",
+      "latest": "2.6.0",
       "versions": [
+        {
+          "version": "2.6.0",
+          "domusvox": ">=0.4.0",
+          "dependencies": {
+            "basis": ">=1.0.0"
+          },
+          "extends": null,
+          "replaces": {},
+          "network": [],
+          "regions": [
+            "*"
+          ],
+          "elements": 16,
+          "size": {
+            "download": 95391,
+            "unpacked": 532635
+          },
+          "sha256": "70e7358a0cf345e9d8d2ec74568b248cc1f074bc7046e8a3bc3c9ab392564f43",
+          "url": "https://registry.domusvox.de/packages/furniture_home/furniture_home-2.6.0.zip",
+          "published": "2026-12-09T22:01:51Z"
+        },
         {
           "version": "2.5.0",
           "domusvox": ">=0.4.0",
