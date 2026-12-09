@@ -1,6 +1,8 @@
 // The furniture_home package: pieces people miss in a plain home plan.
-// Models are built here from boxes and cylinders (CC0).
+// Models are built here from boxes and cylinders (CC0); the corner sofas and the bar
+// stool start from pieces of the Kenney Furniture Kit (CC0), see kenney.mjs.
 import { Model } from "./glb.mjs";
+import { kenneyTriangles, reshape } from "./kenney.mjs";
 
 const svg = (title, body) =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3">\n  <title>${title}</title>\n${body
@@ -335,6 +337,90 @@ function wheeledStool({ w, h }) {
   return m;
 }
 
+// ---- seating from the Kenney Furniture Kit ----------------------------------
+
+/** sRGB "#rrggbb" as the linear colour a glTF material takes. */
+const linear = (hex) =>
+  [1, 3, 5].map((i) => {
+    const v = parseInt(hex.slice(i, i + 2), 16) / 255;
+    return Math.round((v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4) * 1000) / 1000;
+  });
+
+const COVER_COLOURS = [
+  c("light_grey", "Light grey", "Hellgrau", "#b9b8b3"),
+  c("anthracite", "Anthracite", "Anthrazit", "#4a4c50"),
+  c("beige", "Beige", "Beige", "#d6c8b0"),
+  c("sand", "Sand", "Sand", "#c2ab88"),
+  c("cognac", "Cognac", "Cognac", "#9a5a32"),
+  c("terracotta", "Terracotta", "Terrakotta", "#c0674a"),
+  c("sage", "Sage green", "Salbeigrün", "#9fae98"),
+  c("petrol", "Petrol", "Petrol", "#2f5f66"),
+  c("navy", "Dark blue", "Dunkelblau", "#2b3a55"),
+];
+const FRAME_COLOURS = [
+  c("oak", "Oak", "Eiche", "#c8a57a"),
+  c("walnut", "Walnut", "Nussbaum", "#7a5640"),
+  c("black", "Black", "Schwarz", "#2a2a2a"),
+  c("white", "White", "Weiß", "#f2f1ed"),
+  c("chrome", "Chrome", "Chrom", "#c4c9cc"),
+];
+
+/**
+ * Corner sofa from Kenney's loungeSofaCorner: its long side along the back, the short
+ * side coming to the front on the right as you face it. The long seat and the short
+ * side are stretched between their ends, so arms and the corner keep their shape at
+ * any size; `side: "left"` mirrors it.
+ */
+const cornerSofa = (side) => ({ w, h, d }) => {
+  const m = new Model();
+  m.material("cover", linear(COVER_COLOURS[0].value));
+  m.material("legs", linear(FRAME_COLOURS[0].value));
+  const s = h / 0.46; // Kenney's sofa is 0.46 high
+  // Kenney units: x 0…0.98 (left arm to right end), z -0.98…0 (back to front of the short side)
+  const stretch = (v, from, to, extra) =>
+    v <= from ? v : v >= to ? v + extra : from + ((v - from) * (to - from + extra)) / (to - from);
+  const wide = Math.max(-0.2, w / s - 0.98);
+  const deep = Math.max(-0.15, d / s - 0.98);
+  const map = ([x, y, z]) => {
+    const xs = stretch(x, 0.15, 0.5, wide);
+    const zs = stretch(z, -0.4, -0.15, deep);
+    return [(side === "left" ? -1 : 1) * xs * s, y * s, zs * s];
+  };
+  const mirror = side === "left";
+  for (const [name, tris] of kenneyTriangles("loungeSofaCorner")) {
+    m.addTriangles(name === "wood" ? "legs" : "cover", reshape(tris, map, { mirror }));
+  }
+  return m;
+};
+
+/**
+ * Bar stool from Kenney's stoolBar, the seat at 75 cm, with a backrest people can
+ * switch on (an optional part, #237): two posts and a curved back in the frame colour.
+ */
+function barStool({ w, h, d }) {
+  const m = new Model();
+  m.material("seat", linear(COVER_COLOURS[1].value));
+  m.material("frame", linear(FRAME_COLOURS[0].value));
+  const seat = 0.75;
+  const s = seat / 0.435; // Kenney's stool is 0.435 high
+  for (const [name, tris] of kenneyTriangles("stoolBar")) {
+    m.addTriangles(name === "wood" ? "frame" : "seat", reshape(tris, ([x, y, z]) => [x * s, y * s, z * s]));
+  }
+  // Kenney's seat: x 0…0.265, z -0.23…0 → centre and back edge in metres
+  const cx = 0.1327 * s;
+  const back = -0.218 * s + 0.03;
+  const top = Math.max(seat + 0.2, h);
+  m.part("backrest", [cx, seat, back], () => {
+    for (const dx of [-0.11, 0.11]) m.box("frame", { x: cx + dx, y: seat, z: back + 0.01, w: 0.025, h: top - seat - 0.02, d: 0.02, rx: -0.08 });
+    // the back: five slats on a slight curve
+    for (let i = -2; i <= 2; i++) {
+      const t = i * 0.16;
+      m.box("frame", { x: cx + Math.sin(t) * 0.17, y: top - 0.17, z: back + 0.04 - Math.cos(t) * 0.04, w: 0.075, h: 0.15, d: 0.02, ry: -t, rx: -0.08 });
+    }
+  });
+  return m;
+}
+
 // ---- the package -----------------------------------------------------------
 
 const rect = (x, y, w, h, extra = "") => `<rect x="${x}" y="${y}" width="${w}" height="${h}"${extra}/>`;
@@ -344,11 +430,11 @@ export const manifest = {
   id: "furniture_home",
   publisher: "domusvox",
   kind: "furniture",
-  version: "2.4.1",
+  version: "2.5.0",
   name: { en: "Furniture for the home", de: "Möbel fürs Zuhause" },
   description: {
-    en: "Rocking chair, stool on castors with an optional backrest, wood stove, modular wardrobes and cabinets with closed, mirror or glass fronts in colours of your choice, a bathroom mirror cabinet, and office furniture.",
-    de: "Schaukelstuhl, Rollhocker mit abnehmbarer Rückenlehne, Kaminofen, Systemschränke und Hängeschränke mit geschlossenen, Spiegel- oder Glasfronten in wählbaren Farben, Spiegelschrank fürs Bad und Büromöbel.",
+    en: "Corner sofas with the corner on the left or right, rocking chair, bar stool and stool on castors with an optional backrest, wood stove, modular wardrobes and cabinets with closed, mirror or glass fronts in colours of your choice, a bathroom mirror cabinet, and office furniture.",
+    de: "Ecksofas mit der Ecke links oder rechts, Schaukelstuhl, Barhocker und Rollhocker mit abnehmbarer Rückenlehne, Kaminofen, Systemschränke und Hängeschränke mit geschlossenen, Spiegel- oder Glasfronten in wählbaren Farben, Spiegelschrank fürs Bad und Büromöbel.",
   },
   licence: "CC0-1.0",
   authors: [
@@ -364,6 +450,35 @@ export const manifest = {
 };
 
 export const elements = [
+  ...["left", "right"].map((side) => ({
+    key: `corner_sofa_${side}`,
+    category: "seating",
+    names: {
+      en: `Corner sofa, corner on the ${side}`,
+      de: `Ecksofa, Ecke ${side === "left" ? "links" : "rechts"}`,
+    },
+    spoken: {
+      en: `L-shaped corner sofa, 2.6 by 1.8 metres, the short side on the ${side} as you face it`,
+      de: `Ecksofa in L-Form, 2,6 mal 1,8 Meter, die kurze Seite ${side === "left" ? "links" : "rechts"}, wenn man davor steht`,
+    },
+    size: { width: 2.6, depth: 1.8, height: 0.85 },
+    resize: { width: [2.0, 3.6], depth: [1.4, 2.4] },
+    placement: { rule: "free" },
+    clearance: [{ side: "front", depth: 0.6 }],
+    scanCategories: ["sofa"],
+    attribution: "Model: loungeSofaCorner from the Furniture Kit by Kenney (kenney.nl), CC0, stretched" + (side === "left" ? " and mirrored" : ""),
+    colours: [
+      { slot: "cover", names: { en: "Cover", de: "Bezug" }, options: COVER_COLOURS },
+      { slot: "legs", names: { en: "Legs", de: "Füße" }, options: FRAME_COLOURS.filter((o) => o.key !== "chrome") },
+    ],
+    build: cornerSofa(side),
+    symbol: svg(
+      `Corner sofa, corner on the ${side}`,
+      side === "right"
+        ? `<path d="M2 2 H98 V98 H64 V46 H2 Z"/>\n<path d="M2 16 H84 V98" stroke-width="2"/>`
+        : `<path d="M98 2 H2 V98 H36 V46 H98 Z"/>\n<path d="M98 16 H16 V98" stroke-width="2"/>`,
+    ),
+  })),
 
 
   {
@@ -395,6 +510,23 @@ export const elements = [
     optional: [{ node: "backrest", names: { en: "Backrest", de: "Rückenlehne" }, on: true }],
     build: wheeledStool,
     symbol: svg("Stool on castors", `<circle cx="50" cy="50" r="30"/>\n<path d="M50 50 L50 2 M50 50 L96 36 M50 50 L78 94 M50 50 L22 94 M50 50 L4 36"/>\n<path d="M30 12 H70" stroke-width="6"/>`),
+  },
+  {
+    key: "bar_stool",
+    category: "seating",
+    names: { en: "Bar stool", de: "Barhocker" },
+    spoken: { en: "Bar stool, seat at 75 centimetres, with or without a backrest", de: "Barhocker, Sitz auf 75 Zentimetern, mit oder ohne Rückenlehne" },
+    size: { width: 0.46, depth: 0.4, height: 1.05 },
+    placement: { rule: "free" },
+    scanCategories: ["chair"],
+    attribution: "Model: stoolBar from the Furniture Kit by Kenney (kenney.nl), CC0, with a backrest of our own",
+    optional: [{ node: "backrest", names: { en: "Backrest", de: "Rückenlehne" }, on: false }],
+    colours: [
+      { slot: "seat", names: { en: "Seat", de: "Sitz" }, options: [COVER_COLOURS[1], ...COVER_COLOURS.filter((_, i) => i !== 1)] },
+      { slot: "frame", names: { en: "Frame", de: "Gestell" }, options: FRAME_COLOURS },
+    ],
+    build: barStool,
+    symbol: svg("Bar stool", `<ellipse cx="50" cy="50" rx="46" ry="40"/>\n<ellipse cx="50" cy="50" rx="26" ry="22" stroke-width="2"/>`),
   },
   {
     key: "wood_stove",

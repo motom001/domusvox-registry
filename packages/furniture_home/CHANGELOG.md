@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.5.0
+
+- Corner sofa in L-shape with the corner on the left or on the right, cover and legs in colours of your choice (motom001/domusvox#171).
+- Bar stool with a backrest to switch on (motom001/domusvox#171, motom001/domusvox#237).
+
 ## 2.4.1
 
 - Needs DomusVox 0.4.0 or newer, the first release that can read packages.

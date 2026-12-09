@@ -2,6 +2,338 @@
   "schema": 1,
   "elements": [
     {
+      "key": "corner_sofa_left",
+      "category": "seating",
+      "names": {
+        "en": "Corner sofa, corner on the left",
+        "de": "Ecksofa, Ecke links"
+      },
+      "spoken": {
+        "en": "L-shaped corner sofa, 2.6 by 1.8 metres, the short side on the left as you face it",
+        "de": "Ecksofa in L-Form, 2,6 mal 1,8 Meter, die kurze Seite links, wenn man davor steht"
+      },
+      "size": {
+        "width": 2.6,
+        "depth": 1.8,
+        "height": 0.85
+      },
+      "resize": {
+        "width": [
+          2,
+          3.6
+        ],
+        "depth": [
+          1.4,
+          2.4
+        ]
+      },
+      "placement": {
+        "rule": "free"
+      },
+      "clearance": [
+        {
+          "side": "front",
+          "depth": 0.6
+        }
+      ],
+      "scanCategories": [
+        "sofa"
+      ],
+      "attribution": "Model: loungeSofaCorner from the Furniture Kit by Kenney (kenney.nl), CC0, stretched and mirrored",
+      "colours": [
+        {
+          "slot": "cover",
+          "names": {
+            "en": "Cover",
+            "de": "Bezug"
+          },
+          "options": [
+            {
+              "key": "light_grey",
+              "names": {
+                "en": "Light grey",
+                "de": "Hellgrau"
+              },
+              "value": "#b9b8b3"
+            },
+            {
+              "key": "anthracite",
+              "names": {
+                "en": "Anthracite",
+                "de": "Anthrazit"
+              },
+              "value": "#4a4c50"
+            },
+            {
+              "key": "beige",
+              "names": {
+                "en": "Beige",
+                "de": "Beige"
+              },
+              "value": "#d6c8b0"
+            },
+            {
+              "key": "sand",
+              "names": {
+                "en": "Sand",
+                "de": "Sand"
+              },
+              "value": "#c2ab88"
+            },
+            {
+              "key": "cognac",
+              "names": {
+                "en": "Cognac",
+                "de": "Cognac"
+              },
+              "value": "#9a5a32"
+            },
+            {
+              "key": "terracotta",
+              "names": {
+                "en": "Terracotta",
+                "de": "Terrakotta"
+              },
+              "value": "#c0674a"
+            },
+            {
+              "key": "sage",
+              "names": {
+                "en": "Sage green",
+                "de": "Salbeigrün"
+              },
+              "value": "#9fae98"
+            },
+            {
+              "key": "petrol",
+              "names": {
+                "en": "Petrol",
+                "de": "Petrol"
+              },
+              "value": "#2f5f66"
+            },
+            {
+              "key": "navy",
+              "names": {
+                "en": "Dark blue",
+                "de": "Dunkelblau"
+              },
+              "value": "#2b3a55"
+            }
+          ]
+        },
+        {
+          "slot": "legs",
+          "names": {
+            "en": "Legs",
+            "de": "Füße"
+          },
+          "options": [
+            {
+              "key": "oak",
+              "names": {
+                "en": "Oak",
+                "de": "Eiche"
+              },
+              "value": "#c8a57a"
+            },
+            {
+              "key": "walnut",
+              "names": {
+                "en": "Walnut",
+                "de": "Nussbaum"
+              },
+              "value": "#7a5640"
+            },
+            {
+              "key": "black",
+              "names": {
+                "en": "Black",
+                "de": "Schwarz"
+              },
+              "value": "#2a2a2a"
+            },
+            {
+              "key": "white",
+              "names": {
+                "en": "White",
+                "de": "Weiß"
+              },
+              "value": "#f2f1ed"
+            }
+          ]
+        }
+      ],
+      "model": "models/corner-sofa-left.glb",
+      "symbol": "symbols/corner-sofa-left.svg"
+    },
+    {
+      "key": "corner_sofa_right",
+      "category": "seating",
+      "names": {
+        "en": "Corner sofa, corner on the right",
+        "de": "Ecksofa, Ecke rechts"
+      },
+      "spoken": {
+        "en": "L-shaped corner sofa, 2.6 by 1.8 metres, the short side on the right as you face it",
+        "de": "Ecksofa in L-Form, 2,6 mal 1,8 Meter, die kurze Seite rechts, wenn man davor steht"
+      },
+      "size": {
+        "width": 2.6,
+        "depth": 1.8,
+        "height": 0.85
+      },
+      "resize": {
+        "width": [
+          2,
+          3.6
+        ],
+        "depth": [
+          1.4,
+          2.4
+        ]
+      },
+      "placement": {
+        "rule": "free"
+      },
+      "clearance": [
+        {
+          "side": "front",
+          "depth": 0.6
+        }
+      ],
+      "scanCategories": [
+        "sofa"
+      ],
+      "attribution": "Model: loungeSofaCorner from the Furniture Kit by Kenney (kenney.nl), CC0, stretched",
+      "colours": [
+        {
+          "slot": "cover",
+          "names": {
+            "en": "Cover",
+            "de": "Bezug"
+          },
+          "options": [
+            {
+              "key": "light_grey",
+              "names": {
+                "en": "Light grey",
+                "de": "Hellgrau"
+              },
+              "value": "#b9b8b3"
+            },
+            {
+              "key": "anthracite",
+              "names": {
+                "en": "Anthracite",
+                "de": "Anthrazit"
+              },
+              "value": "#4a4c50"
+            },
+            {
+              "key": "beige",
+              "names": {
+                "en": "Beige",
+                "de": "Beige"
+              },
+              "value": "#d6c8b0"
+            },
+            {
+              "key": "sand",
+              "names": {
+                "en": "Sand",
+                "de": "Sand"
+              },
+              "value": "#c2ab88"
+            },
+            {
+              "key": "cognac",
+              "names": {
+                "en": "Cognac",
+                "de": "Cognac"
+              },
+              "value": "#9a5a32"
+            },
+            {
+              "key": "terracotta",
+              "names": {
+                "en": "Terracotta",
+                "de": "Terrakotta"
+              },
+              "value": "#c0674a"
+            },
+            {
+              "key": "sage",
+              "names": {
+                "en": "Sage green",
+                "de": "Salbeigrün"
+              },
+              "value": "#9fae98"
+            },
+            {
+              "key": "petrol",
+              "names": {
+                "en": "Petrol",
+                "de": "Petrol"
+              },
+              "value": "#2f5f66"
+            },
+            {
+              "key": "navy",
+              "names": {
+                "en": "Dark blue",
+                "de": "Dunkelblau"
+              },
+              "value": "#2b3a55"
+            }
+          ]
+        },
+        {
+          "slot": "legs",
+          "names": {
+            "en": "Legs",
+            "de": "Füße"
+          },
+          "options": [
+            {
+              "key": "oak",
+              "names": {
+                "en": "Oak",
+                "de": "Eiche"
+              },
+              "value": "#c8a57a"
+            },
+            {
+              "key": "walnut",
+              "names": {
+                "en": "Walnut",
+                "de": "Nussbaum"
+              },
+              "value": "#7a5640"
+            },
+            {
+              "key": "black",
+              "names": {
+                "en": "Black",
+                "de": "Schwarz"
+              },
+              "value": "#2a2a2a"
+            },
+            {
+              "key": "white",
+              "names": {
+                "en": "White",
+                "de": "Weiß"
+              },
+              "value": "#f2f1ed"
+            }
+          ]
+        }
+      ],
+      "model": "models/corner-sofa-right.glb",
+      "symbol": "symbols/corner-sofa-right.svg"
+    },
+    {
       "key": "rocking_chair",
       "category": "seating",
       "names": {
@@ -77,6 +409,174 @@
       ],
       "model": "models/wheeled-stool.glb",
       "symbol": "symbols/wheeled-stool.svg"
+    },
+    {
+      "key": "bar_stool",
+      "category": "seating",
+      "names": {
+        "en": "Bar stool",
+        "de": "Barhocker"
+      },
+      "spoken": {
+        "en": "Bar stool, seat at 75 centimetres, with or without a backrest",
+        "de": "Barhocker, Sitz auf 75 Zentimetern, mit oder ohne Rückenlehne"
+      },
+      "size": {
+        "width": 0.46,
+        "depth": 0.4,
+        "height": 1.05
+      },
+      "placement": {
+        "rule": "free"
+      },
+      "scanCategories": [
+        "chair"
+      ],
+      "attribution": "Model: stoolBar from the Furniture Kit by Kenney (kenney.nl), CC0, with a backrest of our own",
+      "optional": [
+        {
+          "node": "backrest",
+          "names": {
+            "en": "Backrest",
+            "de": "Rückenlehne"
+          },
+          "on": false
+        }
+      ],
+      "colours": [
+        {
+          "slot": "seat",
+          "names": {
+            "en": "Seat",
+            "de": "Sitz"
+          },
+          "options": [
+            {
+              "key": "anthracite",
+              "names": {
+                "en": "Anthracite",
+                "de": "Anthrazit"
+              },
+              "value": "#4a4c50"
+            },
+            {
+              "key": "light_grey",
+              "names": {
+                "en": "Light grey",
+                "de": "Hellgrau"
+              },
+              "value": "#b9b8b3"
+            },
+            {
+              "key": "beige",
+              "names": {
+                "en": "Beige",
+                "de": "Beige"
+              },
+              "value": "#d6c8b0"
+            },
+            {
+              "key": "sand",
+              "names": {
+                "en": "Sand",
+                "de": "Sand"
+              },
+              "value": "#c2ab88"
+            },
+            {
+              "key": "cognac",
+              "names": {
+                "en": "Cognac",
+                "de": "Cognac"
+              },
+              "value": "#9a5a32"
+            },
+            {
+              "key": "terracotta",
+              "names": {
+                "en": "Terracotta",
+                "de": "Terrakotta"
+              },
+              "value": "#c0674a"
+            },
+            {
+              "key": "sage",
+              "names": {
+                "en": "Sage green",
+                "de": "Salbeigrün"
+              },
+              "value": "#9fae98"
+            },
+            {
+              "key": "petrol",
+              "names": {
+                "en": "Petrol",
+                "de": "Petrol"
+              },
+              "value": "#2f5f66"
+            },
+            {
+              "key": "navy",
+              "names": {
+                "en": "Dark blue",
+                "de": "Dunkelblau"
+              },
+              "value": "#2b3a55"
+            }
+          ]
+        },
+        {
+          "slot": "frame",
+          "names": {
+            "en": "Frame",
+            "de": "Gestell"
+          },
+          "options": [
+            {
+              "key": "oak",
+              "names": {
+                "en": "Oak",
+                "de": "Eiche"
+              },
+              "value": "#c8a57a"
+            },
+            {
+              "key": "walnut",
+              "names": {
+                "en": "Walnut",
+                "de": "Nussbaum"
+              },
+              "value": "#7a5640"
+            },
+            {
+              "key": "black",
+              "names": {
+                "en": "Black",
+                "de": "Schwarz"
+              },
+              "value": "#2a2a2a"
+            },
+            {
+              "key": "white",
+              "names": {
+                "en": "White",
+                "de": "Weiß"
+              },
+              "value": "#f2f1ed"
+            },
+            {
+              "key": "chrome",
+              "names": {
+                "en": "Chrome",
+                "de": "Chrom"
+              },
+              "value": "#c4c9cc"
+            }
+          ]
+        }
+      ],
+      "model": "models/bar-stool.glb",
+      "symbol": "symbols/bar-stool.svg"
     },
     {
       "key": "wood_stove",

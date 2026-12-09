@@ -1,7 +1,10 @@
 {
   "elements": [
+    "corner_sofa_left",
+    "corner_sofa_right",
     "rocking_chair",
     "wheeled_stool",
+    "bar_stool",
     "wood_stove",
     "wardrobe",
     "wardrobe_sliding",

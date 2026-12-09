@@ -1,10 +1,12 @@
 # Furniture for the home
 
-Pieces that a plain home plan misses (openPlan3D already has a sofa, a corner sofa, a bar stool, a desk and an office chair, so they are not repeated here), each with a plan symbol, a light 3D model for the hallway tablet, names in English and German and a spoken description.
+Pieces that a plain home plan misses (openPlan3D already has a sofa, a desk and an office chair, so they are not repeated here), each with a plan symbol, a light 3D model for the hallway tablet, names in English and German and a spoken description.
 
 | Element | Size (width × depth × height) | Model |
 | --- | --- | --- |
+| Corner sofa, corner on the left / right | 2.6 × 1.8 × 0.85 m | Kenney |
 | Rocking chair | 0.65 × 0.95 × 1.05 m | own |
+| Bar stool, backrest optional | 0.46 × 0.4 × 1.05 m (seat at 0.75 m) | Kenney, backrest own |
 | Stool on castors, backrest optional | 0.55 × 0.55 × 0.9 m | own |
 | Wood stove, free-standing with stone sides, log compartment and a flue pipe rising into the wall | 0.55 × 0.6 × 2.2 m | own |
 | Modular wardrobe: closed, mirror, mirror at the top, glass, glass at the top | 1.0 × 0.58 × 2.36 m | own |
@@ -17,11 +19,16 @@ Pieces that a plain home plan misses (openPlan3D already has a sofa, a corner so
 
 Cabinets, wardrobes, the sideboard, the pedestal and the filing cabinet have two colour slots, **body** and **fronts**, each with nine colours (white, light grey, dark grey, black-brown, oak, white-stained oak, walnut, beige, sage green). Fronts are `variants` with a model each.
 
+The corner sofas have the slots **cover** (nine fabric colours) and **legs**; the bar stool **seat** and **frame**. The bar stool's backrest is an optional part, switched off when placed.
+
+openPlan3D has one corner sofa (the corner on the right) and a bar stool with and without a backrest as two entries; here the corner sofa comes in both directions and the bar stool is one element with a backrest to switch on.
+
 The wardrobes follow the usual grid of modular wardrobe systems (50 and 100 cm wide, 58 cm deep, 201 or 236 cm high) and can be resized; they are generic and copy no brand.
 
 ## Sources
 
 - **Models** are built from boxes and cylinders by `tools/models/furniture_home.mjs` in this repository and are released under CC0.
+- **Kenney models** come from the [Furniture Kit by Kenney](https://kenney.nl/assets/furniture-kit) (CC0): `loungeSofaCorner` (stretched between its ends, and mirrored for the corner on the left) and `stoolBar` (scaled to a seat at 75 cm, with a backrest of our own). The kit files lie unchanged in `tools/models/kenney/`; each element names its model in `attribution`.
 
 Rebuild with `node tools/models/build.mjs furniture_home`.
 
