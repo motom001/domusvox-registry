@@ -1,0 +1,39 @@
+{
+  "id": "furniture_home",
+  "publisher": "domusvox",
+  "kind": "furniture",
+  "version": "2.5.0",
+  "name": {
+    "en": "Furniture for the home",
+    "de": "Möbel fürs Zuhause"
+  },
+  "description": {
+    "en": "Corner sofas with the corner on the left or right, rocking chair, bar stool and stool on castors with an optional backrest, wood stove, modular wardrobes and cabinets with closed, mirror or glass fronts in colours of your choice, a bathroom mirror cabinet, and office furniture.",
+    "de": "Ecksofas mit der Ecke links oder rechts, Schaukelstuhl, Barhocker und Rollhocker mit abnehmbarer Rückenlehne, Kaminofen, Systemschränke und Hängeschränke mit geschlossenen, Spiegel- oder Glasfronten in wählbaren Farben, Spiegelschrank fürs Bad und Büromöbel."
+  },
+  "licence": "CC0-1.0",
+  "authors": [
+    {
+      "name": "DomusVox contributors",
+      "url": "https://github.com/motom001/domusvox"
+    }
+  ],
+  "domusvox": ">=0.4.0",
+  "dependencies": {
+    "basis": ">=1.0.0"
+  },
+  "extends": null,
+  "replaces": {},
+  "network": [],
+  "regions": [
+    "*"
+  ],
+  "elements": 13,
+  "size": {
+    "download": 76820,
+    "unpacked": 420927
+  },
+  "sha256": "3690f0f8cf6f5e46bc2c54e58f068e93faf126c6c46e9178cf460727c91bdaba",
+  "url": "https://registry.domusvox.de/packages/furniture_home/furniture_home-2.5.0.zip",
+  "published": "2026-12-09T16:06:55Z"
+}
