@@ -117,6 +117,15 @@ export class Model {
   }
 
   /**
+   * Triangles taken from another model (e.g. a Kenney kit piece, see kenney.mjs):
+   * `tris` is a list of [a, b, c] corners, counter-clockwise seen from outside.
+   */
+  addTriangles(mat, tris) {
+    this.#faces(mat, tris, (p) => p);
+    return this;
+  }
+
+  /**
    * A box. `x, y, z` is the centre of its bottom face; `w, h, d` the size along X, Y, Z.
    * Optional rotation about X (`rx`) or Y (`ry`) in radians, around that bottom centre.
    */
