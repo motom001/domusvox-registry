@@ -1,0 +1,267 @@
+{
+  "schema": 1,
+  "elements": [
+    {
+      "key": "sign",
+      "category": "decor",
+      "names": {
+        "en": "Sign",
+        "de": "Schild"
+      },
+      "spoken": {
+        "en": "Sign on the wall, 2 metres above the floor; choose its symbol: emergency exit, escape route, fire extinguisher, video surveillance and others",
+        "de": "Schild an der Wand, 2 Meter über dem Boden; das Zeichen wählst du aus: Notausgang, Rettungsweg, Feuerlöscher, Videoüberwachung und weitere"
+      },
+      "size": {
+        "width": 0.2,
+        "depth": 0.01,
+        "height": 0.2,
+        "elevation": 2
+      },
+      "resize": {
+        "width": [
+          0.1,
+          0.6
+        ],
+        "height": [
+          0.1,
+          0.6
+        ]
+      },
+      "placement": {
+        "rule": "at-wall"
+      },
+      "variants": [
+        {
+          "key": "emergency_exit",
+          "names": {
+            "en": "Emergency exit",
+            "de": "Notausgang"
+          },
+          "model": "models/sign-emergency-exit.glb"
+        },
+        {
+          "key": "escape_left",
+          "names": {
+            "en": "Escape route to the left",
+            "de": "Rettungsweg nach links"
+          },
+          "model": "models/sign-escape-left.glb"
+        },
+        {
+          "key": "escape_right",
+          "names": {
+            "en": "Escape route to the right",
+            "de": "Rettungsweg nach rechts"
+          },
+          "model": "models/sign-escape-right.glb"
+        },
+        {
+          "key": "first_aid",
+          "names": {
+            "en": "First aid",
+            "de": "Erste Hilfe"
+          },
+          "model": "models/sign-first-aid.glb"
+        },
+        {
+          "key": "fire_extinguisher",
+          "names": {
+            "en": "Fire extinguisher",
+            "de": "Feuerlöscher"
+          },
+          "model": "models/sign-fire-extinguisher.glb"
+        },
+        {
+          "key": "fire_alarm",
+          "names": {
+            "en": "Fire alarm call point",
+            "de": "Brandmelder (Handmelder)"
+          },
+          "model": "models/sign-fire-alarm.glb"
+        },
+        {
+          "key": "video_surveillance",
+          "names": {
+            "en": "Video surveillance",
+            "de": "Videoüberwachung"
+          },
+          "model": "models/sign-video-surveillance.glb"
+        },
+        {
+          "key": "fire_alarm_panel",
+          "names": {
+            "en": "Fire alarm panel (BMZ)",
+            "de": "Brandmeldezentrale (BMZ)"
+          },
+          "model": "models/sign-fire-alarm-panel.glb"
+        },
+        {
+          "key": "key_box",
+          "names": {
+            "en": "Key box for the fire brigade",
+            "de": "Feuerwehr-Schlüsseldepot"
+          },
+          "model": "models/sign-key-box.glb"
+        },
+        {
+          "key": "gas_shutoff",
+          "names": {
+            "en": "Main gas shut-off",
+            "de": "Gas-Hauptabsperrung"
+          },
+          "model": "models/sign-gas-shutoff.glb"
+        },
+        {
+          "key": "electric_voltage",
+          "names": {
+            "en": "Danger: electric voltage",
+            "de": "Warnung vor elektrischer Spannung"
+          },
+          "model": "models/sign-electric-voltage.glb"
+        },
+        {
+          "key": "no_smoking",
+          "names": {
+            "en": "No smoking",
+            "de": "Rauchen verboten"
+          },
+          "model": "models/sign-no-smoking.glb"
+        }
+      ],
+      "model": "models/sign-emergency-exit.glb",
+      "symbol": "symbols/sign.svg"
+    },
+    {
+      "key": "escape_plan",
+      "category": "decor",
+      "names": {
+        "en": "Escape plan",
+        "de": "Flucht- und Rettungsplan"
+      },
+      "spoken": {
+        "en": "Escape and rescue plan in a frame on the wall, A3 landscape, 1.5 metres above the floor",
+        "de": "Flucht- und Rettungsplan im Rahmen an der Wand, A3 quer, 1,5 Meter über dem Boden"
+      },
+      "size": {
+        "width": 0.42,
+        "depth": 0.015,
+        "height": 0.3,
+        "elevation": 1.5
+      },
+      "resize": {
+        "width": [
+          0.3,
+          0.84
+        ],
+        "height": [
+          0.21,
+          0.6
+        ]
+      },
+      "placement": {
+        "rule": "at-wall"
+      },
+      "model": "models/escape-plan.glb",
+      "symbol": "symbols/escape-plan.svg"
+    },
+    {
+      "key": "fire_extinguisher",
+      "category": "other",
+      "names": {
+        "en": "Fire extinguisher",
+        "de": "Feuerlöscher"
+      },
+      "spoken": {
+        "en": "Fire extinguisher on a wall bracket, 6 litres of foam, handle about 1 metre above the floor",
+        "de": "Feuerlöscher an der Wandhalterung, 6 Liter Schaum, Griff etwa 1 Meter über dem Boden"
+      },
+      "size": {
+        "width": 0.18,
+        "depth": 0.18,
+        "height": 0.58,
+        "elevation": 0.45
+      },
+      "resize": {
+        "height": [
+          0.35,
+          0.8
+        ]
+      },
+      "placement": {
+        "rule": "at-wall"
+      },
+      "modelFit": "uniform",
+      "model": "models/fire-extinguisher.glb",
+      "symbol": "symbols/fire-extinguisher.svg"
+    },
+    {
+      "key": "fire_blanket",
+      "category": "other",
+      "names": {
+        "en": "Fire blanket",
+        "de": "Löschdecke"
+      },
+      "spoken": {
+        "en": "Fire blanket in its pouch on the wall near the stove, 1.4 metres above the floor",
+        "de": "Löschdecke im Beutel an der Wand nahe dem Herd, 1,4 Meter über dem Boden"
+      },
+      "size": {
+        "width": 0.25,
+        "depth": 0.06,
+        "height": 0.3,
+        "elevation": 1.4
+      },
+      "placement": {
+        "rule": "at-wall"
+      },
+      "model": "models/fire-blanket.glb",
+      "symbol": "symbols/fire-blanket.svg"
+    },
+    {
+      "key": "first_aid_kit",
+      "category": "other",
+      "names": {
+        "en": "First aid kit",
+        "de": "Verbandkasten"
+      },
+      "spoken": {
+        "en": "First aid kit on the wall, 1.4 metres above the floor",
+        "de": "Verbandkasten an der Wand, 1,4 Meter über dem Boden"
+      },
+      "size": {
+        "width": 0.4,
+        "depth": 0.14,
+        "height": 0.3,
+        "elevation": 1.4
+      },
+      "placement": {
+        "rule": "at-wall"
+      },
+      "model": "models/first-aid-kit.glb",
+      "symbol": "symbols/first-aid-kit.svg"
+    },
+    {
+      "key": "heat_alarm",
+      "category": "electrical",
+      "names": {
+        "en": "Heat alarm",
+        "de": "Wärmemelder"
+      },
+      "spoken": {
+        "en": "Heat alarm on the ceiling, for the kitchen, where a smoke alarm would sound from cooking",
+        "de": "Wärmemelder an der Decke, für die Küche, wo ein Rauchmelder beim Kochen auslösen würde"
+      },
+      "size": {
+        "width": 0.1,
+        "depth": 0.1,
+        "height": 0.045
+      },
+      "placement": {
+        "rule": "ceiling"
+      },
+      "model": "models/heat-alarm.glb",
+      "symbol": "symbols/heat-alarm.svg"
+    }
+  ]
+}

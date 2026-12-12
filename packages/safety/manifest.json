@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "id": "safety",
+  "publisher": "domusvox",
+  "kind": "elements",
+  "version": "1.0.0",
+  "name": {
+    "en": "Safety",
+    "de": "Sicherheit"
+  },
+  "description": {
+    "en": "One wall sign with a choice of symbols (emergency exit, escape route, first aid, fire extinguisher, video surveillance, fire alarm panel and more), an escape plan, fire extinguisher, fire blanket, first aid kit and heat alarm.",
+    "de": "Ein Wandschild mit wählbarem Zeichen (Notausgang, Rettungsweg, Erste Hilfe, Feuerlöscher, Videoüberwachung, Brandmeldezentrale und mehr), Flucht- und Rettungsplan, Feuerlöscher, Löschdecke, Verbandkasten und Wärmemelder."
+  },
+  "licence": "CC0-1.0",
+  "authors": [
+    {
+      "name": "DomusVox contributors",
+      "url": "https://github.com/motom001/domusvox"
+    }
+  ],
+  "source": "https://github.com/motom001/domusvox-registry/tree/main/tools/models",
+  "domusvox": ">=0.4.0",
+  "dependencies": {
+    "basis": ">=1.0.0"
+  },
+  "extends": null,
+  "content": {
+    "elements": "elements.json"
+  },
+  "network": [],
+  "regions": [
+    "*"
+  ]
+}
