@@ -3,14 +3,14 @@
   "id": "garden",
   "publisher": "domusvox",
   "kind": "elements",
-  "version": "1.6.1",
+  "version": "1.7.0",
   "name": {
     "en": "Garden",
     "de": "Garten"
   },
   "description": {
-    "en": "Carport, mailbox column with doorbell and intercom, lamp post with lanterns, stone fountain with tap, wheelie bins and a screened bin store, potting table, patio heater, well pump and a watering controller at the garden tap.",
-    "de": "Carport, Briefkastensäule mit Klingel und Sprechanlage, Gartenlaterne, Steinbrunnen mit Wasserhahn, Mülltonnen und Müllplatz mit Sichtschutz, Pflanztisch, Heizpilz, Brunnenpumpe und Bewässerungssteuerung am Gartenwasserhahn."
+    "en": "Carport, mailbox column, lamp post, stone fountain with tap, wheelie bins and bin store, potting table, patio heater, well pump, watering controller, wallbox, hose reel, garden socket, counter-current unit for the pool, canopy over the door and entrance steps.",
+    "de": "Carport, Briefkastensäule, Gartenlaterne, Steinbrunnen mit Wasserhahn, Mülltonnen und Müllplatz, Pflanztisch, Heizpilz, Brunnenpumpe, Bewässerungssteuerung, Wallbox, Schlauchtrommel, Gartensteckdose, Gegenstromanlage für den Pool, Vordach und Eingangsstufen."
   },
   "licence": "CC0-1.0",
   "authors": [
@@ -31,32 +31,5 @@
   "network": [],
   "regions": [
     "*"
-  ],
-  "topics": [
-    {
-      "id": "garden",
-      "name": {
-        "en": "Garden",
-        "de": "Garten"
-      },
-      "about": {
-        "en": "Plants, beds, watering, rain",
-        "de": "Pflanzen, Beete, Bewässerung, Regen"
-      },
-      "trades": [
-        "water"
-      ],
-      "lineKinds": [
-        "water"
-      ],
-      "catalogCategories": [
-        "garden",
-        "trees",
-        "plants",
-        "garden-features",
-        "paths-lawns",
-        "structures"
-      ]
-    }
   ]
 }

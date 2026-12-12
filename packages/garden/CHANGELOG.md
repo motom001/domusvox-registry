@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.7.0
+
+- Wallbox on the wall with its charging cable and a status light.
+- Hose reel for the wall, about 1 metre high.
+- Garden socket on a ground spike, two sockets under lids.
+- Counter-current unit for the pool wall, with two nozzles and a grab bar.
+- Glass canopy over the door on two steel brackets.
+- Entrance steps in stone, with 2, 3 or 4 steps.
+
 ## 1.6.1
 
 - Needs DomusVox 0.4.0 or newer, the first release that can read packages.

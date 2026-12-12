@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3">
+  <title>Wallbox</title>
+  <line x1="0" y1="2" x2="100" y2="2"/>
+  <rect x="25" y="2" width="50" height="40"/>
+  <path d="M55 10 L45 22 H55 L45 34" stroke-width="4"/>
+</svg>
