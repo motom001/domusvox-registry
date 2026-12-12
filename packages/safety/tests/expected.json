@@ -5,6 +5,8 @@
     "fire_extinguisher",
     "fire_blanket",
     "first_aid_kit",
+    "defibrillator",
+    "manual_call_point",
     "heat_alarm"
   ]
 }

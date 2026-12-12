@@ -3,14 +3,14 @@
   "id": "safety",
   "publisher": "domusvox",
   "kind": "elements",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "name": {
     "en": "Safety",
     "de": "Sicherheit"
   },
   "description": {
-    "en": "One wall sign with a choice of symbols (emergency exit, escape route, first aid, fire extinguisher, video surveillance, fire alarm panel and more), an escape plan, fire extinguisher, fire blanket, first aid kit and heat alarm.",
-    "de": "Ein Wandschild mit wählbarem Zeichen (Notausgang, Rettungsweg, Erste Hilfe, Feuerlöscher, Videoüberwachung, Brandmeldezentrale und mehr), Flucht- und Rettungsplan, Feuerlöscher, Löschdecke, Verbandkasten und Wärmemelder."
+    "en": "One wall sign with a choice of symbols (emergency exit, escape route, first aid, fire extinguisher, video surveillance, fire alarm panel and more), an escape plan, fire extinguisher, fire blanket, first aid kit, defibrillator, heat alarm and call point.",
+    "de": "Ein Wandschild mit wählbarem Zeichen (Notausgang, Rettungsweg, Erste Hilfe, Feuerlöscher, Videoüberwachung, Brandmeldezentrale und mehr), Flucht- und Rettungsplan, Feuerlöscher, Löschdecke, Verbandkasten, Defibrillator, Wärmemelder und Druckknopfmelder."
   },
   "licence": "CC0-1.0",
   "authors": [

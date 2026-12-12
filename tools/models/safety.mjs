@@ -1,5 +1,6 @@
 // The safety package: one wall sign with the usual symbols as variants, fire
-// extinguisher, fire blanket, first aid kit, heat alarm and an escape plan.
+// extinguisher, fire blanket, first aid kit, defibrillator, heat alarm, manual
+// call point and an escape plan.
 // All models and pictograms are drawn here (CC0): simple shapes in the
 // colours people know (green escape, red fire, yellow warning, blue
 // mandatory), not copies of the ISO 7010 artwork.
@@ -9,11 +10,11 @@ import { Model } from "./glb.mjs";
 export const manifest = {
   ...packageManifest({
     id: "safety",
-    version: "1.0.0",
+    version: "1.1.0",
     name: { en: "Safety", de: "Sicherheit" },
     description: {
-      en: "One wall sign with a choice of symbols (emergency exit, escape route, first aid, fire extinguisher, video surveillance, fire alarm panel and more), an escape plan, fire extinguisher, fire blanket, first aid kit and heat alarm.",
-      de: "Ein Wandschild mit wählbarem Zeichen (Notausgang, Rettungsweg, Erste Hilfe, Feuerlöscher, Videoüberwachung, Brandmeldezentrale und mehr), Flucht- und Rettungsplan, Feuerlöscher, Löschdecke, Verbandkasten und Wärmemelder.",
+      en: "One wall sign with a choice of symbols (emergency exit, escape route, first aid, fire extinguisher, video surveillance, fire alarm panel and more), an escape plan, fire extinguisher, fire blanket, first aid kit, defibrillator, heat alarm and call point.",
+      de: "Ein Wandschild mit wählbarem Zeichen (Notausgang, Rettungsweg, Erste Hilfe, Feuerlöscher, Videoüberwachung, Brandmeldezentrale und mehr), Flucht- und Rettungsplan, Feuerlöscher, Löschdecke, Verbandkasten, Defibrillator, Wärmemelder und Druckknopfmelder.",
     },
   }),
 };
@@ -247,6 +248,43 @@ function heatAlarm({ w, h }) {
   return m;
 }
 
+/** A defibrillator (AED) in its green wall cabinet, a white heart with a flash on the door. */
+function defibrillator({ w, h, d }) {
+  const m = model();
+  m.box("safeGreen", { y: 0, w, h, d });
+  const z = d / 2;
+  m.box("sign", { y: h * 0.2, z, w: w * 0.7, h: h * 0.6, d: 0.002 });
+  // the heart: two round lobes and a square turned on its corner, then the flash; layers 1.5 mm apart
+  const lobe = w * 0.1;
+  for (const x of [-0.075, 0.075]) {
+    m.cylinder("fireRed", { x: x * w, y: h * 0.52, z: z + 0.0015, r: lobe, h: 0.001, segments: 20, axis: "z" });
+  }
+  const side = w * 0.2;
+  const turn = Math.PI / 4;
+  const cy = h * 0.44; // centre of the turned square
+  m.box("fireRed", {
+    x: (Math.sin(turn) * side) / 2,
+    y: cy - (Math.cos(turn) * side) / 2,
+    z: z + 0.003,
+    w: side,
+    h: side,
+    d: 0.001,
+    rz: turn,
+  });
+  m.box("sign", { x: w * 0.01, y: h * 0.36, z: z + 0.0045, w: w * 0.035, h: h * 0.2, d: 0.001, rz: 0.35 });
+  m.box("ink", { y: h * 0.92, z, w: w * 0.3, h: h * 0.03, d: 0.006 });
+  return m;
+}
+
+/** A manual call point: a red box with a white window to press in. */
+function callPoint({ w, h, d }) {
+  const m = model();
+  m.box("fireRed", { y: 0, w, h, d });
+  m.box("sign", { y: h * 0.2, z: d / 2, w: w * 0.6, h: h * 0.6, d: 0.002 });
+  m.cylinder("ink", { y: h * 0.5, z: d / 2 + 0.0015, r: w * 0.08, h: 0.001, segments: 12, axis: "z" });
+  return m;
+}
+
 /** An escape plan in a frame: white sheet, green escape routes, a grid of rooms. */
 function escapePlan({ w, h, d }) {
   const m = model();
@@ -332,6 +370,32 @@ export const elements = [
     placement: atWall(),
     build: firstAidKit,
     symbol: wallSymbol("First aid kit", `<rect x="4" y="2" width="92" height="80"/>\n<path d="M50 20 V64 M28 42 H72" stroke-width="10"/>`),
+  },
+  {
+    key: "defibrillator",
+    category: "other",
+    names: { en: "Defibrillator (AED)", de: "Defibrillator (AED)" },
+    spoken: {
+      en: "Automated external defibrillator in a green wall cabinet, 1.2 metres above the floor",
+      de: "Automatisierter externer Defibrillator im grünen Wandkasten, 1,2 Meter über dem Boden",
+    },
+    size: { width: 0.42, depth: 0.2, height: 0.42, elevation: 1.2 },
+    placement: atWall(),
+    build: defibrillator,
+    symbol: wallSymbol("Defibrillator", `<rect x="4" y="2" width="92" height="80"/>\n<path d="M50 70 L22 42 A14 14 0 0 1 50 26 A14 14 0 0 1 78 42 Z"/>\n<path d="M54 30 L44 50 H56 L46 66" stroke-width="5"/>`),
+  },
+  {
+    key: "manual_call_point",
+    category: "electrical",
+    names: { en: "Manual call point", de: "Druckknopfmelder" },
+    spoken: {
+      en: "Red fire alarm call point on the wall, press the window to raise the alarm, 1.4 metres above the floor",
+      de: "Roter Druckknopfmelder an der Wand, Scheibe eindrücken löst Feueralarm aus, 1,4 Meter über dem Boden",
+    },
+    size: { width: 0.09, depth: 0.05, height: 0.09, elevation: 1.4 },
+    placement: atWall(),
+    build: callPoint,
+    symbol: wallSymbol("Manual call point", `<rect x="10" y="2" width="80" height="80"/>\n<rect x="28" y="20" width="44" height="44"/>\n<circle cx="50" cy="42" r="8" fill="currentColor"/>`),
   },
   {
     key: "heat_alarm",
