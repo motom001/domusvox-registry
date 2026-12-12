@@ -17,6 +17,7 @@
     "previews": "node tools/previews.mjs"
   },
   "devDependencies": {
+    "@basis-app/ui": "^0.4.0",
     "ajv": "^8.20.0",
     "ajv-formats": "^3.0.1",
     "fflate": "^0.8.3",

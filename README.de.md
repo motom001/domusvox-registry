@@ -4,7 +4,7 @@ Der Paketkatalog von [DomusVox](https://github.com/motom001/domusvox): Möbel, B
 
 [English](README.md)
 
-- **Katalog:** <https://registry.domusvox.de/catalog.json>, eine Seite für Menschen unter <https://registry.domusvox.de/>
+- **Katalog:** <https://registry.domusvox.de/catalog.json> für DomusVox. Für Menschen: <https://registry.domusvox.de/de/> (Englisch unter `/`) mit einer Suche über alle Elemente und einer Seite pro Paket, im Aussehen von [www.domusvox.de](https://www.domusvox.de/de/). Die Seiten baut [`tools/site/`](tools/site/) mit dem gemeinsamen Aussehen aus `@basis-app/ui`; die Suche läuft im Browser über `search.json`.
 - **Modellgalerie:** <https://registry.domusvox.de/gallery/>, jedes Modell mit Vorschau, einzeln oder alle als ZIP zum Herunterladen. Die Modelle stehen unter CC0: Jeder darf sie für alles nutzen, auch ohne DomusVox. Nach Änderungen an Modellen `npm run previews` ausführen (braucht Playwright mit Chromium) und die Bilder in `gallery/previews` mit committen.
 - **Schemas:** [`schema/manifest.schema.json`](schema/manifest.schema.json), [`schema/elements.schema.json`](schema/elements.schema.json), veröffentlicht als `schema/manifest-1.json` und `schema/elements-1.json`
 - **Regeln:** [RULES.de.md](RULES.de.md): was ein Paket enthalten darf, welche Lizenzen angenommen werden, das Größenbudget für Tablets
