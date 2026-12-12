@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3">
+  <title>Sign</title>
+  <line x1="0" y1="2" x2="100" y2="2"/>
+  <rect x="10" y="2" width="80" height="14"/>
+  <path d="M30 16 L50 40 L70 16"/>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3">
+  <title>Fire blanket</title>
+  <line x1="0" y1="2" x2="100" y2="2"/>
+  <rect x="6" y="2" width="88" height="40"/>
+  <path d="M30 42 V70 M70 42 V70"/>
+</svg>

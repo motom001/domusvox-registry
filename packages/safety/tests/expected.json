@@ -1,0 +1,10 @@
+{
+  "elements": [
+    "sign",
+    "escape_plan",
+    "fire_extinguisher",
+    "fire_blanket",
+    "first_aid_kit",
+    "heat_alarm"
+  ]
+}
