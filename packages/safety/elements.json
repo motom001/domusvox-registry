@@ -242,6 +242,52 @@
       "symbol": "symbols/first-aid-kit.svg"
     },
     {
+      "key": "defibrillator",
+      "category": "other",
+      "names": {
+        "en": "Defibrillator (AED)",
+        "de": "Defibrillator (AED)"
+      },
+      "spoken": {
+        "en": "Automated external defibrillator in a green wall cabinet, 1.2 metres above the floor",
+        "de": "Automatisierter externer Defibrillator im grünen Wandkasten, 1,2 Meter über dem Boden"
+      },
+      "size": {
+        "width": 0.42,
+        "depth": 0.2,
+        "height": 0.42,
+        "elevation": 1.2
+      },
+      "placement": {
+        "rule": "at-wall"
+      },
+      "model": "models/defibrillator.glb",
+      "symbol": "symbols/defibrillator.svg"
+    },
+    {
+      "key": "manual_call_point",
+      "category": "electrical",
+      "names": {
+        "en": "Manual call point",
+        "de": "Druckknopfmelder"
+      },
+      "spoken": {
+        "en": "Red fire alarm call point on the wall, press the window to raise the alarm, 1.4 metres above the floor",
+        "de": "Roter Druckknopfmelder an der Wand, Scheibe eindrücken löst Feueralarm aus, 1,4 Meter über dem Boden"
+      },
+      "size": {
+        "width": 0.09,
+        "depth": 0.05,
+        "height": 0.09,
+        "elevation": 1.4
+      },
+      "placement": {
+        "rule": "at-wall"
+      },
+      "model": "models/manual-call-point.glb",
+      "symbol": "symbols/manual-call-point.svg"
+    },
+    {
       "key": "heat_alarm",
       "category": "electrical",
       "names": {
