@@ -100,3 +100,11 @@ test("pages carry no personal data", () => {
   assert.doesNotMatch(text, /[\w.+-]+@[\w-]+\.[\w.]+/);
   assert.doesNotMatch(text, /gh[pousr]_[A-Za-z0-9]{20,}/);
 });
+
+test("every page links to the Impressum and the privacy notice of www.domusvox.de", () => {
+  for (const path of ["index.html", "de/index.html", "packages/garden/index.html", "de/packages/garden/index.html"]) {
+    const html = readFileSync(join(site, path), "utf8");
+    assert.match(html, /href="https:\/\/www\.domusvox\.de\/impressum\/"/, path);
+    assert.match(html, /href="https:\/\/www\.domusvox\.de\/datenschutz\/"/, path);
+  }
+});
