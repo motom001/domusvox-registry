@@ -924,53 +924,6 @@
       "symbol": "symbols/potting-table.svg"
     },
     {
-      "key": "wallbox",
-      "category": "appliance",
-      "names": {
-        "en": "Wallbox",
-        "de": "Wallbox"
-      },
-      "spoken": {
-        "en": "Wallbox for charging an electric car, 11 kilowatts, on the wall with its charging cable",
-        "de": "Wallbox zum Laden eines Elektroautos, 11 Kilowatt, an der Wand mit ihrem Ladekabel"
-      },
-      "size": {
-        "width": 0.25,
-        "depth": 0.14,
-        "height": 0.4,
-        "elevation": 1
-      },
-      "resize": {
-        "width": [
-          0.2,
-          0.4
-        ],
-        "depth": [
-          0.1,
-          0.25
-        ],
-        "height": [
-          0.3,
-          0.6
-        ]
-      },
-      "placement": {
-        "rule": "at-wall"
-      },
-      "signals": [
-        {
-          "node": "light",
-          "signal": "charging",
-          "names": {
-            "en": "Charging",
-            "de": "Lädt"
-          }
-        }
-      ],
-      "model": "models/wallbox.glb",
-      "symbol": "symbols/wallbox.svg"
-    },
-    {
       "key": "hose_reel",
       "category": "other",
       "names": {

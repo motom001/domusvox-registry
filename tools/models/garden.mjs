@@ -310,17 +310,6 @@ function pottingTable({ w, h, d }) {
 }
 
 
-/** A wallbox: a flat housing on the wall, a status ring and the charging cable coiled on its holster. */
-function wallbox({ w, h, d }) {
-  const m = new Model();
-  m.box("white", { y: 0, z: -d / 2 + d * 0.35, w, h, d: d * 0.7 }); // housing
-  m.box("dark", { y: h * 0.45, z: -d / 2 + d * 0.7 + 0.001, w: w * 0.8, h: h * 0.45, d: 0.004 }); // front glass
-  m.part("light", [0, h * 0.68, -d / 2 + d * 0.7 + 0.006], () => m.box("lamp", { y: h * 0.66, z: -d / 2 + d * 0.7 + 0.006, w: w * 0.4, h: 0.012, d: 0.003 })); // status bar
-  m.box("dark", { y: h * 0.12, z: -d / 2 + d * 0.78, w: w * 0.35, h: h * 0.18, d: d * 0.14 }); // holster
-  m.cylinder("dark", { y: h * 0.05, z: -d / 2 + d * 0.86, r: w * 0.28, h: 0.025, axis: "z", segments: 20 }); // coiled cable
-  return m;
-}
-
 /** A hose reel for the wall: bracket, drum with a crank and the green hose wound on it. */
 function hoseReel({ w, h, d }) {
   const m = new Model();
@@ -387,8 +376,8 @@ export const manifest = packageManifest({
   version: "1.7.0",
   name: { en: "Garden", de: "Garten" },
   description: {
-    en: "Carport, mailbox column, lamp post, stone fountain with tap, wheelie bins and bin store, potting table, patio heater, well pump, watering controller, wallbox, hose reel, garden socket, counter-current unit for the pool, canopy over the door and entrance steps.",
-    de: "Carport, Briefkastensäule, Gartenlaterne, Steinbrunnen mit Wasserhahn, Mülltonnen und Müllplatz, Pflanztisch, Heizpilz, Brunnenpumpe, Bewässerungssteuerung, Wallbox, Schlauchtrommel, Gartensteckdose, Gegenstromanlage für den Pool, Vordach und Eingangsstufen.",
+    en: "Carport, mailbox column, lamp post, stone fountain with tap, wheelie bins and bin store, potting table, patio heater, well pump, watering controller, hose reel, garden socket, counter-current unit for the pool, canopy over the door and entrance steps.",
+    de: "Carport, Briefkastensäule, Gartenlaterne, Steinbrunnen mit Wasserhahn, Mülltonnen und Müllplatz, Pflanztisch, Heizpilz, Brunnenpumpe, Bewässerungssteuerung, Schlauchtrommel, Gartensteckdose, Gegenstromanlage für den Pool, Vordach und Eingangsstufen.",
   },
 });
 
@@ -560,18 +549,6 @@ export const elements = [
     symbol: svg("Potting table", `${rect(2, 2, 96, 96)}\n<path d="M2 8 H98" stroke-width="6"/>\n<path d="M10 30 H90 M10 50 H90 M10 70 H90" stroke-width="1"/>`),
   },
 
-  {
-    key: "wallbox",
-    category: "appliance",
-    names: { en: "Wallbox", de: "Wallbox" },
-    spoken: { en: "Wallbox for charging an electric car, 11 kilowatts, on the wall with its charging cable", de: "Wallbox zum Laden eines Elektroautos, 11 Kilowatt, an der Wand mit ihrem Ladekabel" },
-    size: { width: 0.25, depth: 0.14, height: 0.4, elevation: 1.0 },
-    resize: { width: [0.2, 0.4], depth: [0.1, 0.25], height: [0.3, 0.6] },
-    placement: atWall(),
-    signals: [{ node: "light", signal: "charging", names: { en: "Charging", de: "Lädt" } }],
-    build: wallbox,
-    symbol: svg("Wallbox", `<line x1="0" y1="2" x2="100" y2="2"/>\n${rect(25, 2, 50, 40)}\n<path d="M55 10 L45 22 H55 L45 34" stroke-width="4"/>`),
-  },
   {
     key: "hose_reel",
     category: "other",

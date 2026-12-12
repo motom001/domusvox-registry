@@ -1,6 +1,6 @@
 # Garden
 
-A carport to drag out like any object, a mailbox column, lamp post, stone fountain, wheelie bins and a bin store, a potting table, a patio heater, a well pump, a watering controller at the garden tap that later shows how much water went through, a wallbox, a hose reel, a garden socket on a spike, a counter-current unit for the pool, a canopy over the door and entrance steps.
+A carport to drag out like any object, a mailbox column, lamp post, stone fountain, wheelie bins and a bin store, a potting table, a patio heater, a well pump, a watering controller at the garden tap that later shows how much water went through, a hose reel, a garden socket on a spike, a counter-current unit for the pool, a canopy over the door and entrance steps.
 
 | Element | Category | Size (width × depth × height) | Placement |
 | --- | --- | --- | --- |
@@ -15,7 +15,6 @@ A carport to drag out like any object, a mailbox column, lamp post, stone founta
 | Bin store with slatted screen | other | 3 × 1.2 × 1.6 m | free |
 | Patio heater | heating | 0.8 × 0.8 × 2.2 m | free |
 | Potting table | table | 0.9 × 0.45 × 0.95 m | free |
-| Wallbox | appliance | 0.25 × 0.14 × 0.4 m, at 1 m | at-wall |
 | Hose reel | other | 0.45 × 0.3 × 0.45 m, at 0.8 m | at-wall |
 | Garden socket on a spike | other | 0.12 × 0.12 × 0.45 m | free |
 | Counter-current unit | appliance | 0.45 × 0.25 × 0.45 m | free |
