@@ -11,6 +11,7 @@ const root = resolve(fileURLToPath(new URL("../..", import.meta.url)));
 const here = dirname(fileURLToPath(import.meta.url));
 const require = createRequire(import.meta.url);
 const APP = "https://app.domusvox.de";
+const WWW = "https://www.domusvox.de";
 const SOURCE = "https://github.com/motom001/domusvox";
 const REPO = "https://github.com/motom001/domusvox-registry";
 
@@ -89,7 +90,7 @@ function footer(t) {
 <div class="ba-site-stack" style="gap: 12px"><a class="ba-site-brand" href="${t.site}"><img src="/assets/logo.svg" alt="" width="28" height="28">DomusVox</a><p style="margin: 0; max-width: 280px; font-size: 0.875rem">${e(f.claim)}</p></div>
 ${col(f.product, [[t.nav.features, `${t.site}#features`], [t.nav.demo, `${t.site}demo/`], [t.nav.packages, t.root], [f.catalogue, "/catalog.json"]])}
 ${col(f.join, [[t.nav.source, REPO], [f.contribute, `${REPO}#adding-a-package`], [f.report, `${REPO}/issues`]])}
-${col(f.know, [[t.nav.manual, t.help], [t.galleryTitle, "/gallery/"]])}
+${col(f.know, [[t.nav.manual, t.help], [t.galleryTitle, "/gallery/"], [f.legal, `${WWW}/impressum/`], [f.privacy, `${WWW}/datenschutz/`]])}
 </div></footer>`;
 }
 

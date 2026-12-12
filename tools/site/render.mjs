@@ -76,7 +76,7 @@ export const TEXTS = {
       kitchen: "Kitchen", appliance: "Appliances", bath: "Bath", heating: "Heating and warmth", fireplace: "Fireplace", ventilation: "Ventilation",
       lighting: "Light and lamps", electrical: "Electrical", media: "Media and network", plant: "Plants", decor: "Decoration", other: "Other",
     },
-    footer: { claim: "Homes speak human. Open source under Apache-2.0, runs in your home network.", product: "Product", join: "Take part", know: "Learn more", contribute: "Contribute a package", report: "Report a problem", catalogue: "catalog.json" },
+    footer: { claim: "Homes speak human. Open source under Apache-2.0, runs in your home network.", product: "Product", join: "Take part", know: "Learn more", contribute: "Contribute a package", report: "Report a problem", catalogue: "catalog.json", legal: "Legal notice", privacy: "Privacy" },
   },
   de: {
     lang: "de",
@@ -151,7 +151,7 @@ export const TEXTS = {
       kitchen: "Küche", appliance: "Geräte", bath: "Bad", heating: "Heizung und Wärme", fireplace: "Kamin", ventilation: "Lüftung",
       lighting: "Licht und Leuchten", electrical: "Elektro", media: "Medien und Netzwerk", plant: "Pflanzen", decor: "Deko", other: "Sonstiges",
     },
-    footer: { claim: "Häuser sprechen Menschensprache. Quelloffen unter Apache-2.0, läuft in deinem Heimnetz.", product: "Produkt", join: "Mitmachen", know: "Wissen", contribute: "Paket beitragen", report: "Fehler melden", catalogue: "catalog.json" },
+    footer: { claim: "Häuser sprechen Menschensprache. Quelloffen unter Apache-2.0, läuft in deinem Heimnetz.", product: "Produkt", join: "Mitmachen", know: "Wissen", contribute: "Paket beitragen", report: "Fehler melden", catalogue: "catalog.json", legal: "Impressum", privacy: "Datenschutz" },
   },
 };
 
