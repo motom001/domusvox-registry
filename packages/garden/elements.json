@@ -922,6 +922,224 @@
       },
       "model": "models/potting-table.glb",
       "symbol": "symbols/potting-table.svg"
+    },
+    {
+      "key": "hose_reel",
+      "category": "other",
+      "names": {
+        "en": "Hose reel",
+        "de": "Schlauchtrommel"
+      },
+      "spoken": {
+        "en": "Garden hose reel on the wall, about 1 metre high, that winds the hose back up",
+        "de": "Gartenschlauch-Trommel an der Wand, etwa 1 Meter hoch, die den Schlauch wieder aufrollt"
+      },
+      "size": {
+        "width": 0.45,
+        "depth": 0.3,
+        "height": 0.45,
+        "elevation": 0.8
+      },
+      "resize": {
+        "width": [
+          0.3,
+          0.7
+        ],
+        "depth": [
+          0.2,
+          0.5
+        ],
+        "height": [
+          0.3,
+          0.7
+        ]
+      },
+      "placement": {
+        "rule": "at-wall"
+      },
+      "model": "models/hose-reel.glb",
+      "symbol": "symbols/hose-reel.svg"
+    },
+    {
+      "key": "garden_socket",
+      "category": "other",
+      "names": {
+        "en": "Garden socket on a spike",
+        "de": "Gartensteckdose mit Erdspieß"
+      },
+      "spoken": {
+        "en": "Weatherproof double socket on a spike in the garden ground, 45 centimetres high",
+        "de": "Wetterfeste Doppelsteckdose auf einem Erdspieß im Gartenboden, 45 Zentimeter hoch"
+      },
+      "size": {
+        "width": 0.12,
+        "depth": 0.12,
+        "height": 0.45
+      },
+      "resize": {
+        "width": [
+          0.08,
+          0.2
+        ],
+        "depth": [
+          0.08,
+          0.2
+        ],
+        "height": [
+          0.3,
+          1
+        ]
+      },
+      "placement": {
+        "rule": "free"
+      },
+      "model": "models/garden-socket.glb",
+      "symbol": "symbols/garden-socket.svg"
+    },
+    {
+      "key": "counter_current_unit",
+      "category": "appliance",
+      "names": {
+        "en": "Counter-current unit",
+        "de": "Gegenstromanlage"
+      },
+      "spoken": {
+        "en": "Counter-current unit in the pool wall with two nozzles, a grab bar and a start button",
+        "de": "Gegenstromanlage in der Poolwand mit zwei Düsen, Haltegriff und Startknopf"
+      },
+      "size": {
+        "width": 0.45,
+        "depth": 0.25,
+        "height": 0.45
+      },
+      "resize": {
+        "width": [
+          0.3,
+          0.8
+        ],
+        "depth": [
+          0.15,
+          0.4
+        ],
+        "height": [
+          0.3,
+          0.7
+        ]
+      },
+      "placement": {
+        "rule": "free"
+      },
+      "signals": [
+        {
+          "node": "current",
+          "signal": "running",
+          "names": {
+            "en": "Running",
+            "de": "Läuft"
+          }
+        }
+      ],
+      "model": "models/counter-current-unit.glb",
+      "symbol": "symbols/counter-current-unit.svg"
+    },
+    {
+      "key": "canopy",
+      "category": "other",
+      "names": {
+        "en": "Canopy over the door",
+        "de": "Vordach"
+      },
+      "spoken": {
+        "en": "Glass canopy over the front door on two steel brackets, 1.6 by 1 metre",
+        "de": "Glas-Vordach über der Haustür auf zwei Stahlhaltern, 1,6 mal 1 Meter"
+      },
+      "size": {
+        "width": 1.6,
+        "depth": 1,
+        "height": 0.4,
+        "elevation": 2.2
+      },
+      "resize": {
+        "width": [
+          1,
+          4
+        ],
+        "depth": [
+          0.6,
+          2
+        ],
+        "height": [
+          0.2,
+          0.8
+        ]
+      },
+      "placement": {
+        "rule": "at-wall"
+      },
+      "model": "models/canopy.glb",
+      "symbol": "symbols/canopy.svg"
+    },
+    {
+      "key": "entrance_steps",
+      "category": "other",
+      "names": {
+        "en": "Entrance steps",
+        "de": "Eingangsstufen"
+      },
+      "spoken": {
+        "en": "Stone steps up to the front door, 1.4 metres wide",
+        "de": "Steinstufen hinauf zur Haustür, 1,4 Meter breit"
+      },
+      "size": {
+        "width": 1.4,
+        "depth": 0.9,
+        "height": 0.51
+      },
+      "resize": {
+        "width": [
+          0.9,
+          3
+        ],
+        "depth": [
+          0.5,
+          2
+        ],
+        "height": [
+          0.15,
+          1.2
+        ]
+      },
+      "placement": {
+        "rule": "at-wall"
+      },
+      "variants": [
+        {
+          "key": "steps_3",
+          "names": {
+            "en": "3 steps",
+            "de": "3 Stufen"
+          },
+          "model": "models/entrance-steps-steps-3.glb"
+        },
+        {
+          "key": "steps_2",
+          "names": {
+            "en": "2 steps",
+            "de": "2 Stufen"
+          },
+          "model": "models/entrance-steps-steps-2.glb"
+        },
+        {
+          "key": "steps_4",
+          "names": {
+            "en": "4 steps",
+            "de": "4 Stufen"
+          },
+          "model": "models/entrance-steps-steps-4.glb"
+        }
+      ],
+      "model": "models/entrance-steps-steps-3.glb",
+      "symbol": "symbols/entrance-steps.svg"
     }
   ]
 }

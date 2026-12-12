@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3">
+  <title>Entrance steps</title>
+  <rect x="2" y="2" width="96" height="96"/>
+  <path d="M2 34 H98 M2 66 H98"/>
+  <path d="M50 90 V14 M40 24 L50 14 L60 24"/>
+</svg>

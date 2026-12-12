@@ -309,13 +309,75 @@ function pottingTable({ w, h, d }) {
   return m;
 }
 
+
+/** A hose reel for the wall: bracket, drum with a crank and the green hose wound on it. */
+function hoseReel({ w, h, d }) {
+  const m = new Model();
+  const r = Math.min(h, d) * 0.45;
+  m.box("grey", { y: h * 0.05, z: -d / 2 + 0.02, w: w * 0.5, h: h * 0.9, d: 0.04 }); // wall plate
+  for (const sx of [-1, 1]) m.box("grey", { x: sx * (w / 2 - 0.02), y: h / 2 - 0.03, z: 0, w: 0.03, h: 0.06, d: d - 0.04 }); // arms
+  m.cylinder("green", { y: h / 2, z: 0.02, r, h: w * 0.75, axis: "x", segments: 24 }); // wound hose
+  for (const sx of [-1, 1]) m.cylinder("grey", { x: sx * w * 0.4, y: h / 2, z: 0.02, r: r * 1.15, h: 0.02, axis: "x", segments: 24 }); // drum sides
+  m.box("dark", { x: w / 2 - 0.005, y: h / 2 - 0.01, z: 0.02 + r * 0.6, w: 0.03, h: 0.02, d: 0.02 }); // crank
+  m.cylinder("green", { y: 0, z: 0.02 + r * 0.9, r: 0.012, h: h / 2, segments: 10 }); // hose end hanging down
+  return m;
+}
+
+/** A garden socket on a ground spike: spike, post and a box with two sockets under hinged lids. */
+function gardenSocket({ w, h, d }) {
+  const m = new Model();
+  m.box("dark", { y: 0, w: w * 0.3, h: h * 0.35, d: d * 0.3 }); // spike above the ground
+  m.box("dark", { y: h * 0.35, w: w * 0.6, h: h * 0.3, d: d * 0.6 }); // post
+  m.box("dark", { y: h * 0.62, w, h: h * 0.38, d }); // socket box
+  for (const sz of [-1, 1]) m.box("grey", { y: h * 0.68, z: sz * (d / 2), w: w * 0.8, h: h * 0.28, d: 0.006 }); // lids front and back
+  return m;
+}
+
+/** A counter-current unit at the pool's edge: wall panel with nozzles, a grab bar and the start button. */
+function counterCurrent({ w, h, d }) {
+  const m = new Model();
+  m.box("metal", { y: 0, z: -d / 2 + 0.02, w, h, d: 0.04 }); // panel in the pool wall
+  for (const sx of [-1, 1]) m.cylinder("dark", { x: sx * w * 0.2, y: h * 0.35, z: -d / 2 + 0.05, r: 0.035, h: 0.03, axis: "z", segments: 16 }); // nozzles
+  m.cylinder("metal", { y: h * 0.8, z: -d / 2 + d * 0.6, r: 0.015, h: w * 0.9, axis: "x", segments: 10 }); // grab bar
+  for (const sx of [-1, 1]) m.box("metal", { x: sx * w * 0.44, y: h * 0.78, z: -d / 2 + d * 0.3, w: 0.02, h: 0.03, d: d * 0.6 }); // bar holders
+  m.cylinder("signalBlue", { y: h * 0.62, z: -d / 2 + 0.05, r: 0.02, h: 0.02, axis: "z", segments: 12 }); // start button
+  m.part("current", [0, h * 0.35, -d / 2 + 0.06], () => m.box("glass", { y: h * 0.3, z: -d / 2 + 0.33, w: w * 0.5, h: 0.08, d: 0.5 }));
+  return m;
+}
+
+/** A canopy over a door: a glass pane on two steel brackets with tension rods to the wall. */
+function canopy({ w, h, d }) {
+  const m = new Model();
+  m.box("glass", { y: h - 0.02, z: 0, w, h: 0.02, d }); // glass pane
+  for (const sx of [-1, 1]) {
+    const x = sx * (w / 2 - 0.15);
+    m.box("steel", { x, y: h - 0.06, z: 0, w: 0.03, h: 0.04, d }); // bracket under the pane
+    m.box("steel", { x, y: 0, z: -d / 2 + 0.015, w: 0.08, h: 0.08, d: 0.03 }); // anchor on the wall
+    rod(m, "steel", [x, 0.04, -d / 2 + 0.03], [x, h - 0.05, d / 2 - 0.05], 0.012); // tension rod
+  }
+  return m;
+}
+
+/** Entrance steps of `steps` steps in stone, the top one as the landing at the door. */
+const entranceSteps = (steps) => ({ w, h, d }) => {
+  const m = new Model();
+  const rise = h / steps;
+  const tread = d / steps;
+  for (let i = 0; i < steps; i++) {
+    // Step i (from the bottom) reaches from the wall with the door (at the back) to its front edge.
+    const depth = d - i * tread;
+    m.box("stone", { y: 0, z: -d / 2 + depth / 2 + 0.001 * i, w: w - 0.002 * i, h: rise * (i + 1), d: depth });
+  }
+  return m;
+};
+
 export const manifest = packageManifest({
   id: "garden",
-  version: "1.6.1",
+  version: "1.7.0",
   name: { en: "Garden", de: "Garten" },
   description: {
-    en: "Carport, mailbox column with doorbell and intercom, lamp post with lanterns, stone fountain with tap, wheelie bins and a screened bin store, potting table, patio heater, well pump and a watering controller at the garden tap.",
-    de: "Carport, Briefkastensäule mit Klingel und Sprechanlage, Gartenlaterne, Steinbrunnen mit Wasserhahn, Mülltonnen und Müllplatz mit Sichtschutz, Pflanztisch, Heizpilz, Brunnenpumpe und Bewässerungssteuerung am Gartenwasserhahn.",
+    en: "Carport, mailbox column, lamp post, stone fountain with tap, wheelie bins and bin store, potting table, patio heater, well pump, watering controller, hose reel, garden socket, counter-current unit for the pool, canopy over the door and entrance steps.",
+    de: "Carport, Briefkastensäule, Gartenlaterne, Steinbrunnen mit Wasserhahn, Mülltonnen und Müllplatz, Pflanztisch, Heizpilz, Brunnenpumpe, Bewässerungssteuerung, Schlauchtrommel, Gartensteckdose, Gegenstromanlage für den Pool, Vordach und Eingangsstufen.",
   },
 });
 
@@ -487,4 +549,60 @@ export const elements = [
     symbol: svg("Potting table", `${rect(2, 2, 96, 96)}\n<path d="M2 8 H98" stroke-width="6"/>\n<path d="M10 30 H90 M10 50 H90 M10 70 H90" stroke-width="1"/>`),
   },
 
+  {
+    key: "hose_reel",
+    category: "other",
+    names: { en: "Hose reel", de: "Schlauchtrommel" },
+    spoken: { en: "Garden hose reel on the wall, about 1 metre high, that winds the hose back up", de: "Gartenschlauch-Trommel an der Wand, etwa 1 Meter hoch, die den Schlauch wieder aufrollt" },
+    size: { width: 0.45, depth: 0.3, height: 0.45, elevation: 0.8 },
+    resize: { width: [0.3, 0.7], depth: [0.2, 0.5], height: [0.3, 0.7] },
+    placement: atWall(),
+    build: hoseReel,
+    symbol: svg("Hose reel", `<line x1="0" y1="2" x2="100" y2="2"/>\n${rect(15, 2, 70, 60)}\n${circle(50, 32, 18)}`),
+  },
+  {
+    key: "garden_socket",
+    category: "other",
+    names: { en: "Garden socket on a spike", de: "Gartensteckdose mit Erdspieß" },
+    spoken: { en: "Weatherproof double socket on a spike in the garden ground, 45 centimetres high", de: "Wetterfeste Doppelsteckdose auf einem Erdspieß im Gartenboden, 45 Zentimeter hoch" },
+    size: { width: 0.12, depth: 0.12, height: 0.45 },
+    resize: { width: [0.08, 0.2], depth: [0.08, 0.2], height: [0.3, 1.0] },
+    placement: { rule: "free" },
+    build: gardenSocket,
+    symbol: svg("Garden socket", `${rect(20, 20, 60, 60)}\n<path d="M20 50 A30 30 0 0 1 80 50"/>\n${circle(40, 55, 4, ' fill="currentColor"')}\n${circle(60, 55, 4, ' fill="currentColor"')}`),
+  },
+  {
+    key: "counter_current_unit",
+    category: "appliance",
+    names: { en: "Counter-current unit", de: "Gegenstromanlage" },
+    spoken: { en: "Counter-current unit in the pool wall with two nozzles, a grab bar and a start button", de: "Gegenstromanlage in der Poolwand mit zwei Düsen, Haltegriff und Startknopf" },
+    size: { width: 0.45, depth: 0.25, height: 0.45 },
+    resize: { width: [0.3, 0.8], depth: [0.15, 0.4], height: [0.3, 0.7] },
+    placement: { rule: "free" },
+    signals: [{ node: "current", signal: "running", names: { en: "Running", de: "Läuft" } }],
+    build: counterCurrent,
+    symbol: svg("Counter-current unit", `<line x1="0" y1="2" x2="100" y2="2"/>\n${rect(20, 2, 60, 20)}\n<path d="M35 22 V80 M65 22 V80 M28 70 L35 80 L42 70 M58 70 L65 80 L72 70"/>`),
+  },
+  {
+    key: "canopy",
+    category: "other",
+    names: { en: "Canopy over the door", de: "Vordach" },
+    spoken: { en: "Glass canopy over the front door on two steel brackets, 1.6 by 1 metre", de: "Glas-Vordach über der Haustür auf zwei Stahlhaltern, 1,6 mal 1 Meter" },
+    size: { width: 1.6, depth: 1.0, height: 0.4, elevation: 2.2 },
+    resize: { width: [1.0, 4.0], depth: [0.6, 2.0], height: [0.2, 0.8] },
+    placement: atWall(),
+    build: canopy,
+    symbol: svg("Canopy", `<line x1="0" y1="2" x2="100" y2="2"/>\n${rect(2, 2, 96, 96, ' stroke-dasharray="8 5"')}\n<path d="M15 2 V98 M85 2 V98" stroke-width="2"/>`),
+  },
+  {
+    key: "entrance_steps",
+    category: "other",
+    names: { en: "Entrance steps", de: "Eingangsstufen" },
+    spoken: { en: "Stone steps up to the front door, 1.4 metres wide", de: "Steinstufen hinauf zur Haustür, 1,4 Meter breit" },
+    size: { width: 1.4, depth: 0.9, height: 0.51 },
+    resize: { width: [0.9, 3.0], depth: [0.5, 2.0], height: [0.15, 1.2] },
+    placement: atWall(),
+    variants: [3, 2, 4].map((n) => ({ key: `steps_${n}`, names: { en: `${n} steps`, de: `${n} Stufen` }, build: entranceSteps(n) })),
+    symbol: svg("Entrance steps", `${rect(2, 2, 96, 96)}\n<path d="M2 34 H98 M2 66 H98"/>\n<path d="M50 90 V14 M40 24 L50 14 L60 24"/>`),
+  },
 ];
