@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3">
+  <title>Counter-current unit</title>
+  <line x1="0" y1="2" x2="100" y2="2"/>
+  <rect x="20" y="2" width="60" height="20"/>
+  <path d="M35 22 V80 M65 22 V80 M28 70 L35 80 L42 70 M58 70 L65 80 L72 70"/>
+</svg>

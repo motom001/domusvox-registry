@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "created": "2026-12-12T20:23:05Z",
+  "created": "2026-12-12T22:43:47Z",
   "site": "https://registry.domusvox.de",
   "packages": [
     {
@@ -1087,8 +1087,8 @@
         "de": "Garten"
       },
       "description": {
-        "en": "Carport, mailbox column with doorbell and intercom, lamp post with lanterns, stone fountain with tap, wheelie bins and a screened bin store, potting table, patio heater, well pump and a watering controller at the garden tap.",
-        "de": "Carport, Briefkastensäule mit Klingel und Sprechanlage, Gartenlaterne, Steinbrunnen mit Wasserhahn, Mülltonnen und Müllplatz mit Sichtschutz, Pflanztisch, Heizpilz, Brunnenpumpe und Bewässerungssteuerung am Gartenwasserhahn."
+        "en": "Carport, mailbox column, lamp post, stone fountain with tap, wheelie bins and bin store, potting table, patio heater, well pump, watering controller, hose reel, garden socket, counter-current unit for the pool, canopy over the door and entrance steps.",
+        "de": "Carport, Briefkastensäule, Gartenlaterne, Steinbrunnen mit Wasserhahn, Mülltonnen und Müllplatz, Pflanztisch, Heizpilz, Brunnenpumpe, Bewässerungssteuerung, Schlauchtrommel, Gartensteckdose, Gegenstromanlage für den Pool, Vordach und Eingangsstufen."
       },
       "licence": "CC0-1.0",
       "authors": [
@@ -1097,8 +1097,29 @@
           "url": "https://github.com/motom001/domusvox"
         }
       ],
-      "latest": "1.6.1",
+      "latest": "1.7.0",
       "versions": [
+        {
+          "version": "1.7.0",
+          "domusvox": ">=0.4.0",
+          "dependencies": {
+            "basis": ">=1.0.0"
+          },
+          "extends": null,
+          "replaces": {},
+          "network": [],
+          "regions": [
+            "*"
+          ],
+          "elements": 16,
+          "size": {
+            "download": 153243,
+            "unpacked": 830407
+          },
+          "sha256": "e62062c655f0e4eae561d1ad35960ea5103e6241791785412900a95408c7d3ec",
+          "url": "https://registry.domusvox.de/packages/garden/garden-1.7.0.zip",
+          "published": "2026-12-12T22:43:47Z"
+        },
         {
           "version": "1.6.1",
           "domusvox": ">=0.4.0",

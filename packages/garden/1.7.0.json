@@ -1,0 +1,39 @@
+{
+  "id": "garden",
+  "publisher": "domusvox",
+  "kind": "elements",
+  "version": "1.7.0",
+  "name": {
+    "en": "Garden",
+    "de": "Garten"
+  },
+  "description": {
+    "en": "Carport, mailbox column, lamp post, stone fountain with tap, wheelie bins and bin store, potting table, patio heater, well pump, watering controller, hose reel, garden socket, counter-current unit for the pool, canopy over the door and entrance steps.",
+    "de": "Carport, Briefkastensäule, Gartenlaterne, Steinbrunnen mit Wasserhahn, Mülltonnen und Müllplatz, Pflanztisch, Heizpilz, Brunnenpumpe, Bewässerungssteuerung, Schlauchtrommel, Gartensteckdose, Gegenstromanlage für den Pool, Vordach und Eingangsstufen."
+  },
+  "licence": "CC0-1.0",
+  "authors": [
+    {
+      "name": "DomusVox contributors",
+      "url": "https://github.com/motom001/domusvox"
+    }
+  ],
+  "domusvox": ">=0.4.0",
+  "dependencies": {
+    "basis": ">=1.0.0"
+  },
+  "extends": null,
+  "replaces": {},
+  "network": [],
+  "regions": [
+    "*"
+  ],
+  "elements": 16,
+  "size": {
+    "download": 153243,
+    "unpacked": 830407
+  },
+  "sha256": "e62062c655f0e4eae561d1ad35960ea5103e6241791785412900a95408c7d3ec",
+  "url": "https://registry.domusvox.de/packages/garden/garden-1.7.0.zip",
+  "published": "2026-12-12T22:43:47Z"
+}
