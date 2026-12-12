@@ -4,7 +4,7 @@ The package catalogue of [DomusVox](https://github.com/motom001/domusvox): furni
 
 [Deutsch](README.de.md)
 
-- **Catalogue:** <https://registry.domusvox.de/catalog.json>, a page for people at <https://registry.domusvox.de/>
+- **Catalogue:** <https://registry.domusvox.de/catalog.json> for DomusVox. For people: <https://registry.domusvox.de/> (German: `/de/`) with a search over all elements and one page per package, in the look of [www.domusvox.de](https://www.domusvox.de/). The pages are built by [`tools/site/`](tools/site/) with the shared look of `@basis-app/ui`; the search runs in the browser over `search.json`.
 - **Model gallery:** <https://registry.domusvox.de/gallery/>, every model with a preview, to download one by one or all as a ZIP. The models are CC0: anyone may use them for anything, also without DomusVox. After changing models, run `npm run previews` (needs Playwright with Chromium) and commit the images in `gallery/previews`.
 - **Schemas:** [`schema/manifest.schema.json`](schema/manifest.schema.json), [`schema/elements.schema.json`](schema/elements.schema.json), published as `schema/manifest-1.json` and `schema/elements-1.json`
 - **Rules:** [RULES.md](RULES.md): what a package may contain, which licences are accepted, the size budget for tablets

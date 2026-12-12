@@ -11,6 +11,7 @@ import { zipSync } from "fflate";
 import semver from "semver";
 import { checkPackage, listFiles, packageDirs } from "./check.mjs";
 import { LIMITS, SITE } from "./rules.mjs";
+import { writePages } from "./site/pages.mjs";
 import { GALLERY_ZIP, galleryArchive, galleryEntries, galleryHtml, openPlanEntries } from "./gallery.mjs";
 
 const root = resolve(fileURLToPath(new URL("..", import.meta.url)));
@@ -129,54 +130,6 @@ export function currentUrl(url) {
   return url;
 }
 
-function escapeHtml(text) {
-  return String(text).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-}
-
-/** A plain, accessible page listing the packages. */
-export function indexHtml(catalog) {
-  const rows = catalog.packages
-    .map((p) => {
-      const v = p.versions.find((x) => x.version === p.latest);
-      return `<tr><th scope="row">${escapeHtml(p.name.en)}<br><span lang="de">${escapeHtml(p.name.de ?? "")}</span></th><td><code>${escapeHtml(p.id)}</code></td><td>${escapeHtml(p.latest)}</td><td>${escapeHtml(p.kind)}</td><td>${v.elements ?? 0}</td><td>${escapeHtml(p.licence)}${p.attribution ? `<br>${escapeHtml(p.attribution)}` : ""}</td><td><a href="${escapeHtml(v.url)}">Download (${Math.ceil(v.size.download / 1024)} KB)</a></td></tr>`;
-    })
-    .join("\n");
-  return `<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DomusVox packages</title>
-<style>
-:root { color-scheme: light dark; font-family: system-ui, sans-serif; line-height: 1.5; }
-body { margin: 0 auto; max-width: 70rem; padding: 1rem; }
-table { border-collapse: collapse; width: 100%; }
-th, td { text-align: left; vertical-align: top; padding: 0.5rem; border-bottom: 1px solid #8888; }
-a { color: inherit; }
-.wrap { overflow-x: auto; }
-</style>
-</head>
-<body>
-<header>
-<h1>DomusVox packages</h1>
-<p>Furniture, building elements and materials for <a href="https://github.com/motom001/domusvox">DomusVox</a>. DomusVox installs them under Workbench, Packages. Machine-readable catalogue: <a href="catalog.json">catalog.json</a>. All models to look at and take (CC0): <a href="gallery/">model gallery</a>. State: <time datetime="${escapeHtml(catalog.created)}">${escapeHtml(catalog.created)}</time>.</p>
-</header>
-<main>
-<div class="wrap">
-<table>
-<caption>${catalog.packages.length} package(s)</caption>
-<thead><tr><th scope="col">Name</th><th scope="col">Id</th><th scope="col">Version</th><th scope="col">Kind</th><th scope="col">Elements</th><th scope="col">Licence</th><th scope="col">Archive</th></tr></thead>
-<tbody>
-${rows}
-</tbody>
-</table>
-</div>
-</main>
-</body>
-</html>
-`;
-}
-
 async function main() {
   const args = process.argv.slice(2);
   const siteArg = args.indexOf("--site");
@@ -267,7 +220,7 @@ async function main() {
   copyFileSync(join(root, "schema/manifest.schema.json"), join(site, "schema/manifest-1.json"));
   copyFileSync(join(root, "schema/elements.schema.json"), join(site, "schema/elements-1.json"));
   writeFileSync(join(site, "catalog.json"), `${JSON.stringify(catalog, null, 2)}\n`);
-  writeFileSync(join(site, "index.html"), indexHtml(catalog));
+  writePages(site, catalog, packageDirs());
   writeFileSync(join(site, ".nojekyll"), "");
   // The model gallery shows what is in the repository now, for anyone to take.
   const entries = galleryEntries(packageDirs());
