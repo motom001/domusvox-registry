@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3">
+  <title>Sideboard</title>
+  <rect x="2" y="2" width="96" height="96"/>
+  <path d="M26 2 V98 M50 2 V98 M74 2 V98" stroke-width="2"/>
+</svg>

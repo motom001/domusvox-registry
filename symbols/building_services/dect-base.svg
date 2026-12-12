@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3">
+  <title>DECT base station</title>
+  <rect x="10" y="50" width="80" height="36"/>
+  <path d="M30 40 A28 28 0 0 1 70 40 M38 48 A16 16 0 0 1 62 48"/>
+  <path d="M24 68 H76"/>
+</svg>

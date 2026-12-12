@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3">
+  <title>Water meter</title>
+  <line x1="0" y1="50" x2="100" y2="50"/>
+  <circle cx="50" cy="50" r="30"/>
+  <path d="M50 30 Q38 48 42 56 A9 9 0 0 0 58 56 Q62 48 50 30 Z"/>
+</svg>

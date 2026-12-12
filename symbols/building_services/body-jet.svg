@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3">
+  <title>Body jet</title>
+  <line x1="0" y1="2" x2="100" y2="2"/>
+  <path d="M50 2 L20 60 M50 2 L50 70 M50 2 L80 60"/>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3">
+  <title>Welder</title>
+  <rect x="10" y="30" width="80" height="66"/>
+  <circle cx="50" cy="14" r="11"/>
+  <path d="M30 60 L45 45 L55 60 L70 45"/>
+</svg>

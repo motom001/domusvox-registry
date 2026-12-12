@@ -1,0 +1,214 @@
+/* What only registry.domusvox.de needs on top of @basis-app/ui (tokens, parts, web). */
+
+/* The DomusVox brand: the same accent as www.domusvox.de. */
+:root {
+  --ba-highlight: #4f46e5;
+  --ba-deep: #1e1b4b;
+  --ba-deep-muted: #c7cbe8;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ba-highlight: #a5b4fc;
+    --ba-deep: #16143a;
+  }
+}
+
+.ba-site-muted {
+  color: var(--ba-muted);
+}
+
+.reg-top {
+  padding: 40px 0 28px;
+  border-bottom: 1px solid var(--ba-line);
+}
+
+.reg-stats {
+  display: flex;
+  gap: 28px;
+}
+
+.reg-stats div {
+  display: flex;
+  flex-direction: column;
+}
+
+.reg-stats strong {
+  font-size: 1.75rem;
+  line-height: 1.1;
+}
+
+.reg-stats span {
+  color: var(--ba-muted);
+  font-size: 0.8125rem;
+}
+
+.reg-result-line {
+  margin: 0;
+  color: var(--ba-muted);
+}
+
+.reg-result-line a {
+  color: var(--ba-highlight);
+}
+
+.reg-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin-top: 6px;
+}
+
+/* The three columns sit below the search, with room around them. */
+[data-results] .ba-site-columns,
+.ba-site-band--surface + .ba-site-columns {
+  box-sizing: border-box;
+  max-width: 1200px;
+  margin: 28px auto 56px;
+  padding: 0;
+}
+
+.ba-site-tile .ba-site-preview {
+  margin-bottom: 6px;
+}
+
+.reg-symbol {
+  display: grid;
+  place-items: center;
+}
+
+.reg-symbol img {
+  width: 55%;
+  height: auto;
+}
+
+.reg-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.reg-detail .ba-site-preview {
+  max-width: 320px;
+}
+
+.reg-plan {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.875rem;
+}
+
+.reg-plan img {
+  flex: none;
+  padding: 6px;
+  background: #f6f5f1;
+  border: 1px solid var(--ba-line);
+  border-radius: 8px;
+}
+
+.reg-package-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  color: inherit;
+  text-decoration: none;
+  background: var(--ba-surface);
+  border: 1px solid var(--ba-line);
+  border-radius: 10px;
+}
+
+.reg-package-link:hover,
+.reg-package-link:focus-visible {
+  border-color: var(--ba-highlight);
+}
+
+.reg-package-link img {
+  flex: none;
+  background: #f1f0ec;
+  border-radius: 6px;
+}
+
+.reg-package-link > span {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  font-size: 0.875rem;
+}
+
+/* The whole card is the link. */
+.reg-card-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.reg-card-link::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.ba-site-card:has(.reg-card-link) {
+  position: relative;
+}
+
+.ba-site-card:has(.reg-card-link:focus-visible) {
+  outline: 2px solid var(--ba-highlight);
+  outline-offset: 2px;
+}
+
+.ba-site-mosaic:has(img:only-child) {
+  grid-template-columns: 1fr;
+}
+
+.reg-mosaic-plan {
+  grid-template-columns: 1fr;
+  place-items: center;
+}
+
+.reg-mosaic-plan img {
+  width: 40%;
+  height: auto;
+  background: none;
+}
+
+.reg-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ba-highlight);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.reg-strips {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 12px;
+}
+
+.reg-strip {
+  margin: 0;
+}
+
+.reg-strip figcaption {
+  margin-top: 6px;
+  color: var(--ba-muted);
+  font-size: 0.8125rem;
+}
+
+@media (max-width: 720px) {
+  .reg-stats {
+    gap: 18px;
+  }
+
+  .reg-stats strong {
+    font-size: 1.375rem;
+  }
+}
+
+/* Package links in the left column: the padding stays inside the column. */
+.ba-site-columns .ba-entry {
+  box-sizing: border-box;
+}

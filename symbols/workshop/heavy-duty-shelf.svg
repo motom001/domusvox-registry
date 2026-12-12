@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3">
+  <title>Heavy-duty shelf</title>
+  <rect x="2" y="2" width="96" height="96"/>
+  <rect x="2" y="2" width="10" height="10" fill="currentColor"/>
+  <rect x="88" y="2" width="10" height="10" fill="currentColor"/>
+  <rect x="2" y="88" width="10" height="10" fill="currentColor"/>
+  <rect x="88" y="88" width="10" height="10" fill="currentColor"/>
+  <path d="M12 50 H88" stroke-width="1"/>
+</svg>

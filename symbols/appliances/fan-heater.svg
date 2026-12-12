@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3">
+  <title>Fan heater</title>
+  <rect x="4" y="20" width="92" height="60"/>
+  <path d="M20 80 Q30 90 20 98 M50 80 Q60 90 50 98 M80 80 Q90 90 80 98"/>
+</svg>

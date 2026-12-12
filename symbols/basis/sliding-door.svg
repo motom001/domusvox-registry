@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 20" fill="none" stroke="currentColor" stroke-width="3">
+  <title>Sliding door</title>
+  <line x1="0" y1="7" x2="60" y2="7"/>
+  <line x1="40" y1="13" x2="100" y2="13"/>
+</svg>

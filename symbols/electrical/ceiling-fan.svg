@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4">
+  <title>Ceiling fan</title>
+  <circle cx="50" cy="50" r="10"/>
+  <path d="M50 40 V4 M60 50 H96 M50 60 V96 M40 50 H4" stroke-width="10"/>
+</svg>

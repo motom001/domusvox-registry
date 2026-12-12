@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4">
+  <title>Wall tablet</title>
+  <line x1="0" y1="2" x2="100" y2="2"/>
+  <rect x="5" y="2" width="90" height="16"/>
+  <rect x="15" y="18" width="70" height="4"/>
+</svg>
