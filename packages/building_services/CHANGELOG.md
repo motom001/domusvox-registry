@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.0
+
+- Wall-hung toilet with installation frame ("Wand-WC mit Vorwandelement"): the bowl hangs free of the floor, the flush plate sits about 1 m up. Two variants: a tiled pre-wall with a shelf on top, or the frame inside a drywall wall, so only bowl and plate show. The frame is 1.12 m high and can be lowered to 0.82 m for a place under a window. It counts as a toilet for water and drain.
+
 ## 1.5.1
 
 - Needs DomusVox 0.4.0 or newer. Older builds do not know the category `ventilation` and refused the update with "did not pass the check".
