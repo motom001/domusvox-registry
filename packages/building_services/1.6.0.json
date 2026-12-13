@@ -1,0 +1,39 @@
+{
+  "id": "building_services",
+  "publisher": "domusvox",
+  "kind": "elements",
+  "version": "1.6.0",
+  "name": {
+    "en": "Building services",
+    "de": "Haustechnik"
+  },
+  "description": {
+    "en": "Heating (radiators, towel radiator, infrared panel, boilers, heat pump, district heating, underfloor manifold), fuse box, meters, water heaters, water and gas connections, floor drain, network and phone gear (DECT, fax), wall-hung toilet, shower heads and ventilation (fan, air valve, unit, grille).",
+    "de": "Heizung (Heizkörper, Badheizkörper, Infrarot, Therme, Kessel, Wärmepumpe, Fernwärme, FBH-Verteiler), Sicherungskasten, Zähler, Warmwasser, Wasser- und Gasanschlüsse, Bodenablauf, Netzwerk- und Telefongeräte (DECT, Fax), Wand-WC, Duschköpfe und Lüftung (Lüfter, Luftventil, Gerät, Gitter)."
+  },
+  "licence": "CC0-1.0",
+  "authors": [
+    {
+      "name": "DomusVox contributors",
+      "url": "https://github.com/motom001/domusvox"
+    }
+  ],
+  "domusvox": ">=0.4.0",
+  "dependencies": {
+    "basis": ">=1.0.0"
+  },
+  "extends": null,
+  "replaces": {},
+  "network": [],
+  "regions": [
+    "*"
+  ],
+  "elements": 37,
+  "size": {
+    "download": 151512,
+    "unpacked": 676167
+  },
+  "sha256": "aebc443a7dc7f4f68a5bea7efcd9bc72122fff2ba4e36429c55fdf0c16179c05",
+  "url": "https://registry.domusvox.de/packages/building_services/building_services-1.6.0.zip",
+  "published": "2026-12-13T10:22:23Z"
+}
