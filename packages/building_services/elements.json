@@ -1034,6 +1034,65 @@
       "symbol": "symbols/towel-radiator.svg"
     },
     {
+      "key": "wall_hung_toilet",
+      "category": "bath",
+      "names": {
+        "en": "Wall-hung toilet with installation frame",
+        "de": "Wand-WC mit Vorwandelement"
+      },
+      "spoken": {
+        "en": "Wall-hung toilet on an installation frame 1.12 metres high, with the flush plate about 1 metre up",
+        "de": "Wand-WC an einem Vorwandelement, 1,12 Meter hoch, die Drückerplatte etwa 1 Meter über dem Boden"
+      },
+      "size": {
+        "width": 0.5,
+        "depth": 0.74,
+        "height": 1.12
+      },
+      "resize": {
+        "width": [
+          0.45,
+          1.6
+        ],
+        "height": [
+          0.82,
+          1.4
+        ]
+      },
+      "placement": {
+        "rule": "at-wall"
+      },
+      "clearance": [
+        {
+          "side": "front",
+          "depth": 0.6
+        }
+      ],
+      "scanCategories": [
+        "toilet"
+      ],
+      "variants": [
+        {
+          "key": "pre_wall",
+          "names": {
+            "en": "Tiled pre-wall with shelf",
+            "de": "Geflieste Vorwand mit Ablage"
+          },
+          "model": "models/wall-hung-toilet-pre-wall.glb"
+        },
+        {
+          "key": "in_wall",
+          "names": {
+            "en": "Frame inside a drywall wall",
+            "de": "Vorwand in der Trockenbauwand"
+          },
+          "model": "models/wall-hung-toilet-in-wall.glb"
+        }
+      ],
+      "model": "models/wall-hung-toilet-pre-wall.glb",
+      "symbol": "symbols/wall-hung-toilet.svg"
+    },
+    {
       "key": "rain_shower",
       "category": "bath",
       "names": {

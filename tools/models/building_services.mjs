@@ -460,13 +460,42 @@ function towelRadiator({ w, h, d }) {
   return m;
 }
 
+// A wall-hung toilet on its installation frame: the frame (cistern, water and drain) stands in
+// front of the wall, either as a tiled pre-wall with a shelf on top, or inside a drywall wall
+// of its own, so only the bowl and the flush plate show. Back at -d/2, the room at +d/2.
+const FRAME_DEPTH = 0.2;
+function wallHungToilet(inWall) {
+  return ({ w, h, d }) => {
+    const m = new Model();
+    const back = -d / 2;
+    const face = back + FRAME_DEPTH; // front face of the pre-wall or drywall
+    if (inWall) {
+      // The drywall wall the frame hides in, flush and plain: no shelf on top.
+      m.box("white", { y: 0, z: back + FRAME_DEPTH / 2, w, h, d: FRAME_DEPTH });
+    } else {
+      m.box("stone", { y: 0, z: back + FRAME_DEPTH / 2, w, h: h - 0.03, d: FRAME_DEPTH }); // tiled pre-wall
+      m.box("white", { y: h - 0.03, z: back + FRAME_DEPTH / 2 + 0.01, w: w + 0.02, h: 0.03, d: FRAME_DEPTH + 0.02 }); // shelf
+    }
+    // Flush plate with two buttons, its middle about 1 m up.
+    const plateY = Math.min(h - 0.2, 0.93);
+    m.box("metal", { y: plateY, z: face + 0.004, w: 0.25, h: 0.16, d: 0.008 });
+    for (const x of [-0.055, 0.055]) m.box("white", { x, y: plateY + 0.03, z: face + 0.01, w: 0.1, h: 0.1, d: 0.006 });
+    // The bowl, hanging free of the floor: seat at about 0.42 m.
+    const bowl = d - FRAME_DEPTH;
+    m.box("front", { y: 0.22, z: face + 0.08, w: 0.28, h: 0.17, d: 0.16 }); // neck at the wall
+    m.lathe("front", { y: 0.22, z: face + bowl * 0.55, profile: [[0.0, 0], [0.12, 0.0], [0.17, 0.08], [0.18, 0.17], [0.0, 0.17]], segments: 28, scaleX: 0.95 });
+    m.lathe("white", { y: 0.39, z: face + bowl * 0.55, profile: [[0, 0], [0.185, 0], [0.185, 0.035], [0, 0.035]], segments: 28, scaleX: 0.95 }); // seat and lid
+    return m;
+  };
+}
+
 export const manifest = packageManifest({
   id: "building_services",
-  version: "1.5.1",
+  version: "1.6.0",
   name: { en: "Building services", de: "Haustechnik" },
   description: {
-    en: "Heating (radiators, towel radiator, infrared panel, boilers, heat pump, district heating, underfloor manifold), fuse box, meters, water heaters, water and gas connections, floor drain, network and phone gear (DECT, fax), shower heads and ventilation (fan, air valve, unit, grille).",
-    de: "Heizung (Heizkörper, Badheizkörper, Infrarot, Therme, Kessel, Wärmepumpe, Fernwärme, FBH-Verteiler), Sicherungskasten, Zähler, Warmwasser, Wasser- und Gasanschlüsse, Bodenablauf, Netzwerk- und Telefongeräte (DECT, Fax), Duschköpfe und Lüftung (Lüfter, Luftventil, Gerät, Gitter).",
+    en: "Heating (radiators, towel radiator, infrared panel, boilers, heat pump, district heating, underfloor manifold), fuse box, meters, water heaters, water and gas connections, floor drain, network and phone gear (DECT, fax), wall-hung toilet, shower heads and ventilation (fan, air valve, unit, grille).",
+    de: "Heizung (Heizkörper, Badheizkörper, Infrarot, Therme, Kessel, Wärmepumpe, Fernwärme, FBH-Verteiler), Sicherungskasten, Zähler, Warmwasser, Wasser- und Gasanschlüsse, Bodenablauf, Netzwerk- und Telefongeräte (DECT, Fax), Wand-WC, Duschköpfe und Lüftung (Lüfter, Luftventil, Gerät, Gitter).",
   },
 });
 
@@ -793,6 +822,28 @@ export const elements = [
     ],
     build: towelRadiator,
     symbol: svg("Towel radiator", `<line x1="0" y1="2" x2="100" y2="2"/>\n<path d="M10 8 V40 M90 8 V40 M10 14 H90 M10 22 H90 M10 34 H90"/>`, 2),
+  },
+  {
+    key: "wall_hung_toilet",
+    category: "bath",
+    names: { en: "Wall-hung toilet with installation frame", de: "Wand-WC mit Vorwandelement" },
+    spoken: {
+      en: "Wall-hung toilet on an installation frame 1.12 metres high, with the flush plate about 1 metre up",
+      de: "Wand-WC an einem Vorwandelement, 1,12 Meter hoch, die Drückerplatte etwa 1 Meter über dem Boden",
+    },
+    size: { width: 0.5, depth: 0.74, height: 1.12 },
+    resize: { width: [0.45, 1.6], height: [0.82, 1.4] },
+    placement: atWall(),
+    clearance: [{ side: "front", depth: 0.6 }],
+    scanCategories: ["toilet"],
+    variants: [
+      { key: "pre_wall", names: { en: "Tiled pre-wall with shelf", de: "Geflieste Vorwand mit Ablage" }, build: wallHungToilet(false) },
+      { key: "in_wall", names: { en: "Frame inside a drywall wall", de: "Vorwand in der Trockenbauwand" }, build: wallHungToilet(true) },
+    ],
+    symbol: svg("Wall-hung toilet", `${rect(0, 0, 100, 27)}
+${rect(34, 30, 32, 6)}
+<ellipse cx="50" cy="66" rx="22" ry="30"/>
+${rect(42, 8, 16, 10)}`),
   },
   {
     key: "rain_shower",

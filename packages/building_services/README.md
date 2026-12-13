@@ -18,6 +18,7 @@ The technical heart of the house: radiators with a classic or smart thermostat, 
 | Network switch | media | 0.2 × 0.12 × 0.03 m | free |
 | Network storage (NAS) | media | 0.2 × 0.23 × 0.17 m | free |
 | Panel radiator | heating | 1 × 0.12 × 0.6 m | at-wall |
+| Wall-hung toilet with installation frame | bath | 0.5 × 0.74 × 1.12 m | at-wall |
 | Rain shower in the ceiling | bath | 0.4 × 0.4 × 0.03 m | ceiling |
 | Head shower on the wall | bath | 0.25 × 0.4 × 0.12 m, at 1.95 m | at-wall |
 | Hand shower on a slide bar | bath | 0.12 × 0.14 × 0.9 m, at 1 m | at-wall |
